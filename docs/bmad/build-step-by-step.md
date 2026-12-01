@@ -147,8 +147,28 @@ What this means, inferred and not lab-tested (no lab build has gone through this
 
 → **Later, Experiment 24 (2026-11-08) compiled one broad epic six times** [V-lab, [lab log](lab-log.md#experiment-24-does-a-late-decision-survive-in-a-broad-epic)]: the export format, needed only by the last stories, came through concrete in 6 of 6, including 3 of 3 where the architecture doc was its only source. On this toy the compiler goes to the source, so the decision doesn't depend on `epics.md` repeating it. Caveat: the planning docs are small enough that the token target never forced a choice, so behavior on a large planning set is still untested.
 
+## Epic context at 7.1.0: no compiler, the ticket is the context (P45, added 2026-12-01)
+
+*Read at tag `v7.1.0`. Everything in the section above is 6.12.x.*
+
+**The compiled `epic-<N>-context.md` is gone.** `bmad-build` at 7.1.0 has no `compile-epic-context.md` or `sync-sprint-status.md`, and no 800 to 1,500 token target. [V, P45 `skills/method/bmad-build/` file list] For a ticket from the tree, step 1 resolves it with `tickets.py find`, reads the story file (or the entry's fields) **and the epic file in full**, and treats them as the intent. "Do not re-read `sources:` (the ticket already distills them)." It then reads "the `References` and `companions:` relevant to this change (such as UX `DESIGN.md`, `EXPERIENCE.md`, mockups, and architecture contracts)", and follows `parent:` only when the epic defers something upward. [V, P45 `step-01-clarify-and-route.md` lines 49–51]
+
+**The distilling moved to planning time, into the ticket.** Sofia's template says an epic file holds "only the reconciled contract": Outcome, concise `R<n>`, `C<n>`, `Done when`, Boundaries, typed References and Notes. "Full PRD prose, journeys, seed lots, ADs, and UX mockups stay backlinked in `companions:` or `sources:`, never copied in." [V, P45 `bmad-agent-po/assets/ticket-template.md` line 19] By default, Refined Story files with Given/When/Then criteria citing epic `R<m>` are written at epic inception. [V, P45 same file, line 20]
+
+**Continuity now follows declared dependencies, not story order.** At 6.12.x, the build read the most recent `done` lower-numbered spec. At 7.1.0, it reads the plans of the story's `after` ids that are plain numbers, meaning entries in the same epic, and takes their Code Map, Design Notes, Plan Change Log and task list. A ref like `1.5` points to another epic and isn't loaded. [V, P45 step-01 line 61] There's a second, explicit channel: when a build "leaves something a later ticket of the same epic must act on", it adds one line with `tickets.py note` and tells the user. That's the only ticket write a build may make: "Never write to a ticket file, and never run `pull` or `mark`." [V, P45 step-01 line 53]
+
+**Status has one owner.** No sprint-status file exists to drift. The build leaves the plan at `built`. `bmad-code-review` will "never change a plan's `status` … only the user marks a ticket done", and in the repo store that's done through Sofia with `tickets.py mark`. [V, P45 `bmad-code-review/step-05-present.md` line 10; `bmad-agent-po` `board.md` line 54] The retrospective still rejects an epic with any unfinished ticket. [V, P45 `bmad-retrospective/references/acceptance-verdict.md` lines 40–42] So the 6.12.x split, where the spec said `done` but `sprint-status.yaml` said `review`, can't happen. The cost is a manual "mark done" step per story. [I]
+
+What this changes, inferred and not lab-tested:
+
+- **The compiled-context risk is replaced by a linking risk.** At 6.12.x, an architecture decision could be dropped by the compiler's relevance cut, and Experiments 23 and 24 found it wasn't on small toys. At 7.1.0, a decision (AD) reaches the build only if Sofia linked its document in the epic's `companions:` or References, and the build then judges it "relevant to this change". An AD in a `sources:` document that never made it into the ticket's contract isn't re-read. [I]
+- **The planned "large planning-set test" needs a new shape.** It was built to force the 800 to 1,500 token target to drop material, and v7 has no target. The equivalent v7 test is a planted decision living only in a source document, checked twice: does Sofia carry it into the epic contract or link it, and does the build load it? [I]
+- **Continuity can skip stories.** A story with no `after` on its predecessor gets no earlier plan at all, even within the epic. A story-1 decision reaches story 4 only if `after` chains or `tickets.py note` lines carry it. That's narrower than 6.12.x's "one story back" when dependencies aren't declared, and wider when they are. Combined with `built` unblocking downstream stories ([v7-preview.md](v7-preview.md), "How the preview held up"), the cross-story B1 window depends on how carefully `after` is declared. [I]
+- **Experiments 23 and 24 are 6.12.x-only.** They tested a mechanism v7 removed. [I]
+
 ## Not yet checked
 
+- v7.1.0: Sofia's slicing steps (how she chooses `companions:` and References for an epic), `step-02-plan.md` in full, and whether `bmad-build-auto` loads context the same way. [?]
 - ~~`compile-epic-context.md` and `sync-sprint-status.md`~~ read 2026-10-18 (section above, P39). ~~The epic-story path itself never run in a lab.~~ Run in Experiment 23 (2026-11-08). [?] The second half of the Edge Case Hunter and Verification Gap prompts (output formats). [?]
 
 ??? info "What the clone changed (superseded — kept for the record, not needed to understand the release)"
@@ -177,7 +197,7 @@ What this means, inferred and not lab-tested (no lab build has gone through this
     > - `workflow.review` (none/quick/thorough/auto, default quick) replaces `review_layers`, and the Acceptance Auditor is removed.
     > - The plan file `<type>-<slug>-plan.md` replaces the spec file.
     > - Builds stop at `built`, never `done`.
-    > - The ticket tree replaces `epics.md` and `sprint-status.yaml`, so the "Epic context and sprint status" section (P39) is v6-only until the compile step is re-read.
+    > - The ticket tree replaces `epics.md` and `sprint-status.yaml`, so the "Epic context and sprint status" section (P39) is v6-only. The 7.1.0 mechanism is in "Epic context at 7.1.0" (P45, added 2026-12-01 with Carl present, not yet reviewed).
     >
     > Claims below are not rewritten; [V-lab] results stand as observations of 6.12.0.
 
