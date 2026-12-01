@@ -3,6 +3,38 @@
 !!! tip "TL;DR"
     v7 is a restructure, not an update. Install moves from `npx bmad-method install` to `npx skills add` plus a `bmad` setup skill. The `planning_artifacts` / `implementation_artifacts` folders give way to one folder per **initiative**. `epics.md` and `sprint-status.yaml` become a **ticket tree** managed by a new `bmad-ticket` skill, which also replaces `bmad-sprint-planning` and `bmad-create-epics-and-stories`. A `bmad migrate method` command moves a v6 project across. `bmad-build` now defaults to a single quick review lens. BMB becomes Toolsmith. NGA runs 6.12.0, so nothing here changes the wiki's existing claims until NGA updates. [V, P34; I on NGA]
 
+## How the preview held up at 7.1.0
+
+*Checked 2026-12-01 against the 7.1.0 release (P44). The rest of this page is the original preview snapshot and hasn't been rewritten.*
+
+**Held:**
+
+- **Install and update:** install is `npx skills add` plus `bmad setup`, update is `bmad setup` again, and `bmad status` and `retired.toml` exist. 7.1.0 adds a new `npx bmad-method` Skills-CLI wrapper on top. [V, P44 CHANGELOG v7.0.0]
+- **Initiatives:** `planning_artifacts` and `implementation_artifacts` are no longer read, `active_initiative` sits under `[core]` in `config.user.toml`, and initiatives live in `initiative-<slug>/` folders. [V, P44 CHANGELOG; `docs/reference/configuration.md`, `ticket-tree.md`]
+- **Ticket tree:** it replaces `epics.md` and `sprint-status.yaml`; builds stop at `built` and never write `done`; trackers sync on demand only ("Automatic webhooks are not built in yet"). [V, P44 `set-up-the-ticket-tree.md`, `map-your-tracker.md`, `ticket-tree.md`]
+- **Migration:** `migration-1.toml` still uses `git mv`, archives into `archive-v6`, ends with a never-skip checklist and never pushes. [V, P44 `skills/method/bmod-method/migration-1.toml`]
+- **Plans:** `plan-template.md` keeps the `<frozen-after-approval>` block. [V, P44 `skills/method/bmad-build/plan-template.md`]
+- **Review:** `bmad-build` defaults to `review = "quick"` with one "Quick" lens. The thorough set is Blind Hunter, Edge Case Hunter, Verification Gap Reviewer and Intent Alignment Auditor, and the Acceptance Auditor is gone. `bmad-code-review` defaults to `thorough`. [V, P44 both `customize.toml` files]
+- **Other modules:** BMB became Toolsmith (Smithy + `bmad-eval`), web bundles are removed, and the retrospective takes an epic. [V, P44 CHANGELOG]
+
+**Changed since the preview:**
+
+- **`bmad-ticket` shipped as an agent.** It's Sofia (`bmad-agent-po`), and it replaces more than predicted: `bmad-spec` and `bmad-correct-course` too, not just sprint planning and epics-and-stories. [V, P44 CHANGELOG; `bmod-method/retired.toml`]
+- **The planning skills were absorbed, not lightly diffed.** `bmad-prd`, `bmad-ux` and `bmad-architecture` are removed, and John, Sally and Winston coach their documents through the new `bmad-facilitate`. The preview's "small diffs; mostly output paths" row for `spec-skill.md`, `prd-skill.md` and `architecture-skill.md` was wrong. [V, P44 CHANGELOG]
+- **Sofia is a fourth altitude** above initiatives: `program-<slug>/`. [V, P44 `ticket-tree.md`, `write-and-slice-the-initiative.md`]
+- **Stories get files at epic inception by default.** The preview said "an entry needs no file to be built". At 7.1.0, Sofia writes a Refined Story file `story-<slug>.md` at epic inception by default, and `bmad-build` still writes `story-<slug>-plan.md` beside it. [V, P44 `ticket-tree.md` lines 39–40]
+- **Cross-epic ordering is checked by script.** `tickets.py status` flags `unpinned_after`, `undeclared_after` and `order_conflict` "so broken cross-epic ordering is caught before implementation". Shared decisions go to Winston's shared architecture. That's a second mechanism, alongside the planning-time one the preview named, for the cross-epic gap in [systemic-findings.md](systemic-findings.md). Whether it would catch Experiment 9b's case is untested. [V, P44 `ticket-tree.md`; I; ?]
+- **`built` now unblocks downstream stories.** "A story at `built` satisfies entry-level `after` prerequisites", so the next story can start before a person marks the first one `done`. Together with quick review by default, the cross-story window where B1 slipped through likely widens. [V, P44 `ticket-tree.md` line 203; I]
+- **The preview's layout is itself migrated.** `migration-2.toml` ("from 7 preview") moves each breakdown into a `tickets/` folder, and `tickets.py` rejects the older layout. So Experiment 19's migrated lab is out of date at 7.1.0 and would need `bmad migrate` again before reuse. [V, P44 `migration-2.toml`, CHANGELOG; I on the lab]
+- **Shared memlog removed.** Most skills dropped `.memlog.md`; Sofia keeps one per ticket. [V, P44 CHANGELOG]
+- **Version and date:** the preview lab reported 6.13.0-next; the release shipped as 7.0.0 on npm 2026-11-30 (CHANGELOG dates it 2026-11-29), with 7.1.0 the same day. [V, P44; V-lab Experiment 19]
+
+**Answers to the old "Not yet checked" list:**
+
+- **Readiness gate:** `bmad-check-implementation-readiness` is retired. The closest replacements are Sofia's "independent dependency checks" and the `tickets.py status` flags. [V, P44 `retired.toml`, CHANGELOG; I on equivalence]
+- **`bmad-help` cleanup:** it's now on a retired list as a rename to `bmad`, which closes Experiment 19's leftover-`bmad-help` note. [V, P44 `bmod-core-tools/retired.toml`]
+- **Release date:** answered above.
+
 ## Install and update
 
 - **Install:** `npx skills add bmad-code-org/BMAD-METHOD`, selecting skills plus the `bmad` hub and module records (`bmod-core-tools`, `bmod-method`); or a Claude Code / Codex plugin marketplace. Then ask the `bmad` skill to run `bmad setup`, which installs the shared runtime under `_bmad/`. [V, P34 install doc] The repo no longer has a `package.json` at its root; it ships a Python `pyproject.toml` and uses `uv`. [V, P34 tree]
@@ -84,14 +116,14 @@ Change size in the skills the wiki relies on (files / lines, `git diff --shortst
 
 - ~~Install, `bmad setup`, `bmad migrate method` on a v6 project~~ (run, Experiment 19). `bmad-ticket` (one bug, repo store) and `bmad-build` on it also run (Experiment 20). Still not run: slicing an initiative into epics, `bmad-ticket` "mark done", any tracker store, `bmad-build-auto`, the v7 retrospective, quick review on a multi-story epic. [?]
 - The full step files of `bmad-build`, `bmad-code-review`, `bmad-walkthrough`, `bmad-retrospective` and `bmad-ticket` at this commit. [?]
-- Whether anything replaces the removed readiness gate. [?]
 - Whether `_bmad/custom/` overrides survive `bmad setup` and the migration. [?] (Experiment 19 had only installer-default custom files; the migration added `active_initiative` to `config.user.toml` and changed nothing else there.)
-- A v7 release date or version number; none is stated in the files read. [?]
+- ~~A v7 release date or version number~~ (7.0.0, 2026-11-30; see "How the preview held up").
+- ~~Whether anything replaces the removed readiness gate~~ (partly; see "How the preview held up").
 
 ---
 
 ??? info "About this page"
 
-    > **v7 shipped (7.0.0 and 7.1.0, 2026-11-30); re-pinned to 7.1.0 2026-12-01.** This page's predictions haven't been compared with the release yet. That comparison is the next unit (`STATE.md`).
+    > **v7 shipped (7.0.0 and 7.1.0, 2026-11-30); re-pinned to 7.1.0 2026-12-01.** "How the preview held up at 7.1.0" was added 2026-12-01 with Carl present (P44). Everything below that section is the 2026-10-09 preview snapshot and hasn't been rewritten. The "What this means" table's rows for `spec-skill.md`, `prd-skill.md` and `architecture-skill.md` are wrong at 7.1.0, as that section explains. Not yet reviewed.
 
     *Describes **unreleased** BMAD-METHOD `main` at commit `bda3c59` (2026-10-06), which its own changelog calls "a first draft for v7". **Nothing here is a release.** npm `latest` is 6.12.1 and there are no v7 tags (both checked 2026-10-09). Main changes daily, so treat every claim as a snapshot of that commit. Source: the worktree `labs\BMAD-METHOD-v7p-bda3c592` (P34 in `../sources.md`): `CHANGELOG.md` "Unreleased", `docs/start/install-bmad.md`, `docs/plan/set-up-the-ticket-tree.md`, `skills/bmod-method/migration-1.toml` and `retired.toml`, `skills/bmad-build/customize.toml` and `plan-template.md`, `skills/bmad-retrospective/` file list and `references/aggregate-views.md`, and a skill-by-skill diff against the v6.12.0 tag. Tags: [V, P34] traced to those files at that commit, [I] inferred, [?] unclear. Written 2026-10-09 from the files; the install, `bmad setup` and the migration were then run in a lab (Experiment 19, same day). Not yet reviewed.*
