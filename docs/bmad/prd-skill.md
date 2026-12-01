@@ -93,6 +93,8 @@ A hobby-stakes PRD for a neighborhood tool-lending shelf, fast path, every answe
 
 ??? info "About this page"
 
+    > **[?] re-check at 7.1.0 (re-pinned 2026-12-01).** This page describes 6.12.x. **Standalone `bmad-prd` is removed in v7**, absorbed into John (`bmad-agent-pm`) coaching `prd`, `prd-epic` and `prd-program` templates through `bmad-facilitate`. The shared `memlog.py` is gone too: `bmad-facilitate` keeps resume state in the working document, so the memlog claims here (including Experiment 12's) are v6-only (CHANGELOG v7.0.0, Breaking + Features). Claims below are not rewritten; [V-lab] results stand as observations of 6.12.0.
+
     *Describes BMAD-METHOD v6.12.0. Source: `skills/bmad-prd/` (P20, see `../sources.md`): `SKILL.md`, `assets/prd-template.md`, first ~30 lines of `references/validate.md` and `references/headless.md`. Tags: [V, P20] traced to those files, [I] inferred, [?] unclear, [V-lab] observed in a lab run. Run in the lab twice (Experiment 12, Update mode; Experiment 15, Create → finalize → Validate; see [lab-log.md](lab-log.md)). `references/validate.md` and `assets/prd-validation-checklist.md` read in full 2026-10-07. Written unattended 2026-09-19; reviewed by Carl 2026-09-24; lab sections added 2026-10-02 and 2026-10-08 (the latter not yet reviewed).*
 
     *Release check: read from the clone's `skills/` path. The installed-vs-clone diff (2026-09-19) found this skill differs from the `v6.12.0` release only in `SKILL.md` activation lines (the release loads `user_name`/language and greets by name) and `lint_spine.py` formatting; substantive claims stand at the release. See [build-step-by-step.md](build-step-by-step.md), last section.*

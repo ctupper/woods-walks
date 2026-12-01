@@ -149,4 +149,6 @@ All [V, P22]. Amelia (Developer) is in the anatomy section above [V, P12].
 
 ??? info "About this page"
 
+    > **[?] re-check at 7.1.0 (re-pinned 2026-12-01).** This page describes 6.12.x. In v7, `bmad-help` is renamed `bmad`. Sofia (`bmad-agent-po`) is new. The SM, QA, quick-flow solo dev and tech-writer agents are retired. Mary, John, Sally and Winston coach through `bmad-facilitate` and no longer show two-letter menu codes, and Amelia is rebuilt. `bmad-party-mode` drops `auto` mode and defaults to `session` (CHANGELOG v7.0.0). Claims below are not rewritten; [V-lab] results stand as observations of 6.12.0.
+
     *Describes BMAD-METHOD v6.12.0 (see `../sources.md`). Tags: [V] traced to a primary doc, [I] inferred, [?] unclear. Source IDs (P2 etc.) refer to the ledger. Reviewed by Carl 2026-09-24. `bmad-project-context` rationale (P32) added unattended 2026-10-07; persona-routing note (Experiment 17) and persona build note (Experiment 18) added 2026-10-09; `bmad-party-mode` entry (P36, read at 6.12.1) added 2026-10-18; Experiment 22 result added 2026-11-07; not yet reviewed.*

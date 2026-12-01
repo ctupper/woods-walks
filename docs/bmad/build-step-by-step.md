@@ -171,6 +171,16 @@ What this means, inferred and not lab-tested (no lab build has gone through this
 
 ??? info "About this page"
 
+    > **[?] re-check at 7.1.0 (re-pinned 2026-12-01).** This page describes 6.12.x. `bmad-build` survives in v7 at `skills/method/bmad-build` but changed in 17 files (CHANGELOG v7.0.0):
+    >
+    > - The route is picked after planning (`workflow.route`: oneshot/full/auto).
+    > - `workflow.review` (none/quick/thorough/auto, default quick) replaces `review_layers`, and the Acceptance Auditor is removed.
+    > - The plan file `<type>-<slug>-plan.md` replaces the spec file.
+    > - Builds stop at `built`, never `done`.
+    > - The ticket tree replaces `epics.md` and `sprint-status.yaml`, so the "Epic context and sprint status" section (P39) is v6-only until the compile step is re-read.
+    >
+    > Claims below are not rewritten; [V-lab] results stand as observations of 6.12.0.
+
     > **Re-verified against the v6.12.0 release (2026-09-19).** This page was first written from a later, unreleased clone (`f033e70`). The route, review, and step-3 sections below were re-read from the release tag (`labs\BMAD-METHOD-v6.12.0\src\bmm-skills\ship\bmad-build`, identical to the installed skill) and rewritten. The clone-only differences are kept in the last section. Tags [V, P18r] mean the release-tag files.
 
     *Describes BMAD-METHOD v6.12.0. Source: `skills/bmad-build/` (source ID P18, see `../sources.md`). Tags: [V, P18] traced to the skill's own files, [I] inferred, [?] unclear. [V-lab] marks claims observed in a lab run (Experiments 2, 3, 4b, 5h, 5i, 9/9b; see [lab-log.md](lab-log.md)). First written unattended 2026-09-19; lab findings added through 2026-09-24; reviewed by Carl 2026-09-24. Experiment 9/9b note under The frozen block added 2026-09-29. "Epic context and sprint status" section (P39, read at 6.12.1) added unattended 2026-10-18, not yet reviewed.*

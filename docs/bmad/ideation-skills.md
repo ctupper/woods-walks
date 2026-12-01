@@ -65,4 +65,6 @@ Both use the append-only memlog and `memlog.py` (`init`, `append --type`, `set -
 
 ??? info "About this page"
 
+    > **[?] re-check at 7.1.0 (re-pinned 2026-12-01).** This page describes 6.12.x. `bmad-forge-idea` and `bmad-brainstorming` survive in v7 but moved to `skills/core-tools/` and both changed (5 and 15 files). Brainstorming's log is now a skill-local `ideas.md`, not `.memlog.md`, and forge-idea keeps state in its working document. CIS is replaced by the Creative module (Clio, `bmad-creative-agent-director`) (CHANGELOG v7.0.0). Claims below are not rewritten; [V-lab] results stand as observations of 6.12.0.
+
     *Describes BMAD-METHOD v6.12.0, read from the release tag (source P25, see `../sources.md`): `src/core-skills/bmad-forge-idea/SKILL.md`, `src/core-skills/bmad-brainstorming/SKILL.md`, `references/headless.md`, the first lines of `references/mode-autonomous.md`, and the first rows and category counts of `assets/brain-methods.csv`. Tags: [V, P25] traced to those files, [I] inferred, [?] unclear. Run unattended in Experiment 6 (both halted on human input, as the files predict) and Experiment 7 (headless flag and prepend tests for brainstorming). Written unattended 2026-09-19; reviewed by Carl 2026-09-24.*

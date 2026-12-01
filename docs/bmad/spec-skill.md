@@ -101,6 +101,8 @@ This matches how `bmad-build` step 1 looks up a story: `{spec_folder}/stories.ya
 
 ??? info "About this page"
 
+    > **[?] re-check at 7.1.0 (re-pinned 2026-12-01).** This page describes 6.12.x. **`bmad-spec` is removed in v7**, replaced by Sofia (`bmad-agent-po`) and the ticket tree (programs, initiatives, epics, stories as markdown tickets with `tickets.toml`) (CHANGELOG v7.0.0, Breaking + Features). Claims below are not rewritten; [V-lab] results stand as observations of 6.12.0.
+
     *Describes BMAD-METHOD v6.12.0. Source: `skills/bmad-spec/` (P19, see `../sources.md`): `SKILL.md`, `assets/spec-template.md`, `assets/stories-schema.md`. Tags: [V, P19] traced to those files, [I] inferred, [?] unclear. [V-lab] marks claims observed in a lab run (Experiments 5 to 5i; see [lab-log.md](lab-log.md)). First written unattended 2026-09-19; lab findings added through 2026-09-24; reviewed by Carl 2026-09-24. "The headless contract" section (P40, read at 6.12.1) added unattended 2026-10-18, not yet reviewed.*
 
     *Release check: read from the clone's `skills/` path. The installed-vs-clone diff (2026-09-19) found this skill differs from the `v6.12.0` release only in `SKILL.md` activation lines (the release loads `user_name`/language and greets by name); spec assets and templates are identical. Substantive claims stand at the release. See [build-step-by-step.md](build-step-by-step.md), last section.*

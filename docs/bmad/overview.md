@@ -110,6 +110,8 @@ Six things observed running BMAD for real, each collapsed by default — expand 
 
 ??? info "About this page"
 
+    > **[?] re-check at 7.1.0 (re-pinned 2026-12-01).** This overview describes 6.12.x. v7 (7.0.0 and 7.1.0, both 2026-11-30) is a ground-up rebuild on the Agent Skills format with a new installer, a `bmad` front door, a ticket tree and `bmad-facilitate`. The v6.12 line is still maintained on the `V6.12` branch (`npx bmad-method@6 install`) (CHANGELOG v7.0.0). Claims below are not rewritten.
+
     *Known gaps list refreshed 2026-10-09 (it had gone stale since 2026-09-24); turned into lists 2026-11-11.*
 
     *For someone who has never seen BMAD. Describes BMAD-METHOD v6.12.0. Tags: [V] traced to the project's own docs or skill files (detail and source IDs on the linked pages), [V-lab] seen in a lab run, [I] inferred. Drafted unattended 2026-09-19 and read by the project owner on 2026-09-20, who found it good. The owner had followed the research closely, so a read by someone who has never seen BMAD would still be stronger evidence. Install note corrected and shortest-path line added unattended 2026-10-18 from the Getting Started docs (P38, 6.12.1), not yet reviewed. "Isn't BMAD too heavy?" box added 2026-11-14 on request, from S3e (secondary) checked against the docs, the lab and the v7 draft (P34); not yet reviewed.*

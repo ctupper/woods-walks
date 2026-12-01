@@ -92,4 +92,6 @@ Change size in the skills the wiki relies on (files / lines, `git diff --shortst
 
 ??? info "About this page"
 
+    > **v7 shipped (7.0.0 and 7.1.0, 2026-11-30); re-pinned to 7.1.0 2026-12-01.** This page's predictions haven't been compared with the release yet. That comparison is the next unit (`STATE.md`).
+
     *Describes **unreleased** BMAD-METHOD `main` at commit `bda3c59` (2026-10-06), which its own changelog calls "a first draft for v7". **Nothing here is a release.** npm `latest` is 6.12.1 and there are no v7 tags (both checked 2026-10-09). Main changes daily, so treat every claim as a snapshot of that commit. Source: the worktree `labs\BMAD-METHOD-v7p-bda3c592` (P34 in `../sources.md`): `CHANGELOG.md` "Unreleased", `docs/start/install-bmad.md`, `docs/plan/set-up-the-ticket-tree.md`, `skills/bmod-method/migration-1.toml` and `retired.toml`, `skills/bmad-build/customize.toml` and `plan-template.md`, `skills/bmad-retrospective/` file list and `references/aggregate-views.md`, and a skill-by-skill diff against the v6.12.0 tag. Tags: [V, P34] traced to those files at that commit, [I] inferred, [?] unclear. Written 2026-10-09 from the files; the install, `bmad setup` and the migration were then run in a lab (Experiment 19, same day). Not yet reviewed.*

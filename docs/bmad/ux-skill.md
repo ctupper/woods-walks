@@ -67,6 +67,8 @@ Documented next steps: `bmad-architecture`, `bmad-create-epics-and-stories`, `bm
 
 ??? info "About this page"
 
+    > **[?] re-check at 7.1.0 (re-pinned 2026-12-01).** This page describes 6.12.x. **Standalone `bmad-ux` is removed in v7**, absorbed into Sally (`bmad-agent-ux-designer`) on `bmad-facilitate` with 8 templates and `DESIGN.md` / `EXPERIENCE.md` / `BRAND.md` companions (CHANGELOG v7.0.0, Breaking + Features). Claims below are not rewritten.
+
     *Describes BMAD-METHOD v6.12.0. Source: `skills/bmad-ux/SKILL.md` (P23, see `../sources.md`); directory listing only for `assets/` and `references/`. Tags: [V, P23] traced to that file, [I] inferred, [?] unclear. Not run in a lab. Written unattended 2026-09-19; reviewed by Carl 2026-09-24. Section on references and assets (P41, read at 6.12.1) added unattended 2026-10-18, not yet reviewed.*
 
     *Release check: read from the clone's `skills/` path. The installed-vs-clone diff (2026-09-19) found this skill differs from the `v6.12.0` release only in `SKILL.md` activation lines (the release loads `user_name`/language and greets by name); substantive claims stand at the release. See [build-step-by-step.md](build-step-by-step.md), last section.*
