@@ -208,7 +208,7 @@ What this changes, inferred and not lab-tested:
     > - `workflow.review` (none/quick/thorough/auto, default quick) replaces `review_layers`, and the Acceptance Auditor is removed.
     > - The plan file `<type>-<slug>-plan.md` replaces the spec file.
     > - Builds stop at `built`, never `done`.
-    > - The ticket tree replaces `epics.md` and `sprint-status.yaml`, so the "Epic context and sprint status" section (P39) is v6-only. The 7.1.0 mechanism is in "Epic context at 7.1.0" (P45, added 2026-12-01 with Carl present, not yet reviewed).
+    > - The ticket tree replaces `epics.md` and `sprint-status.yaml`, so the "Epic context and sprint status" section (P39) is v6-only. The 7.1.0 mechanism is in "Epic context at 7.1.0" (P45, plus "Later: Sofia's side" from P46; both added 2026-12-01 with Carl present, not yet reviewed).
     >
     > Claims below are not rewritten; [V-lab] results stand as observations of 6.12.0.
 

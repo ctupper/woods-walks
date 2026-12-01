@@ -9,7 +9,7 @@
 
 **Held:**
 
-- **Install and update:** install is `npx skills add` plus `bmad setup`, update is `bmad setup` again, and `bmad status` and `retired.toml` exist. 7.1.0 adds a new `npx bmad-method` Skills-CLI wrapper on top. [V, P44 CHANGELOG v7.0.0]
+- **Install and update:** install is `npx skills add` plus `bmad setup`, update is `bmad setup` again, and `bmad status` and `retired.toml` exist. The release also added a new `npx bmad-method` Skills-CLI wrapper on top (in 7.0.0). [V, P44 CHANGELOG v7.0.0]
 - **Initiatives:** `planning_artifacts` and `implementation_artifacts` are no longer read, `active_initiative` sits under `[core]` in `config.user.toml`, and initiatives live in `initiative-<slug>/` folders. [V, P44 CHANGELOG; `docs/reference/configuration.md`, `ticket-tree.md`]
 - **Ticket tree:** it replaces `epics.md` and `sprint-status.yaml`; builds stop at `built` and never write `done`; trackers sync on demand only ("Automatic webhooks are not built in yet"). [V, P44 `set-up-the-ticket-tree.md`, `map-your-tracker.md`, `ticket-tree.md`]
 - **Migration:** `migration-1.toml` still uses `git mv`, archives into `archive-v6`, ends with a never-skip checklist and never pushes. [V, P44 `skills/method/bmod-method/migration-1.toml`]
@@ -21,7 +21,7 @@
 
 - **`bmad-ticket` shipped as an agent.** It's Sofia (`bmad-agent-po`), and it replaces more than predicted: `bmad-spec` and `bmad-correct-course` too, not just sprint planning and epics-and-stories. [V, P44 CHANGELOG; `bmod-method/retired.toml`]
 - **The planning skills were absorbed, not lightly diffed.** `bmad-prd`, `bmad-ux` and `bmad-architecture` are removed, and John, Sally and Winston coach their documents through the new `bmad-facilitate`. The preview's "small diffs; mostly output paths" row for `spec-skill.md`, `prd-skill.md` and `architecture-skill.md` was wrong. [V, P44 CHANGELOG]
-- **Sofia is a fourth altitude** above initiatives: `program-<slug>/`. [V, P44 `ticket-tree.md`, `write-and-slice-the-initiative.md`]
+- **A fourth altitude, the program** (`program-<slug>/`), sits above initiatives. [V, P44 `ticket-tree.md`, `write-and-slice-the-initiative.md`]
 - **Stories get files at epic inception by default.** The preview said "an entry needs no file to be built". At 7.1.0, Sofia writes a Refined Story file `story-<slug>.md` at epic inception by default, and `bmad-build` still writes `story-<slug>-plan.md` beside it. [V, P44 `ticket-tree.md` lines 39–40]
 - **Cross-epic ordering is checked by script.** `tickets.py status` flags `unpinned_after`, `undeclared_after` and `order_conflict` "so broken cross-epic ordering is caught before implementation". Shared decisions go to Winston's shared architecture. That's a second mechanism, alongside the planning-time one the preview named, for the cross-epic gap in [systemic-findings.md](systemic-findings.md). Whether it would catch Experiment 9b's case is untested. [V, P44 `ticket-tree.md`; I; ?]
 - **`built` now unblocks downstream stories.** "A story at `built` satisfies entry-level `after` prerequisites", so the next story can start before a person marks the first one `done`. Together with quick review by default, the cross-story window where B1 slipped through likely widens. [V, P44 `ticket-tree.md` line 203; I]
