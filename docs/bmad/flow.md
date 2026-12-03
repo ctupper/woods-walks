@@ -226,6 +226,8 @@ One lab observation so far: `bmad-help` on a tiny idea recommended skipping the 
 
 ??? info "About this page"
 
+    > **v7 page: [v7-flow.md](v7-flow.md)** (2026-12-03). This page stays as the v6 description (Carl, 2026-12-01).
+    >
     > **[?] re-check at 7.1.0 (re-pinned 2026-12-01).** This page describes 6.12.x. v7 reorganizes the flow around four altitudes (story, epic, initiative, program) and a ticket tree run by Sofia and built by Amelia. Several cited docs are removed at 7.1.0: `choose-a-planning-path`, `explore-and-validate-an-idea`, `define-requirements-and-a-specification`, `break-work-into-stories-and-track-it`, `research-a-decision`, `finish-an-epic` (now `docs/learn/`) and `use-web-bundles` (web bundles removed). Every other cited doc changed. `bmad-correct-course`, `bmad-sprint-planning` and `bmad-create-epics-and-stories` are removed (CHANGELOG v7.0.0). Claims below are not rewritten; [V-lab] results stand as observations of 6.12.0.
 
     *Describes BMAD-METHOD v6.12.0. Tags: [V] traced to primary doc (source IDs in `../sources.md`), [I] inferred, [?] unclear, [V-lab] observed in a lab run (Experiments 1 to 5i; see [lab-log.md](lab-log.md)). First written 2026-09-19; lab notes added through 2026-09-24; reviewed by Carl 2026-09-24. "After the build: generating more tests" added unattended 2026-09-26 (P29), "walking a human through the change" 2026-10-03 (P31), the Getting Deeper worked example 2026-10-07 (P33), the walkthrough lab note 2026-10-09 (Experiment 17), and the web-bundles note 2026-10-18 (P37, read at 6.12.1), all not yet reviewed.*
