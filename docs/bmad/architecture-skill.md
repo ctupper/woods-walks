@@ -63,6 +63,8 @@ Run on a small generic legacy toy: an order-entry app whose business rules live 
 
 ??? info "About this page"
 
+    > **v7 page: [v7-facilitate.md](v7-facilitate.md)** (2026-12-03). This page stays as the v6 description (Carl, 2026-12-01).
+    >
     > **[?] re-check at 7.1.0 (re-pinned 2026-12-01).** This page describes 6.12.x. **Standalone `bmad-architecture` is removed in v7**, absorbed into Winston (`bmad-agent-architect`) on `bmad-facilitate` with 12 templates, including `arch-spine`, `arch-epic` and `migration-plan` (CHANGELOG v7.0.0, Breaking + Features). Whether the spine, coaching default, reviewer gate and linter survive inside the templates is unchecked. Claims below are not rewritten; [V-lab] results stand as observations of 6.12.0.
 
     *Describes BMAD-METHOD v6.12.0. Source: `skills/bmad-architecture/` (P21, see `../sources.md`): `SKILL.md`, first ~70 lines of `assets/spine-template.md`, first ~25 lines of `references/reviewer-gate.md` and of `scripts/lint_spine.py`. Tags: [V, P21] traced to those files, [I] inferred, [?] unclear, [V-lab] observed in a lab run. Run in the lab once (Experiment 11, brownfield, see [lab-log.md](lab-log.md)). Written unattended 2026-09-19; reviewed by Carl 2026-09-24; lab section added 2026-10-02.*
