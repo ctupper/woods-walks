@@ -62,6 +62,7 @@ nav:
       - Versions:
           - Updating BMad: bmad/updating-bmad.md
           - v7 Preview: bmad/v7-preview.md
+          - "v7: Flow": bmad/v7-flow.md
           - "v7: Sofia": bmad/v7-sofia.md
       - Lab:
           - Logs: bmad/lab-log.md
