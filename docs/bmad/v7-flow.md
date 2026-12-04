@@ -122,4 +122,4 @@ All [I], not lab-tested on 7.1.0:
     - *`docs/learn/learn-and-adjust.md`*
     - *`docs/plan/plan-inside-an-organization.md` (Where Sign-Off Happens, and the mid-flight change steps)*
 
-    *Cross-references to P45 and P46 via [v7-sofia.md](v7-sofia.md) and [build-step-by-step.md](build-step-by-step.md). Tags: [V] traced to those files, [I] inferred, [?] unchecked. No lab has run 7.1.0. Second v7 page (Carl's 2026-12-01 decision: v6 pages kept, v7 pages beside them). Drafted 2026-12-03 with Carl present; not yet reviewed.*
+    *Cross-references to P45 and P46 via [v7-sofia.md](v7-sofia.md) and [v7-build.md](v7-build.md) (the P45 section moved there from [build-step-by-step.md](build-step-by-step.md) on 2026-12-03). Tags: [V] traced to those files, [I] inferred, [?] unchecked. No lab has run 7.1.0. Second v7 page (Carl's 2026-12-01 decision: v6 pages kept, v7 pages beside them). Drafted 2026-12-03 with Carl present; not yet reviewed.*

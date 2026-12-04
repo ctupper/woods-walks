@@ -95,7 +95,7 @@ This replaces `bmad-correct-course`. **"No proposal file."** Sofia maps the blas
 | Readiness gate (PASS / CONCERNS / FAIL) | Ticket, Set, Tree and Dependencies checks (`validate-checks.md`); no named readiness verdict |
 | `bmad-correct-course` with a change proposal | REPLAN, no proposal file, specialists in fresh chats |
 | Memlog → `SPEC.md` | Memlog → container Requirements (same model) |
-| Epic context compiled at build time | Ticket + companions read at build time ([build-step-by-step.md](build-step-by-step.md), "Epic context at 7.1.0") |
+| Epic context compiled at build time | Ticket + companions read at build time ([v7-build.md](v7-build.md), "The context") |
 
 [V on each v7 cell, P44 to P47; I on the readiness and correct-course mapping]
 
