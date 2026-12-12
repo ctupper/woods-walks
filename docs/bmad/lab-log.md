@@ -31,6 +31,7 @@
     - [Experiment 23](#experiment-23-does-the-compiled-epic-context-keep-a-late-decision) — the planted export decision survived the epic compile with its reasons, but export got its own epic and the acceptance criteria also carried it, so this was the easy case.
     - [Experiment 24](#experiment-24-does-a-late-decision-survive-in-a-broad-epic) — six compiles of one broad epic: the export format came through concrete every time, even with the architecture doc as its only source, but the toy is too small to make the compile choose.
     - [Experiment 25](#experiment-25-does-the-shared-path-pin-reach-each-skill) — the team recipe's pinned planning path split the skills on 6.12.0 exactly as the source predicted, and reached all five tested on 6.12.1.
+    - [Experiment 26](#experiment-26-what-v7-does-with-old-and-broken-overrides) — on 7.1.0, a leftover v6 review override halts `bmad-build`, an unknown key in an agent's file passes silently, and the v6 cleanup deletes overrides for removed skills after backing them up.
 
 ## Experiment 1 — Install and skill load
 
@@ -1445,6 +1446,39 @@ Each variant was compiled three times in a fresh `claude -p` session, $2.25 for 
 **What this does not show.** Five skills, one run each, activation only. The other skills on the 6.12.0 list and the five agents were not run. The `implementation_artifacts` and `document_output_language` pins were set but not graded.
 
 **Harness mistake (mine):** the first pass allowed `uv` under Bash only, and the agents used PowerShell, so `uv run` was blocked. 6.12.0's `bmad-build` never rendered, and on 6.12.1 agents read the config files themselves after the resolver was refused. That pass is discarded (kept in `labs\lab25-out`, $2.73). The results above are the rerun with shell tools allowed, $1.85, no tool errors.
+
+## Experiment 26 — what v7 does with old and broken overrides
+
+*2026-12-12, on demand. Scripts only: no model session ran.*
+
+**Question:** [v7-updating.md](v7-updating.md) says some v6 override files will stop a skill at 7.1.0 and others will be dropped. Do BMAD's own scripts do that?
+
+**Setup:** `labs\lab26-v7-overrides`, a fresh git repo with the `core-tools` and `method` skills copied from the pinned 7.1.0 worktree into `.claude/skills/`. `_bmad/` was created by `setup.py` with default answers. Each test planted one file, then ran `render_skill.py`, `resolve_customization.py`, `setup.py` or `migrate_v6.py` directly.
+
+**Expected (P52):** undeclared keys halt rendered skills; rules skip them; personal rules outrank the team's skill file; renamed skills' files move; removed skills' files are flagged, then deleted by the cleanup.
+
+| Planted | Observed [V-lab] | Expected? |
+|---|---|---|
+| Nothing (control) | `bmad-build` renders | yes |
+| `review_layers` in `bmad-build.toml` | `HALT: ... sets keys bmad-build does not declare: workflow.review_layers` | yes |
+| `open_spec` in `bmad-build.toml` | Same halt, naming `workflow.open_spec` | yes |
+| `review = "thorough"` in `bmad-build.toml` | Renders; resolves to `thorough` | yes |
+| `activation_steps_prepend` in `bmad-walkthrough.toml` | Halts, naming the key | yes |
+| Unknown key in `rules.toml`, matching `bmad-*` | `bmad-build` renders normally | yes |
+| Unknown key in `bmad-agent-pm.toml` (not a rendered skill) | Passed through, no warning, exit 0. `--check` reports `unknown-key` | yes |
+| Personal rule `review = "none"` for `bmad-*`, with the team's `bmad-build.toml` set to `thorough` | Resolves to `none` | yes |
+| `bmad-quick-dev.toml`, then a second setup | Renamed to `bmad-build.toml`, content identical | yes |
+| `bmad-agent-pm.toml`, `bmad-prd.toml`, `bmad-ux.user.toml`, `custom/config.toml`, then a second setup | All byte-identical | yes |
+| Hand edit to `output_folder` in `_bmad/config.toml`, then a second setup | Kept | yes |
+| v6 cleanup (`--clean`) | Deleted `bmad-prd.toml` and `bmad-ux.user.toml`, removed `document_output_language` from the team config, removed `bmm/config.yaml`. `bmad-agent-pm.toml` and `bmad-build.toml` stayed. The backup held every custom file | yes |
+
+**Findings:**
+
+1. **One person's `rules.user.toml` can switch off a team's review setting.** The file is gitignored, so nobody else sees it. [V-lab on the resolved value; I on the consequence]
+2. **The halt message is clear.** It names the file, the skill and the key. [V-lab]
+3. **The silent case is the agents.** John, Mary, Sally and Winston aren't rendered, so a misspelled key in their files gives no sign. [V-lab, the same check run on all four]
+
+**What this does not show.** The installer, the chat-driven `/bmad setup` (which asks before cleaning up), the migration, a real version change, or whether an agent obeys a setting that resolves correctly.
 
 ---
 

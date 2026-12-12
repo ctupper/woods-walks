@@ -3,7 +3,7 @@
 The v7 counterpart of [updating-bmad.md](updating-bmad.md). The v6 page stays as it is; this page describes 7.1.0.
 
 !!! tip "TL;DR"
-    v7 splits the job in two: one command puts the **skills** in your coding tool, then `/bmad setup` builds the project's **`_bmad/` folder**. Run setup again after every update. The old rule still holds: put customizations in `_bmad/custom/` and never edit installed files. Going from v6 to v7 is different from a normal update. Overrides for skills that v7 removed (PRD, UX, architecture, spec and others) have nowhere to go, and an old review setting will stop `bmad-build` until you remove it. Back up first, and list your override files before you start. [V, P52]
+    v7 splits the job in two: one command puts the **skills** in your coding tool, then `/bmad setup` builds the project's **`_bmad/` folder**. Run setup again after every update. The old rule still holds: put customizations in `_bmad/custom/` and never edit installed files. Going from v6 to v7 is different from a normal update. Overrides for skills that v7 removed (PRD, UX, architecture, spec and others) have nowhere to go, and an old review setting will stop `bmad-build` until you remove it. Back up first, and list your override files before you start. [V, P52; the override claims also checked by running BMAD's scripts, [Experiment 26](lab-log.md#experiment-26-what-v7-does-with-old-and-broken-overrides)]
 
 ## Install
 
@@ -74,14 +74,14 @@ persistent_facts = ["file:{project-root}/docs/api-standards.md"]
 
 Two things to know:
 
-- **Personal rules outrank the team's file for a single skill.** A pattern in your `rules.user.toml` can override a deliberate team setting in `bmad-build.toml`. [V, P52 on the order; I on the effect]
-- **A typo is handled differently in each place.** In `rules.toml`, a key the skill doesn't have is skipped. In `<skill>.toml`, the same typo stops a rendered skill (next section). [V, P52 `configuration.md`, `render_skill.py`]
+- **Personal rules outrank the team's file for a single skill.** A pattern in your `rules.user.toml` can override a deliberate team setting in `bmad-build.toml`. In the lab, a personal `review = "none"` rule for `bmad-*` beat the team's `review = "thorough"`. [V, P52; V-lab, Experiment 26]
+- **A typo is handled differently in each place.** In `rules.toml`, a key the skill doesn't have is skipped. In `<skill>.toml`, the same typo stops a rendered skill (next section). [V, P52 `configuration.md`, `render_skill.py`; V-lab, Experiment 26]
 
 ### A bad override stops some skills and not others
 
-Eight Method skills are **rendered**, meaning a script builds their instructions on each run: Amelia, Sofia, `bmad-build`, `bmad-build-auto`, `bmad-code-review`, `bmad-walkthrough`, `bmad-retrospective` and `bmad-qa-generate-e2e-tests`. If an override sets a key one of these skills doesn't declare, that skill halts and names the file and key. [V, P52 `SKILL.md` files, `render_skill.py`]
+Eight Method skills are **rendered**, meaning a script builds their instructions on each run: Amelia, Sofia, `bmad-build`, `bmad-build-auto`, `bmad-code-review`, `bmad-walkthrough`, `bmad-retrospective` and `bmad-qa-generate-e2e-tests`. If an override sets a key one of these skills doesn't declare, that skill halts and names the file and key. [V, P52 `SKILL.md` files, `render_skill.py`; V-lab for `bmad-build` and `bmad-walkthrough`, Experiment 26]
 
-Other skills merge the file without that check, so an unknown key is likely ignored without a word. [V, P52 `resolve_customization.py`, `config_utils.py`; I on the effect] `bmad-customize` runs the check for you. After a hand edit, ask it to check the file. [V, P52 `customize-bmad.md`; I on the advice]
+Other skills merge the file without that check. An unknown key in Mary's, John's, Sally's or Winston's file was passed along with no warning, and only the separate `--check` command reported it. [V-lab, Experiment 26] `bmad-customize` runs that check for you. After a hand edit, ask it to check the file. [V, P52 `customize-bmad.md`; I on the advice]
 
 ## Moving from v6 to v7
 
@@ -100,13 +100,13 @@ The documented order: back up `_bmad/` and `_bmad-output/`, install the v7 skill
 | `user_name`, `communication_language`, `document_output_language`, `user_skill_level` | No longer read, and no built-in key replaces them |
 | `[agents.*]` roster entries in config | Gone. Agent details come from the skills and `_bmad/custom/` |
 
-[V, P52: CHANGELOG v7.0.0, `retired.toml`, `migrate_v6.py`, `migrate-an-old-module.md`, and a comparison of every `customize.toml`'s top-level keys at v6.12.0 and v7.1.0. The halts follow from that comparison plus `render_skill.py`; none was run.]
+[V, P52: CHANGELOG v7.0.0, `retired.toml`, `migrate_v6.py`, `migrate-an-old-module.md`, and a comparison of every `customize.toml`'s top-level keys at v6.12.0 and v7.1.0. V-lab, Experiment 26: the `review_layers`, `open_spec` and walkthrough halts, the `bmad-quick-dev.toml` rename, the cleanup deleting `bmad-prd.toml` and `bmad-ux.user.toml`, and the cleanup removing `document_output_language`.]
 
 **To keep a v6 document customization, rebuild it.** A required PRD section becomes a template extension in `_bmad/custom/facilitate-templates/`. A standing rule for all documents goes in `bmad-facilitate.toml`. [V, P52 `adopt-bmad-across-a-team.md`] See [v7-facilitate.md](v7-facilitate.md).
 
 ### The cleanup
 
-Setup lists the v6 leftovers and asks once before removing them: old installer files, old settings, and overrides for skills that aren't installed. It first copies `_bmad/` to `.v6-v7-migration-backup-<datetime>/`. [V, P52 `references/setup.md`, `migrate_v6.py`] **That copy doesn't include your planning documents.** The migration makes the fuller one. [V, P52 `migration-1.toml`]
+Setup lists the v6 leftovers and asks once before removing them: old installer files, old settings, and overrides for skills that aren't installed. It first copies `_bmad/` to `.v6-v7-migration-backup-<datetime>/`, and in the lab the deleted override files were there. [V, P52 `references/setup.md`, `migrate_v6.py`; V-lab, Experiment 26] **That copy doesn't include your planning documents.** The migration makes the fuller one. [V, P52 `migration-1.toml`]
 
 ### The migration
 
@@ -137,14 +137,14 @@ Setup lists the v6 leftovers and asks once before removing them: old installer f
 | `_bmad/config.toml` on update | Regenerated, old copy kept as `.bak` | New keys added; existing keys kept |
 | Central overrides | Ignored by many skills on 6.12.0, fixed in 6.12.1 | One shared resolver; the old YAML files aren't read |
 | One rule for many skills | Repeat it in each file | `rules.toml` |
-| Unknown override key | Not checked by this project | Halts the eight rendered skills |
+| Unknown override key | No check found in the renderer | Halts the eight rendered skills |
 | Config formats | TOML plus leftover YAML | TOML only |
 
 [V on v7 cells, P52; v6 cells from [updating-bmad.md](updating-bmad.md)]
 
 ## What this means
 
-All [I], not lab-tested on 7.1.0:
+All [I]. Experiment 26 supports the first two; the last is untested:
 
 - **"Customizations survive updates" holds within a version line, not across v6 to v7.** A team with PRD, UX or architecture overrides has real rework to plan for.
 - **Check three things before upgrading a customized project:** which files are in `_bmad/custom/`, whether any of them sets a review layer, and whether anyone relies on the output-language setting.
@@ -152,7 +152,8 @@ All [I], not lab-tested on 7.1.0:
 
 ## Not yet checked
 
-- Any of this run on 7.1.0: a clean install, an update with overrides in place, or a v6 project with custom files. The last is the most useful, because Experiment 19 had only default custom files. [?]
+- The full path on 7.1.0. Experiment 26 ran BMAD's scripts directly, so it skipped the installer, the chat-driven `/bmad setup`, and the migration. A real v6 project with custom files is the most useful next test. [?]
+- A true version-to-version update. Experiment 26 re-ran setup at the same version: override files stayed byte-identical and a hand edit to `_bmad/config.toml` was kept. [V-lab; ? for a newer release]
 - The `npx bmad-method` installer itself. It lives in a separate repository (`bmad-code-org/bmad-installer`) that wasn't read. [?]
 - Whether a 6.12 override that sets only still-valid keys behaves the same in v7. Key names were compared, not meanings or nested keys. [?]
 - Whether any setting reliably replaces `document_output_language`. A `persistent_facts` line is the obvious thing to try. [?]
@@ -162,4 +163,4 @@ All [I], not lab-tested on 7.1.0:
 
 ??? info "About this page"
 
-    *Describes BMAD-METHOD **v7.1.0** (tag `v7.1.0`, worktree `labs\BMAD-METHOD-v7.1.0`). Source P52 in `../sources.md`, which says what was read in full and what was only searched. npm `latest` was 7.2.1 on 2026-12-12; this page doesn't cover it. Tags: [V] traced to those files, [V-lab] seen in a lab run on the version named, [I] inferred, [?] unchecked. No lab has run 7.1.0. Sixth v7 page (Carl's 2026-12-01 decision: v6 pages kept, v7 pages beside them). Drafted 2026-12-12 at Carl's go-ahead; not yet reviewed.*
+    *Describes BMAD-METHOD **v7.1.0** (tag `v7.1.0`, worktree `labs\BMAD-METHOD-v7.1.0`). Source P52 in `../sources.md`, which says what was read in full and what was only searched. npm `latest` was 7.2.1 on 2026-12-12; this page doesn't cover it. Tags: [V] traced to those files, [V-lab] seen in a lab run on the version named, [I] inferred, [?] unchecked. Experiment 26 ran 7.1.0's setup, rendering and cleanup scripts; no agent session or build has run on 7.1.0. Sixth v7 page (Carl's 2026-12-01 decision: v6 pages kept, v7 pages beside them). Drafted 2026-12-12 at Carl's go-ahead; not yet reviewed.*
