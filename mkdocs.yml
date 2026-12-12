@@ -66,6 +66,8 @@ nav:
           - "v7: Sofia": bmad/v7-sofia.md
           - "v7: Planning Documents": bmad/v7-facilitate.md
           - "v7: Building": bmad/v7-build.md
+          - "v7: Agents": bmad/v7-agents.md
+          - "v7: Installing and Updating": bmad/v7-updating.md
       - Lab:
           - Logs: bmad/lab-log.md
           - Systemic Findings: bmad/systemic-findings.md
