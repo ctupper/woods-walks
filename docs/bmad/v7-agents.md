@@ -92,7 +92,9 @@ At 7.1.0:
 - No development skill in the Method module tells the agent to write tests first. The phrase "test-first" appears only in Winston's `agent-readiness` material. [V, P51, grep of `skills/method`]
 - Testing is still checked in other ways: a failing command in the plan's Verification section is unfinished work, and each row of an edge-case matrix needs a passing test. [V, P51 `step-03-implement.md`]
 
-**Adding it back isn't as simple as editing Amelia.** Her file says `persistent_facts` "holds inside every skill Amelia invokes, so this is where a rule for all development work goes". [V, P51] But on the full route, `bmad-build` hands the work to a subagent "with no prior conversation context", with the plan as its "sole source of truth", and tells the caller not to add house-style rules to the dispatch. [V, P51 `customize.toml` `implementation_handoff`, `step-03-implement.md`] So a rule given only to Amelia probably reaches a oneshot build, which runs in her session, but reaches a full-route build only if it gets into the plan. [I] `AGENTS.md`, or a change to `bmad-build` itself, looks like the safer home for a test-first rule. [I] None of this has been run. [?]
+**Adding it back isn't as simple as editing Amelia.** Her file says `persistent_facts` "holds inside every skill Amelia invokes, so this is where a rule for all development work goes". [V, P51] But on the full route, `bmad-build` hands the work to a subagent "with no prior conversation context", with the plan as its "sole source of truth", and tells the caller not to add house-style rules to the dispatch. [V, P51 `customize.toml` `implementation_handoff`, `step-03-implement.md`] So a rule given only to Amelia probably reaches a oneshot build, which runs in her session, but reaches a full-route build only if it gets into the plan. [I]
+
+**The documented route is to change the handoff itself.** For failing acceptance tests before code, the docs say to customize `bmad-build`'s implementation handoff with `bmad-customize`, using the TEA module's red mode. That applies to the full route only. [V, P52 `docs/build/test-completed-work.md`] For every build on any route, `AGENTS.md` looks like the safer home. [I] None of this has been run. [?]
 
 ## Party mode
 
@@ -106,7 +108,7 @@ All [I], not lab-tested on 7.1.0:
 
 - **Agents matter more than they did.** In v6 an agent was mostly a menu over skills you could call yourself. In v7 the PRD, UX and architecture skills are gone as separate commands, so the agent is the natural way in, though `bmad-facilitate` can still be called directly.
 - **v7 traded persona color for working rules.** The practitioner names went and concrete instructions took their place. That fits the maintainers' own report that personality framing made no difference to a reviewer's results ([agents.md](agents.md), Open).
-- **A team that relied on Amelia's test-first habit should check after upgrading.** Nothing in the files read here warns that it changed.
+- **A team that relied on Amelia's test-first habit should check after upgrading.** The v7 changelog doesn't list the change; it mentions only opt-in test-first support through `implementation_handoff`. [V, P52 CHANGELOG v7.0.0]
 
 ## Not yet checked
 
@@ -120,4 +122,4 @@ All [I], not lab-tested on 7.1.0:
 
 ??? info "About this page"
 
-    *Describes BMAD-METHOD **v7.1.0** (tag `v7.1.0`, worktree `labs\BMAD-METHOD-v7.1.0`). Source P51 in `../sources.md`, which says what was read in full and what was only searched or compared. v6 comparisons come from P12, P22 and P36. npm `latest` was 7.2.1 on 2026-12-12; this page doesn't cover it. Tags: [V] traced to those files, [V-lab] seen in a lab run on 6.12.x, [I] inferred, [?] unchecked. No lab has run 7.1.0. Fifth v7 page (Carl's 2026-12-01 decision: v6 pages kept, v7 pages beside them). Drafted unattended 2026-12-12; not yet reviewed.*
+    *Describes BMAD-METHOD **v7.1.0** (tag `v7.1.0`, worktree `labs\BMAD-METHOD-v7.1.0`). Source P51 in `../sources.md`, which says what was read in full and what was only searched or compared. v6 comparisons come from P12, P22 and P36. npm `latest` was 7.2.1 on 2026-12-12; this page doesn't cover it. Tags: [V] traced to those files, [V-lab] seen in a lab run on 6.12.x, [I] inferred, [?] unchecked. No lab has run 7.1.0. Fifth v7 page (Carl's 2026-12-01 decision: v6 pages kept, v7 pages beside them). Drafted unattended 2026-12-12; the test-first section was corrected later that day, when a second read found the docs' opt-in route (P52). Not yet reviewed.*
