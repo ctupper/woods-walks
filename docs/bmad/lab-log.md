@@ -32,6 +32,7 @@
     - [Experiment 24](#experiment-24-does-a-late-decision-survive-in-a-broad-epic) — six compiles of one broad epic: the export format came through concrete every time, even with the architecture doc as its only source, but the toy is too small to make the compile choose.
     - [Experiment 25](#experiment-25-does-the-shared-path-pin-reach-each-skill) — the team recipe's pinned planning path split the skills on 6.12.0 exactly as the source predicted, and reached all five tested on 6.12.1.
     - [Experiment 26](#experiment-26-what-v7-does-with-old-and-broken-overrides) — on 7.1.0, a leftover v6 review override halts `bmad-build`, an unknown key in an agent's file passes silently, and the v6 cleanup deletes overrides for removed skills after backing them up.
+    - [Experiment 27](#experiment-27-what-the-coverage-check-catches-and-misses) — 7.2.1's `tickets.py trace` caught missing requirements, bad ids and dropped plan ids, but passed an uncited invariant and two unordered stories sharing code as clean; it exits 0 either way.
 
 ## Experiment 1 — Install and skill load
 
@@ -1481,6 +1482,41 @@ Each variant was compiled three times in a fresh `claude -p` session, $2.25 for 
 **Rerun on 7.2.1 (2026-12-12, after the re-pin decision):** the same tests in `labs\lab26b-v721`, with skills from the 7.2.1 worktree, gave the same results. Two checks weren't repeated: that a valid `review` value renders, and the `--check` command. [V-lab]
 
 **What this does not show.** The installer, the chat-driven `/bmad setup` (which asks before cleaning up), the migration, a real version change, or whether an agent obeys a setting that resolves correctly.
+
+## Experiment 27 — what the coverage check catches and misses
+
+*2026-12-13, with Carl. Scripts only: no model session ran.*
+
+**Question:** 7.2.0 added `tickets.py trace` ("deterministic coverage audit") and `spec_lint.py`. What do they catch, and would they notice a B1-shaped problem?
+
+**Setup:** `labs\lab27-trace`, with skills from the 7.2.1 worktree. `mk.py` writes one refined epic: two requirements, one invariant, one OKR, and two stories with no order between them. Both stories are about the same store of notes. Each case changes one thing, then runs `trace`.
+
+**Expected (P54, source and docs):** gaps in requirements, OKRs, context files and plans are flagged. The CHANGELOG says coverage includes invariants, so an uncited invariant should be flagged too. A shared-code overlap should not be, since the script never reads code.
+
+| Case | `clean` | Reported | Expected? |
+|---|---|---|---|
+| Complete epic, both stories on the same store, no `after` | true | Nothing | yes |
+| Story 1 covers nothing | false | `uncovered_ids: REQ-01` | yes |
+| Story 1 cites `REQ-09` | false | `uncovered_ids`, `dangling_covers` | yes |
+| **No story cites `INV-1`** | **true** | **Nothing** | **no** |
+| Story 1 cites `INV-7` | false | `dangling_invariants` | yes |
+| Story 2 doesn't claim `OKR-1`, but covers the requirement that measures it | true | Nothing | yes |
+| No requirement measures `OKR-1` | false | `unmapped_okrs` | yes |
+| A missing `context:` file | false | `missing_context` | yes |
+| Build plan cites its ids | true | Nothing missing | yes |
+| Build plan cites none | false | `plan_coverage.missing_ids: REQ-01, INV-1` | yes |
+
+`tickets.py status` showed no order flags on the complete epic, and `next` listed both stories as ready to start.
+
+**`spec_lint.py`:** eight planted lines. It flagged all six wording faults (no `shall`, "fast", passive, `IF` without `THEN`, two `shall`s, over 25 words). It passed the one good line, and also a line that contradicted it.
+
+**Findings [V-lab]:**
+
+1. **Invariants are checked in one direction only.** Citing one that doesn't exist is an error. Declaring one that nobody cites is not. The output lists `declared_invariants`, so it can be checked by eye.
+2. **Exit code 0 in every `trace` case,** including the failures. `spec_lint.py` also exits 0 unless given `--fail-on-findings`, which wasn't run.
+3. **B1's shape passes.** Two unordered stories on the same code are clean and both ready.
+
+**What this does not show.** The overlap was only described in the stories; no code existed. Sofia's own review agents, which are told to look for shared code, weren't run. Nothing was tested at the initiative or program level.
 
 ---
 
