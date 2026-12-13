@@ -49,7 +49,7 @@ Rules worth knowing [V, P47 `workflow.md`]:
 
 ## How a container ticket gets written (SPEC)
 
-Sofia reads the input plus any linked `sources:` and `companions:` in one pass, then writes a ticket with Outcome, `R<n>` Requirements, Constraints, `Done when`, Boundaries, typed References, and `Assumption:` / `Open question:` lines. [V, P46 `spec.md`]
+Sofia reads the input plus any linked `sources:` and `companions:` in one pass, then writes a ticket with Outcome, `R<n>` Requirements, Constraints, `Done when`, Boundaries, typed References, and `Assumption:` / `Open question:` lines. [V, P46 `spec.md`] **[?] re-check at 7.2.1:** separate initiative, epic and story templates replace the single one. Requirements use a fixed `WHEN ... shall` form (EARS) and keep the PRD's own ids (`CAP-N`, `E0X-REQ-xx`, `INV-N`, `OKR-N`) instead of new `R<n>` numbers. "Constraints" became "Invariants". Old trees still work.
 
 - **The memlog is the authority, as in v6.** `.memlog.md` is append-only. Each run re-derives the Requirements, Constraints, Assumption and Open question lines from it, and a change goes into the memlog, "never into them by hand". Title, outcome, boundaries and `Decision:` / `Parked:` / `Source conflict:` notes are left alone. [V, P46 `spec.md` Memory and derivation] Compare [spec-skill.md](spec-skill.md), "The memlog: the real source of truth". [I]
 - **A PRD map is adopted verbatim.** If John's PRD has an Epic Map (`E01`..) or a story slice map, Sofia uses its names, boundaries and scope as given and flags only "real code, invariant, or scope conflicts". [V, P46 `slice.md`]
@@ -62,7 +62,7 @@ Sofia reads the input plus any linked `sources:` and `companions:` in one pass, 
 - **Initiative into epics:** with a PRD Epic Map, the split is settled. Without one, "1 capability = 1 epic", and rollout or pilot phases are never cut as epics. Decisions several epics share get one home: an architecture spine section, or a `hitl` story in the opening epic that the others wait on. [V, P46 `slice.md`, `validate-checks.md` Tree]
 - **Epics start thin** (`refined: false`, no Requirements) and get refined before their stories are planned. Refining passes a "PRD judgment gate": at real stakes, open product questions send the user to John in a fresh chat. [V, P46 `slice.md` Refining an epic]
 - **Epic into stories:** "cohesive end-to-end journeys", typically 1 to 3 per epic, never horizontal layers ("a migration, endpoint, screen, validation, or isolated config"). There are no standalone setup or go-live stories. "Stories touching the same code form one ordered lane." [V, P46 `slice.md`]
-- **Every story is detailed at epic inception by default** into a **Refined Story**: Given/When/Then functional and measurement criteria citing the epic's `R<m>`. Sofia opens every referenced file to check that paths and anchors resolve, and the user approves each story. Leaving stories thin until pickup is opt-in. [V, P46 `slice.md`; P47 `ticket.md`]
+- **Every story is detailed at epic inception by default** into a **Refined Story**: Given/When/Then functional and measurement criteria citing the epic's `R<m>`. Sofia opens every referenced file to check that paths and anchors resolve, and the user approves each story. Leaving stories thin until pickup is opt-in. [V, P46 `slice.md`; P47 `ticket.md`] **[?] re-check at 7.2.1:** new stories use `WHEN ... shall` requirements plus a verification table. Given/When/Then stories still work.
 
 ## Writing one ticket (REFINE)
 
@@ -91,7 +91,7 @@ This replaces `bmad-correct-course`. **"No proposal file."** Sofia maps the blas
 |---|---|
 | `bmad-spec` → `SPEC.md` in `specs/spec-<slug>/` | SPEC → `<type>-<slug>.md` container ticket, at any level |
 | `stories.yaml` / `epics.md` + `sprint-status.yaml` | `tickets.toml` per container; status in plan files |
-| Stories carried as spec sections or story files | Refined Story per story, Given/When/Then, written at epic inception |
+| Stories carried as spec sections or story files | Refined Story per story, Given/When/Then (changed in 7.2), written at epic inception |
 | Readiness gate (PASS / CONCERNS / FAIL) | Ticket, Set, Tree and Dependencies checks (`validate-checks.md`); no named readiness verdict |
 | `bmad-correct-course` with a change proposal | REPLAN, no proposal file, specialists in fresh chats |
 | Memlog → `SPEC.md` | Memlog → container Requirements (same model) |
@@ -117,6 +117,8 @@ All [I], untested on 7.1.0:
 ---
 
 ??? info "About this page"
+
+    > **[?] re-check at 7.2.1 (re-pinned 2026-12-12).** **The page most affected.** 7.2.0 changed how Sofia writes tickets: new templates, the `WHEN ... shall` format, ids kept from the PRD, an advisory wording check (`spec_lint.py`), and a coverage check (`tickets.py trace`). `slice.md`, `spec.md`, `ticket.md` and `validate-checks.md` all changed. The direct quotes checked on this page still appear at 7.2.1. Affected claims are marked, not rewritten.
 
     *Describes BMAD-METHOD **v7.1.0** (tag `v7.1.0`, worktree `labs\BMAD-METHOD-v7.1.0`). Sources:*
 

@@ -1478,6 +1478,8 @@ Each variant was compiled three times in a fresh `claude -p` session, $2.25 for 
 2. **The halt message is clear.** It names the file, the skill and the key. [V-lab]
 3. **The silent case is the agents.** John, Mary, Sally and Winston aren't rendered, so a misspelled key in their files gives no sign. [V-lab, the same check run on all four]
 
+**Rerun on 7.2.1 (2026-12-12, after the re-pin decision):** the same tests in `labs\lab26b-v721`, with skills from the 7.2.1 worktree, gave the same results. Two checks weren't repeated: that a valid `review` value renders, and the `--check` command. [V-lab]
+
 **What this does not show.** The installer, the chat-driven `/bmad setup` (which asks before cleaning up), the migration, a real version change, or whether an agent obeys a setting that resolves correctly.
 
 ---

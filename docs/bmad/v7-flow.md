@@ -14,7 +14,7 @@ The v7 counterpart of [flow.md](flow.md). The v6 page stays as it is; this page 
 | Build and verify | Does it work as intended? | Reviewed, tested, committed code "that a person has marked done" | Amelia (`bmad-agent-dev`); `bmad-build`, `bmad-build-auto`, `bmad-code-review`, `bmad-walkthrough`, `bmad-qa-generate-e2e-tests` |
 | Learn and adjust | What should we change? | Each finished epic reviewed with a verdict and closed; mid-flight changes routed back into the plan | Amelia (`bmad-retrospective`), then Sofia |
 
-[V, P48 `docs/start/how-bmad-works.md` The Loop] As in v6, "the stages describe the kind of help a skill gives, rather than a mandatory checklist": a small fix enters at Build and verify. [V, P48]
+[V, P48 `docs/start/how-bmad-works.md` The Loop] As in v6, "the stages describe the kind of help a skill gives, rather than a mandatory checklist": a small fix enters at Build and verify. [V, P48] **[?] re-check at 7.2.1:** the docs now call them four **activities** and say "The activities are not a sequence." The sentence quoted here is gone; the point is the same.
 
 ```mermaid
 flowchart LR
@@ -113,6 +113,8 @@ All [I], not lab-tested on 7.1.0:
 ---
 
 ??? info "About this page"
+
+    > **[?] re-check at 7.2.1 (re-pinned 2026-12-12).** `how-bmad-works.md` was rewritten around "four activities", and the other flow docs had small edits. Two to fold in: the test for planning first is now "more than one story", not "more than one coding session"; and a mid-flight change that breaks a document goes to John, Sally, then Winston before Sofia finishes the replan. The retrospective now runs `tickets.py trace` to find dropped requirements. Affected claims are marked, not rewritten.
 
     *Describes BMAD-METHOD **v7.1.0** (tag `v7.1.0`, worktree `labs\BMAD-METHOD-v7.1.0`). Source P48 in `../sources.md`:*
 

@@ -1,6 +1,6 @@
 # v7: Installing, Updating and Customizing
 
-The v7 counterpart of [updating-bmad.md](updating-bmad.md). The v6 page stays as it is; this page describes 7.1.0.
+The v7 counterpart of [updating-bmad.md](updating-bmad.md). The v6 page stays as it is; this page was read at 7.1.0 and updated for 7.2.1.
 
 !!! tip "TL;DR"
     v7 splits the job in two: one command puts the **skills** in your coding tool, then `/bmad setup` builds the project's **`_bmad/` folder**. Run setup again after every update. The old rule still holds: put customizations in `_bmad/custom/` and never edit installed files. Going from v6 to v7 is different from a normal update. Overrides for skills that v7 removed (PRD, UX, architecture, spec and others) have nowhere to go, and an old review setting will stop `bmad-build` until you remove it. Back up first, and list your override files before you start. [V, P52; the override claims also checked by running BMAD's scripts, [Experiment 26](lab-log.md#experiment-26-what-v7-does-with-old-and-broken-overrides)]
@@ -34,7 +34,7 @@ The v7 counterpart of [updating-bmad.md](updating-bmad.md). The v6 page stays as
 - moves your override file when a skill was renamed, unless a file with the new name already exists, in which case you merge them;
 - offers to delete retired skills, and checks whether a migration applies. It always asks before deleting or migrating. [V, P52 `install-bmad.md`, `references/setup.md`]
 
-**A failed setup should leave `_bmad/` as it was.** The script builds the new folder beside the old one, swaps it in, and puts the old one back if the swap fails. [V, P52 `setup.py`] On 6.12.0 a failed update left a half-changed install ([updating-bmad.md](updating-bmad.md), Experiment 13). This covers `_bmad/` only, not the skill folders, and hasn't been tested. [I; ?]
+**A failed setup is less protected from 7.2.1.** At 7.1.0, setup built a whole new `_bmad/` and swapped it in, so a failed run left the old one alone. 7.2.1 changes only its own files, in place, so it can't overwrite what other open sessions are writing there. Each script folder is still swapped in one step, scripts go before settings, and a retry with the same answers is meant to work. But a run that stops partway can leave some folders new and others old. If that happens, run setup again. [V, P53 CHANGELOG v7.2.1, `setup.py`; I on the mixed state and the advice] On 6.12.0, a failed update did leave a half-changed install ([updating-bmad.md](updating-bmad.md), Experiment 13). No failure was tested on v7. [?]
 
 ## Where settings go
 
@@ -125,8 +125,8 @@ Setup lists the v6 leftovers and asks once before removing them: old installer f
 
 - **Where a rule goes depends on its reach:** `rules.toml` for many skills, Amelia for development work, `bmad-facilitate` for all documents, a template extension for one document type, and `AGENTS.md` for rules that must hold outside BMAD too. [V, P52 `adopt-bmad-across-a-team.md`]
 - **A rule on Amelia may not reach every build.** The docs say it "applies to every workflow she dispatches", but a full-route build hands off to a subagent that sees only the plan. See [v7-agents.md](v7-agents.md). [V, P52, P51; I on the gap]
-- **Several repos can share one `_bmad/`,** through a common parent folder or `git config bmad.workspace <path>`. A repo can opt out with `core.standalone = true`. Git worktrees find the main checkout's `_bmad/` on their own. [V, P52 `configuration.md`]
-- **Central sources and destinations aren't fully wired in yet.** You can list your Confluence space or Jira project once in `config.toml`, but the docs say bundled skills will adopt it "soon". Until then, publishing runs through the `bmad-facilitate` settings. [V, P52 `configuration.md`, `adopt-bmad-across-a-team.md`]
+- **Several repos can share one `_bmad/`,** through a common parent folder or `git config bmad.workspace <path>`. A repo can opt out with `core.standalone = true`. Git worktrees find the main checkout's `_bmad/` on their own, so they need no setup. [V, P52 `configuration.md`; P53 `install-bmad.md`]
+- **Central sources and destinations aren't fully wired in yet, and 7.2.0 stopped asking about them during setup.** You can list your Confluence space or Jira project once in `config.toml`, but the docs say bundled skills will adopt it "soon". Until then, publishing runs through the `bmad-facilitate` settings. [V, P52 `configuration.md`, `adopt-bmad-across-a-team.md`]
 
 ## Compared with v6
 
@@ -152,15 +152,14 @@ All [I]. Experiment 26 supports the first two; the last is untested:
 
 ## Not yet checked
 
-- The full path on 7.1.0. Experiment 26 ran BMAD's scripts directly, so it skipped the installer, the chat-driven `/bmad setup`, and the migration. A real v6 project with custom files is the most useful next test. [?]
+- The full path on 7.x. Experiment 26 ran BMAD's scripts directly, so it skipped the installer, the chat-driven `/bmad setup`, and the migration. A real v6 project with custom files is the most useful next test. [?]
 - A true version-to-version update. Experiment 26 re-ran setup at the same version: override files stayed byte-identical and a hand edit to `_bmad/config.toml` was kept. [V-lab; ? for a newer release]
 - The `npx bmad-method` installer itself. It lives in a separate repository (`bmad-code-org/bmad-installer`) that wasn't read. [?]
 - Whether a 6.12 override that sets only still-valid keys behaves the same in v7. Key names were compared, not meanings or nested keys. [?]
 - Whether any setting reliably replaces `document_output_language`. A `persistent_facts` line is the obvious thing to try. [?]
-- Releases 7.2.0 and 7.2.1, both newer than this page. [?]
 
 ---
 
 ??? info "About this page"
 
-    *Describes BMAD-METHOD **v7.1.0** (tag `v7.1.0`, worktree `labs\BMAD-METHOD-v7.1.0`). Source P52 in `../sources.md`, which says what was read in full and what was only searched. npm `latest` was 7.2.1 on 2026-12-12; this page doesn't cover it. Tags: [V] traced to those files, [V-lab] seen in a lab run on the version named, [I] inferred, [?] unchecked. Experiment 26 ran 7.1.0's setup, rendering and cleanup scripts; no agent session or build has run on 7.1.0. Sixth v7 page (Carl's 2026-12-01 decision: v6 pages kept, v7 pages beside them). Drafted 2026-12-12 at Carl's go-ahead; not yet reviewed.*
+    *Describes BMAD-METHOD **v7.1.0** (tag `v7.1.0`, worktree `labs\BMAD-METHOD-v7.1.0`). Source P52 in `../sources.md`, which says what was read in full and what was only searched. Updated for **7.2.1** after the re-pin (P53): the failed-setup paragraph was rewritten because 7.2.1 replaced that mechanism, and Experiment 26's script tests were rerun on 7.2.1 with the same results. Tags: [V] traced to those files, [V-lab] seen in a lab run on the version named, [I] inferred, [?] unchecked. Experiment 26 ran the setup, rendering and cleanup scripts of both versions; no agent session or build has run on either. Sixth v7 page (Carl's 2026-12-01 decision: v6 pages kept, v7 pages beside them). Drafted 2026-12-12 at Carl's go-ahead; not yet reviewed.*

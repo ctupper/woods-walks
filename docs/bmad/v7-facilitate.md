@@ -46,7 +46,7 @@ Finalize runs nine steps, with review scaled to stakes [V, P49 `references/final
 
 The **fresh reader** reads only the document and its companions and reports "what still blocks acting on it without this conversation". [V, P49] The user then sees the three lowest-confidence decisions or standing assumptions before Close, not every tag. [V, P49 step 7]
 
-**Close** sets `status: final`, unless a blocking open question keeps it `draft`. It can build a self-contained HTML view "organized around how its reader uses it", followed by a **fidelity check**: nothing in the view a reader would take as fact that the document doesn't support, and nothing the document settled that the view drops. "The view is the deliverable … `{doc}` is the record behind it." [V, P49 `finalize.md` Close] Six templates default to `view: always`, among them `brief`, `prfaq` and `ux-audit`. [V, P49 frontmatter]
+**Close** sets `status: final`, unless a blocking open question keeps it `draft`. It can build a self-contained HTML view "organized around how its reader uses it", followed by a **fidelity check**: nothing in the view a reader would take as fact that the document doesn't support, and nothing the document settled that the view drops. "The view is the deliverable … `{doc}` is the record behind it." [V, P49 `finalize.md` Close] Six templates default to `view: always`, among them `brief`, `prfaq` and `ux-audit`. [V, P49 frontmatter] **[?] re-check at 7.2.1:** now "shaped around how its reader uses it", and the visual guidance is looser on purpose.
 
 **Headless** runs ask nothing, tag guesses, and end in one JSON payload with status `complete`, `partial` or `blocked`. Validate is strictly read-only. [V, P49 `references/headless.md`]
 
@@ -95,6 +95,8 @@ All [I]:
 ---
 
 ??? info "About this page"
+
+    > **[?] re-check at 7.2.1 (re-pinned 2026-12-12).** The 35 templates and their owners are unchanged. 7.2.0 changed how optional sections are handled: the coach decides from context and quietly drops the ones that don't apply, where 7.1.0 raised each one aloud. At the end it lists only dropped sections that were a judgment call. The technical templates (PRD, epic, SRS, architecture and UX for an epic) adopt `WHEN ... shall` requirements, and the initiative PRD gains a Capabilities Matrix. The brief template was softened. Affected claims are marked, not rewritten.
 
     *Describes BMAD-METHOD **v7.1.0** (tag `v7.1.0`, worktree `labs\BMAD-METHOD-v7.1.0`). Source P49 in `../sources.md`:*
 

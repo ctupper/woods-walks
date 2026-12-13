@@ -1,6 +1,6 @@
 # v7: The Agents
 
-The v7 counterpart of [agents.md](agents.md). The v6 page stays as it is; this page describes 7.1.0.
+The v7 counterpart of [agents.md](agents.md). The v6 page stays as it is; this page was read at 7.1.0 and checked against 7.2.1.
 
 !!! tip "TL;DR"
     v7 has one guide and six specialists. The **BMad Agent** (`bmad`) answers "where do I start?" and looks after the installation. **Mary, John, Sofia, Sally, Winston and Amelia** each own one part of the work, and Sofia is new. You talk to them in plain English; the two-letter menu codes are gone. Four of them coach documents through one shared engine, Sofia runs the tickets, and Amelia runs the build skills. You can still skip the agents and call a skill directly. [V, P51] One change is easy to miss: v6's Amelia carried a "red, green, refactor" principle, and v7's doesn't. [V, P12, P51]
@@ -116,10 +116,9 @@ All [I], not lab-tested on 7.1.0:
 - Sally's and Winston's `SKILL.md` in full, and `bmad/SKILL.md` past its first 80 lines. [?]
 - Whether Amelia still changes a build at 7.1.0. Rerunning Experiment 18's pair would answer it. [?]
 - Whether a rule in Amelia's `persistent_facts` reaches a full-route build. [?]
-- Releases 7.2.0 and 7.2.1, both newer than this page. [?]
 
 ---
 
 ??? info "About this page"
 
-    *Describes BMAD-METHOD **v7.1.0** (tag `v7.1.0`, worktree `labs\BMAD-METHOD-v7.1.0`). Source P51 in `../sources.md`, which says what was read in full and what was only searched or compared. v6 comparisons come from P12, P22 and P36. npm `latest` was 7.2.1 on 2026-12-12; this page doesn't cover it. Tags: [V] traced to those files, [V-lab] seen in a lab run on 6.12.x, [I] inferred, [?] unchecked. No agent session or build has been run on 7.1.0. Fifth v7 page (Carl's 2026-12-01 decision: v6 pages kept, v7 pages beside them). Drafted unattended 2026-12-12; the test-first section was corrected later that day, when a second read found the docs' opt-in route (P52). Not yet reviewed.*
+    *Describes BMAD-METHOD **v7.1.0** (tag `v7.1.0`, worktree `labs\BMAD-METHOD-v7.1.0`). Source P51 in `../sources.md`, which says what was read in full and what was only searched or compared. v6 comparisons come from P12, P22 and P36. **Checked against 7.2.1** (re-pinned 2026-12-12): the top-level settings in the agents' `customize.toml` files are the same except for three new template settings in Sofia's, template ownership is the same, the direct quotes checked still match, and no test-first instruction was added. Agents now offer a missing skill through whichever install route you used. Tags: [V] traced to those files, [V-lab] seen in a lab run on 6.12.x, [I] inferred, [?] unchecked. No agent session or build has been run on 7.1.0. Fifth v7 page (Carl's 2026-12-01 decision: v6 pages kept, v7 pages beside them). Drafted unattended 2026-12-12; the test-first section was corrected later that day, when a second read found the docs' opt-in route (P52). Not yet reviewed.*
