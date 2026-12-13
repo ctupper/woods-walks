@@ -1513,7 +1513,7 @@ Each variant was compiled three times in a fresh `claude -p` session, $2.25 for 
 **Findings [V-lab]:**
 
 1. **Invariants are checked in one direction only.** Citing one that doesn't exist is an error. Declaring one that nobody cites is not. The output lists `declared_invariants`, so it can be checked by eye.
-2. **Exit code 0 in every `trace` case,** including the failures. `spec_lint.py` also exits 0 unless given `--fail-on-findings`, which wasn't run.
+2. **Exit code 0 in every `trace` case,** including the failures. `spec_lint.py` also exits 0 unless given `--fail-on-findings`, which returned 1.
 3. **B1's shape passes.** Two unordered stories on the same code are clean and both ready.
 
 **What this does not show.** The overlap was only described in the stories; no code existed. Sofia's own review agents, which are told to look for shared code, weren't run. Nothing was tested at the initiative or program level.
