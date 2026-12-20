@@ -1,20 +1,24 @@
 # v7: The Flow, Idea to Done
 
-The v7 counterpart of [flow.md](flow.md). The v6 page stays as it is; this page describes 7.1.0.
+The v7 counterpart of [flow.md](flow.md). The v6 page stays as it is; this page describes 7.2.1.
 
 !!! tip "TL;DR"
-    v7 keeps v6's four stages (Clarify, Plan, Build and verify, Learn and adjust) but runs each one through a named agent. The ticket replaces `SPEC.md` as the thing every session reads first. You don't memorize a sequence: ask Sofia "what's next?" and she reads the state of the ticket tree and names the next step. Work enters at the lowest level that fits (story, epic, initiative, program). Every size builds the same way, one story per build in a fresh chat, and a build stops at `built`. A person marks a story done; the retrospective and Sofia close the epic. [V, P48]
+    v7 keeps v6's four parts (Clarify, Plan, Build and verify, Learn and adjust), now called activities rather than stages, and runs each one through named agents. The ticket replaces `SPEC.md` as the thing every session reads first. You don't memorize a sequence: ask Sofia "what's next?" and she reads the state of the ticket tree and names the next step. Work enters at the lowest level that fits (story, epic, initiative, program). Every size builds the same way, one story per build in a fresh chat, and a build stops at `built`. A person marks a story done; the retrospective and Sofia close the epic. [V, P48, P56]
 
-## The four stages
+## The four activities
 
-| Stage | Question | Ends with | Who |
+| Activity | Question | Ends with | Who |
 |---|---|---|---|
 | Clarify | Why build it, and is it worth it? | A clear intent: what should be true, what must not change, what's out | Mary (`bmad-agent-analyst`); `bmad-brainstorming`, `bmad-deep-recon`, `bmad-ingest`, `bmad-forge-idea` |
 | Plan | What exactly, how, in what order? | Requirements in the ticket, shared UX or technical decisions, stories ready to build | John, Sofia, Sally, Winston |
 | Build and verify | Does it work as intended? | Reviewed, tested, committed code "that a person has marked done" | Amelia (`bmad-agent-dev`); `bmad-build`, `bmad-build-auto`, `bmad-code-review`, `bmad-walkthrough`, `bmad-qa-generate-e2e-tests` |
 | Learn and adjust | What should we change? | Each finished epic reviewed with a verdict and closed; mid-flight changes routed back into the plan | Amelia (`bmad-retrospective`), then Sofia |
 
-[V, P48 `docs/start/how-bmad-works.md` The Loop] As in v6, "the stages describe the kind of help a skill gives, rather than a mandatory checklist": a small fix enters at Build and verify. [V, P48] **[?] re-check at 7.2.1:** the docs now call them four **activities** and say "The activities are not a sequence." The sentence quoted here is gone; the point is the same.
+[V, P56 `docs/start/how-bmad-works.md` The Four Activities]
+
+"The activities are not a sequence." A small fix starts at Build and verify, a rough idea at Clarify, a mid-flight change at Learn and adjust, and you can return to any of them at any level. [V, P56] (7.1.0 called them stages and said they weren't "a mandatory checklist". The wording is stronger now; the point is the same.)
+
+A few skills sit outside the four and help in any of them: `bmad` ("What's next?"), `bmad-advanced-elicitation` (challenge a draft), `bmad-party-mode` (several viewpoints on one decision), `bmad-project-context`, `bmad-customize`, and Smithy in the Toolsmith module. [V, P56]
 
 ```mermaid
 flowchart LR
@@ -27,7 +31,7 @@ flowchart LR
   L -. replan .-> P
 ```
 
-*Drawn from P48; not a BMAD diagram.*
+*Drawn from P48 and P56; not a BMAD diagram. It shows the usual path for new work, not a required order.*
 
 ## Where you start
 
@@ -40,11 +44,13 @@ The docs' route table, condensed [V, P48 `how-bmad-works.md` Pick a Route]:
 - **Code that works but has no written decisions:** the existing-codebase route.
 - **Raw notes or doubts it's worth building:** Clarify.
 - **A plan already written:** ask Sofia "what's next?"
-- **A finished epic, or a change mid-flight:** Learn and adjust.
+- **An epic whose stories are all built, or a change mid-flight:** Learn and adjust.
 
 Running `bmad` and describing what you have "follows the same routes and recommends the smallest one that fits". [V, P48]
 
 ## Plan: follow the state, not a sequence
+
+**When to plan at all:** when the project is "bigger than one story, a single behavior a person can check in one sitting". One story or bug fix skips Plan and goes to `bmad-build`. At 7.1.0 the test was one coding session, so the measure moved from session length to what a person can verify. [V, P56 `docs/plan/plan-the-work.md`]
 
 "The next step always follows from what is already written in your project folder." The states in order [V, P48 `docs/plan/plan-the-work.md` Follow the Plan's State]:
 
@@ -56,13 +62,14 @@ Running `bmad` and describing what you have "follows the same routes and recomme
 6. A refined epic has no stories → Sofia slices it and writes the Refined Story files.
 7. Stories ready → build them, one session each.
 
-**Epic inception is just in time.** Only the epic about to be built gets detailed; "later epics stay thin". [V, P48 `how-bmad-works.md` Key Terms] **Document order:** UX before architecture. Shared architecture usually runs after Sofia slices, because Winston reads the epic boundaries. On an existing codebase you plan to keep, run architecture *before* slicing so Winston records decisions already in the code. [V, P48 `plan-the-work.md` Choose How Much to Write] Most projects need only Sofia's spec and its epics. Add a PRD, UX or shared architecture only "when it answers a real question the work raises". [V, P48]
+**Epic inception is just in time.** Only the epic about to be built gets detailed; "later epics stay thin". [V, P48 `how-bmad-works.md` Key Terms] **Document order:** UX before architecture. Shared architecture usually runs after Sofia slices, because Winston reads the epic boundaries. On an existing codebase you plan to keep, run architecture *before* slicing so Winston records decisions already in the code. [V, P48 `plan-the-work.md` Choose How Much to Write] Most projects need only Sofia's spec and its epics. Add a PRD, UX or shared architecture only "when it answers a real question the work raises". [V, P48] For a planning decision with real trade-offs, the docs now suggest `bmad-party-mode` before anyone writes code. [V, P56]
 
 How Sofia writes and slices is on [v7-sofia.md](v7-sofia.md).
 
 ## Build and verify
 
-- **Every size builds the same way:** "one build per story", in a fresh chat, with a clean working tree. A build session is about "500 changed lines, excluding tests, in a handful of files". Larger work "repeats the loop instead of switching to a different delivery process". [V, P48 `how-bmad-works.md` Size and Stakes; `build-and-verify.md`]
+- **Every size builds the same way:** "one build per story, over as many coding sessions as its plan needs", each started in a fresh chat with a clean working tree. A build session is about "500 changed lines, excluding tests, in a handful of files". Larger work "repeats the loop instead of switching to a different delivery process". [V, P48 `how-bmad-works.md` Size and Stakes; `build-and-verify.md`]
+- **A story that grows stays one ticket.** `bmad-build` "keeps it as one ticket and works through its plan's tasks over several sessions". At 7.1.0 it offered to split the story. A request that mixes two independent goals still gets a split offer. [V, P56 `how-bmad-works.md` How Big Each Piece Is]
 - **Plan statuses:** `draft` → `ready-for-dev` → `in-progress` → `in-review` → `built`. The build commits locally and never pushes without permission. [V, P48 `build-and-verify.md`]
 - **Review depth:** a quick self-review by default. For production changes the docs say to ask for thorough review, run `bmad-code-review` in a fresh chat, or use PR automation. [V, P48]
 - **Order isn't enforced when you name a story.** "When you name a story directly, `bmad-build` builds it even if an earlier story has not finished yet." And "a story at `built` already unblocks dependent stories so work keeps moving while you review." [V, P48 `build-and-verify.md`]
@@ -72,8 +79,13 @@ How Sofia writes and slices is on [v7-sofia.md](v7-sofia.md).
 ## Learn and adjust
 
 - **Closing an epic:** mark stories done ("Stories left at `built` already count as finished for a retrospective"), run `bmad-retrospective` in a fresh chat, decide the action items, then ask Sofia to close the epic. She runs a closure check and waits for confirmation. Closing every child never closes the parent automatically. [V, P48 `docs/learn/learn-and-adjust.md`]
-- **The retrospective** reads commits, diffs, build plans and epic criteria, not chat memory. It writes `epic-<slug>-retrospective.md` with a verdict (`accepted`, `accepted-with-open-items`, `rejected`) and doesn't change ticket statuses. [V, P48]
-- **A mid-flight change:** fix the upstream document first with its owner (John, Sally, Winston), then tell Sofia "this changed, what now". "Finished stories are never silently rewritten; they stay as the historical record while a new story carries the change." [V, P48] Detail: [v7-sofia.md](v7-sofia.md), REPLAN.
+- **The retrospective** reads commits, diffs, build plans and epic criteria, not chat memory. It writes `epic-<slug>-retrospective.md` with a verdict (`accepted`, `accepted-with-open-items`, `rejected`) and doesn't change ticket statuses. [V, P48] It also runs `tickets.py trace` and checks shipped code and tests against every traced requirement, invariant and measurement, to spot dropped ones. [V, P56 `docs/learn/finish-an-epic.md`]
+- **What counts as finished:** `built`, `done` or `dropped`. Any other ticket is listed in `pending_tickets` and makes the machine verdict `rejected`. So an epic left entirely at `built` can still be accepted, and the report notes which stories nobody marked done. [V, P56 `finish-an-epic.md`; `bmad-retrospective/references/acceptance-verdict.md`]
+- **A mid-flight change** has two entry points [V, P56 `learn-and-adjust.md` A Change Mid-Flight]:
+    - *It started in an upstream document:* update that document with its owner first (John, Sally or Winston), then tell Sofia "this changed, what now".
+    - *It started anywhere else:* go to Sofia. She names the builds to pause and the documents that no longer hold. If any do not hold, she stops, lists the fresh chats needed in order (John, then Sally, then Winston) with a brief for each, and finishes the replan once their updates land. She never edits their files.
+
+    Either way you choose among her options: adjust remaining stories, add a follow-up, roll back built code, or cut scope. "Finished stories are never silently rewritten; they stay as the historical record while a new story carries the change." [V, P48] In an organization the PRD always comes first. [V, P56 `plan-inside-an-organization.md`] Detail: [v7-sofia.md](v7-sofia.md), REPLAN.
 - **Deferred findings:** interactive builds and reviews append to `deferred-work.md`, and unattended runs record them in each plan. "Nothing turns deferred items into tickets automatically." Review them with Sofia before the next epic. [V, P48]
 - **Lessons become rules:** a pitfall seen twice goes into `AGENTS.md` via `bmad-project-context`, or into a custom review lens or planning check via `bmad-customize`. [V, P48]
 
@@ -83,45 +95,41 @@ BMAD names five checkpoints where a human decision gates the next phase: the PRF
 
 ## Compared with v6
 
-| | v6.12 ([flow.md](flow.md)) | v7.1.0 |
+| | v6.12 ([flow.md](flow.md)) | v7.2.1 |
 |---|---|---|
-| Stages | Clarify, Plan, Build and verify, Learn and adjust | Same four, each led by named agents |
+| Stages | Clarify, Plan, Build and verify, Learn and adjust | Same four, called activities and "not a sequence", each led by named agents |
 | What every session reads first | `SPEC.md` (plus a compiled epic context for epic stories) | The ticket at its level, plus linked companions |
 | Planning hub | `bmad-spec` | Sofia; documents through `bmad-facilitate` |
 | Sequence | Phases and skills to pick | "What's next?" from the tree's state |
 | Detailing stories | Story breakdown in the spec | Epic inception, just in time; later epics stay thin |
 | Done | Spec frontmatter `done` at end of build; `sprint-status.yaml` moved by `bmad-code-review` | Build stops at `built`; a person marks done through Sofia |
-| Mid-flight change | `bmad-correct-course` | Sofia REPLAN, upstream owners first |
+| Mid-flight change | `bmad-correct-course` | Sofia REPLAN; broken documents go back to their owners before she finishes |
 | Sign-off points | Not named as a set | Five named checkpoints, each with a written artifact |
 
-[V on v7 cells, P48 and [v7-sofia.md](v7-sofia.md) sources; v6 cells from [flow.md](flow.md) and [build-step-by-step.md](build-step-by-step.md)]
+[V on v7 cells, P48, P56 and [v7-sofia.md](v7-sofia.md) sources; v6 cells from [flow.md](flow.md) and [build-step-by-step.md](build-step-by-step.md)]
 
 ## What this means
 
-All [I], not lab-tested on 7.1.0:
+All [I], not lab-tested on any 7.x:
 
-- **The "only cross-story check" is still the retrospective.** v6's [flow.md](flow.md) called Learn and adjust "the loop's only point" that looks across an epic. v7 says the same ("this is the check no single story review performs"). It adds planning-time ordering ([v7-sofia.md](v7-sofia.md)) but no mid-epic cross-story review by default.
+- **The "only cross-story check" is still the retrospective.** v6's [flow.md](flow.md) called Learn and adjust "the loop's only point" that looks across an epic. v7 says the same ("this is the check no single story review performs"). It adds planning-time ordering ([v7-sofia.md](v7-sofia.md)) but no mid-epic cross-story review by default. The 7.2 trace step checks requirement coverage, and Experiment 27 found it passes two unordered stories on the same code, so it doesn't fill this gap.
 - **Speed over gating at the story boundary.** `built` unblocks dependents, naming a story skips the order check, and the default review is quick. All three favor flow. A cross-story defect like B1 has more room to ride forward until the retrospective unless a team runs `bmad-code-review` or a thorough review per story.
 - **The done step is a manual habit.** A team that never tells Sofia "mark done" still gets retrospectives (`built` counts), so v6's split-status trap is gone. But the board's view of acceptance is only as good as that habit.
 
 ## Not yet checked
 
-- The Clarify pages (`docs/clarify/clarify-the-idea.md`), the scenarios pages, and `walk-through-three-routes.md` (307 lines). [?]
-- `docs/learn/finish-an-epic.md` in full, and how "Stories left at `built` already count as finished" squares with the retrospective rejecting any unfinished ticket (P45). These may agree if `built` counts as finished in `pending_tickets`; not checked in `tickets.py`. [?]
-- Any of this run end to end on 7.1.0. [?]
+- The Clarify pages (`docs/clarify/clarify-the-idea.md`), the scenarios pages, and `walk-through-three-routes.md` (reworked in 7.2; its Part 3 follows every activity once). [?]
+- Any of this run end to end on 7.x. [?]
 
 ---
 
 ??? info "About this page"
 
-    > **[?] re-check at 7.2.1 (re-pinned 2026-12-12).** `how-bmad-works.md` was rewritten around "four activities", and the other flow docs had small edits. Two to fold in: the test for planning first is now "more than one story", not "more than one coding session"; and a mid-flight change that breaks a document goes to John, Sally, then Winston before Sofia finishes the replan. The retrospective now runs `tickets.py trace` to find dropped requirements. Affected claims are marked, not rewritten.
+    *Describes BMAD-METHOD **v7.2.1** (tag `v7.2.1`, worktree `labs\BMAD-METHOD-v7.2.1`). First written at 7.1.0 on 2026-12-03 and brought to 7.2.1 on 2026-12-20. Sources, listed in `../sources.md`:*
 
-    *Describes BMAD-METHOD **v7.1.0** (tag `v7.1.0`, worktree `labs\BMAD-METHOD-v7.1.0`). Source P48 in `../sources.md`:*
+    - *P48 (7.1.0) and P56 (7.2.1): `docs/start/how-bmad-works.md`, `docs/plan/plan-the-work.md`, `docs/build/build-and-verify.md`, `docs/learn/learn-and-adjust.md`, `docs/plan/plan-inside-an-organization.md`*
+    - *P56 only: `docs/learn/finish-an-epic.md`, and the finished-ticket rule in `bmad-retrospective`'s `acceptance-verdict.md`*
 
-    - *`docs/start/how-bmad-works.md`*
-    - *`docs/plan/plan-the-work.md`*
-    - *`docs/build/build-and-verify.md`*
-    - *`docs/learn/learn-and-adjust.md`*
-    - *`docs/plan/plan-inside-an-organization.md` (Where Sign-Off Happens, and the mid-flight change steps)*
+    *At 7.2.1 all six docs were read in full and diffed against 7.1.0. A claim citing only P48 was checked against that diff and still holds. Every quote was looked up again at 7.2.1 by script.*
 
-    *Cross-references to P45 and P46 via [v7-sofia.md](v7-sofia.md) and [v7-build.md](v7-build.md) (the P45 section moved there from [build-step-by-step.md](build-step-by-step.md) on 2026-12-03). Tags: [V] traced to those files, [I] inferred, [?] unchecked. No lab has run 7.1.0. Second v7 page (Carl's 2026-12-01 decision: v6 pages kept, v7 pages beside them). Drafted 2026-12-03 with Carl present; not yet reviewed.*
+    *Cross-references to P45 and P46 via [v7-sofia.md](v7-sofia.md) and [v7-build.md](v7-build.md). The trace result is Experiment 27 in [lab-log.md](lab-log.md), scripts only. Tags: [V] traced to those files, [I] inferred, [?] unchecked. No lab has run the 7.x flow end to end. Second v7 page (Carl's 2026-12-01 decision: v6 pages kept, v7 pages beside them). Not yet reviewed.*
