@@ -1,7 +1,7 @@
 # Loops: How BMAD Builds Unattended
 
 !!! tip "TL;DR"
-    A loop is a batch job for stories. A plain program (not an AI) picks the next story, starts a fresh AI coding session to build it, checks the result itself (files, git, your tests), sends it to a second, separate AI session for review, checks again, and commits. Then it moves to the next story. The AI never decides whether its own work is done. When a story won't converge, the loop sets it aside and carries on. When something needs a person, it pauses and waits. It works one story at a time, in list order, and its idea of "done" is only as good as the checks you give it.
+    A loop is a batch job for stories. A plain program (not an AI) picks the next story, starts a fresh AI coding session to build it, checks the result itself (files, git, your tests), sends it to a second, separate AI session for review, checks again, and commits. Then it moves to the next story. The AI never decides whether its own work is done. When a story won't converge, the loop sets it aside and carries on. When something needs a person, it pauses and waits. It works one story at a time, in list order, and its idea of "done" is only as good as the checks you give it. On v7 the worker stops at `built` and a person marks work done, and BMAD's developer agent, Amelia, can drive a batch herself, without bmad-loop's epic-boundary stop (see "On v7: BMAD's own side").
 
 ## Two pieces: a worker and a driver
 
@@ -128,6 +128,45 @@ What changes from the v6 modes: [V, P43 tickets-guide, unless tagged]
 - **Who marks done.** By default the driver marks a ticket done once it passes verify and review. `mark_done = "never"` leaves it at `built` for a person to mark.
 
 The epic-boundary rule matters most for this project's main finding. In v6 sprint mode the retrospective, the check that caught the cross-story defect in the lab, is optional and never gates the run. [V, P43; V-lab, Experiments 5i, 10] In v7 tickets mode the run can't move into the next epic without stopping, and a rejected retrospective blocks it until someone acts. [V, P43 tickets-guide] That is a real gate at the epic level. It still sees nothing between stories inside an epic, and an auto retrospective only gates if it actually returns `rejected`. [I] The risk field partly fills the "no risk list" gap noted under "What a good goal needs" below, but it changes how hard the review looks, not what the agent may touch. [I]
+
+## On v7: BMAD's own side (7.2.1)
+
+The sections above describe the worker at 6.12 and bmad-loop's repo. This one is BMAD's own v7 docs for the worker and its drivers, read at 7.2.1 (P58). bmad-loop's repo wasn't re-read for it.
+
+**The worker stops short of done.** `bmad-build-auto` still runs one ticket per invocation: clarify and route, plan, implement, review, then commit locally. It "never picks the next ticket, iterates over a backlog, coordinates across epics, or runs retrospectives." It ends in `built` or `blocked` (or `ready-for-dev` when told `Halt after planning.`), and it "never marks work done", so acceptance stays a person's call. [V, P58 `autonomous-loop-contract.md`, `autonomous-development-loops.md`] At 6.12 the worker wrote `done` itself (top of this page). [V, P15]
+
+**There are now two drivers in the box.** [V, P58 `modules.toml`, `bmad-agent-dev/references/unattended.md`]
+
+| | Amelia (`bmad-agent-dev`, menu item UNATTENDED) | bmad-loop |
+|---|---|---|
+| What it is | An AI agent in a chat session, following a written loop | A Python program; installer module marked `tier = "experimental"` |
+| Picks work by | `tickets.py next`, first `ready_to_start` row; skips `hitl` tickets and says so | `tickets.py`, as in "On v7: the ticket tree" |
+| Runs the worker | One separate session at a time that can launch its own subagents, or `bmad-build-auto` in the same session if the host has none | A fresh coding-tool session per ticket |
+| Stops when | Nothing is ready, a checkpoint waits for a person, or "the user's limit is reached" | The pauses described above, including every epic boundary |
+| Hands back | Per ticket: status, commit range, what was deferred, why it's blocked and what clears it | `status`, the journal, the dashboard |
+
+BMAD's loop doc calls Amelia the recommended option. [V, P58 `autonomous-development-loops.md`] She's an AI deciding when to go again. That is the thing bmad-loop was built to avoid ("No LLM in the control loop", above). [I]
+
+**What the worker refuses to do.** [V, P58 `autonomous-loop-contract.md`, unless tagged]
+
+- **No subagents, no run.** Review lenses need them, and they must be blocking calls, because "unattended invocations have no event loop to resume a yielded turn". Without them it halts `blocked` with `no subagents`.
+- **A clean tree on the right branch.** The branch must fit the ticket's epic. A dirty tree, a branch mismatch or unwritable git metadata halts it before any code changes. It commits locally and never pushes. Git itself is optional (`NO_VCS`).
+- **Tickets in the repo.** On a tracker store `tickets.py mark` refuses, so a run couldn't record its status. [V, P58 `unattended.md`]
+- **Checkpoints are the driver's job.** The worker ignores `plan_checkpoint` and `done_checkpoint`; whoever drives it must enforce them.
+- **The settled intent is locked.** Each plan wraps its intent, traced ids and (on the full route) its Always/Never rules in an `<intent-contract>` block. Review repairs may change the code map, tasks and design notes, logged in a Plan Change Log, but never that block. A defect rooted there halts as `intent gap`.
+- **Bounded repair.** More than five review-repair loopbacks halt as non-convergence.
+
+**When it halts.** The contract lists 17 blocking reasons, from `unclear intent` to `finalization left repository dirty`. Each goes to the plan's frontmatter (`blocked_reason`) and an `## Auto Run Result` section. A driver should read those, "rather than parsing chat prose". A blocked plan halts every later run of that ticket until someone resets it with `tickets.py mark <ref> <status>`. [V, P58 contract] On an **intent gap**, the worker saves its attempt as a `.patch` beside the plan and reverts the code. If the attempted reading was right, apply the patch, mark the ticket `in-review`, and the rerun starts at review. If it was wrong, fix the ticket and plan again. [V, P58 contract] That's the same recovery as bmad-loop's `--restore-patch` above, now written into BMAD itself. [I]
+
+**Review in a loop is light by default.** Each run does a `quick` self-review. It sets `followup_review_recommended` when it patched one high finding or two medium ones on the first pass (on a follow-up pass, only a high one). Re-running a `built` ticket gives a fresh review pass. [V, P58 contract, loop doc] Deferred findings keep their v6 role, "a machine-readable output, not a backlog". They now have a fixed shape (summary, evidence, optional location and severity), and edits to `AGENTS.md` or `CLAUDE.md` are always deferred, never made. [V, P58 contract]
+
+**Where BMAD says a loop fits.** Unattended suits follow-on stories "after foundational patterns are already in the repository" and stories written in EARS. "The opening story of a new epic" stays interactive with `bmad-build`, as do high-risk architecture changes, UI work, and any story that needs a person. Before a batch, Sofia reviews the epic's stories. [V, P58 loop doc] That's the S3h contributor's habit (watch story 1, loop the rest) made official. [I; secondary, S3h]
+
+What it means for this project's findings: [I]
+
+- **Amelia's loop has no epic-boundary stop.** Her stop list has no epic boundary, and the retrospective is a separate step: "Run `bmad-retrospective` once all epic tickets finish." [V, P58 `unattended-builds.md`] bmad-loop's ticket mode always pauses there. With Amelia, the check that caught B1 in the lab runs only if someone remembers it. The worker's branch-fits-the-epic rule may halt a run that wanders into the next epic, but that's untested. [?]
+- **`built` unblocks dependents before anyone accepts it.** Amelia's own guidance says "`built` already unblocks the tickets that wait on it". [V, P58 `bmad-agent-dev/workflow.md`] So in one unattended batch, later tickets build on earlier ones nobody has looked at. That's the conditions under which B1 crossed stories. [I; V-lab, Experiments 5i, 10]
+- **The worker's own review is per ticket and `quick`.** Nothing in the v7 worker looks across tickets. That's left to `bmad-code-review` on a range, the retrospective, or `tickets.py trace`. `trace` checks coverage, not overlap ([v7-sofia.md](v7-sofia.md), Experiment 27). [I; V-lab, Experiment 27]
 
 ## What a loop can't see
 
@@ -286,6 +325,7 @@ What it means for this project's findings: [I]
 - Whether the retrospective override in "Setting it up" changes what the retrospective finds on a loop-driven epic. Needs a lab run.
 - ~~Whether BMAD 7.0 ships as 6.13.0.~~ Answered 2026-12-01: it shipped as 7.0.0, with 7.1.0 the same day; no 6.13.0 was published. Not checked: whether bmad-loop's "6.13.0 or newer" floor accepts 7.x, and whether its tickets mode matches the 7.1.0 `tickets/` layout (which rejects the preview layout). [V, P44; ?]
 - Tickets mode end to end: Sofia's planning, the per-ticket pauses, and whether an auto retrospective returns `rejected` on the tags epic's B1 defect. Needs v7 installed.
+- v7 (P58): whether `tickets.py next` hands Amelia tickets from the next epic once one finishes, and whether the branch rule then halts the worker. `bmad-build-auto`'s step files (only the workflow, contract and help were read). Whether bmad-loop's current repo matches the 7.2.1 contract (`built`, not `done`; checkpoints left to the driver). [?]
 - Any lab run of bmad-loop or `bmad-build-auto`. The natural test is the tags epic from Experiments 5 to 10, which has the cross-story defect (B1): would a loop commit it?
 - ~~Whether bmad-loop reports tokens or cost per story (the author's "cost per accepted change" measure, S3c).~~ *Answered 2026-11-22: `bmad-loop status` shows tokens per story, and `--json` gives raw and weighted counts [V, P43 cli]. Tokens, not dollars; nothing converts them to cost.* *Partly answered 2026-11-15: it tracks each story's weighted token spend for its budget checks [V, P43]; whether that shows up as a per-story report isn't checked.*
 - The author says stories within one epic can run in parallel (S3d); bmad-loop clamps parallel runs to 1 today, so that's untested. *2026-11-28: the roadmap lists parallel stories as planned, not started (see "What's coming: the roadmap").*
@@ -295,6 +335,6 @@ What it means for this project's findings: [I]
 
 ??? info "About this page"
 
-    > **[?] re-check at 7.1.0 (re-pinned 2026-12-01).** Core BMAD sources here describe 6.12.x. At 7.1.0, `docs/build/autonomous-development-loops.md` (P15) is heavily rewritten (+44/−252 lines), `bmad-build-auto` changed in 15 files (it now runs ready tickets unattended, honoring `hitl` and checkpoints), a new `docs/reference/autonomous-loop-contract.md` exists, and the installer offers `bmad-loop` as a module (CHANGELOG v7.0.0). The bmad-loop repo sources are a separate project and weren't re-checked by this re-pin. Claims below are not rewritten.
+    > **v7 section added 2026-12-22 (P58, BMAD 7.2.1, with Carl's go-ahead).** "On v7: BMAD's own side" covers the rewritten loop doc, the new `autonomous-loop-contract.md`, `bmad-build-auto`'s workflow and help, Amelia's unattended reference, and the `bmad-loop` installer entry. Everything else on the page still describes 6.12.x (P15) and the bmad-loop repo (P43), and is left as written per the 2026-12-01 decision. One correction to the 2026-12-01 note: checkpoints and `hitl` are honored by the *driver* (Amelia or bmad-loop), not by `bmad-build-auto`, which ignores both. The bmad-loop repo wasn't re-read.
 
     *How an autonomous development loop works in BMAD: what runs, what it checks, where it stops for a person, and what it can't see. Sources: BMAD's own loop doc (P15, `docs/build/autonomous-development-loops.md` at v6.12.1) and the bmad-loop repo at commit `795a55a` (2026-11-06; latest tag v0.13.2, 2026-10-09) (P43): `README.md`, `docs/FEATURES.md`, and since 2026-11-11 `docs/escalations-guide.md` and `docs/sweep-guide.md`. Tags: [V, Pxx] traced to those files, [V-lab] seen in this project's lab, [I] inferred, [?] unclear. **No loop has been run in this project's lab.** Written 2026-11-10 on demand (Carl asked to understand loops), extended 2026-11-11 with the escalation and sweep guides, and unattended 2026-11-14 with "When a loop is worth it" from the author's 2026-07-11 video (S3c, secondary), plus one open item from S3d; and on demand 2026-11-15 with "Compared with a loop outside BMAD" from Owain Lewis's Loop Engineering tutorial (S4, secondary), then "What a good goal needs" from his Agent Goals and Loops tutorial (S4, secondary); then the same day bmad-loop's `docs/reference/configuration.md` at commit `5721f1e` (2026-11-15), which filled in the goal table and corrected the merge-gate claim; and unattended 2026-11-17 with "On v7: the ticket tree" from `docs/tickets-guide.md` at `5721f1e`; and on demand 2026-11-20 with a contributor's epic-at-a-time habit (S3h, secondary) in "When a loop is worth it"; and unattended 2026-11-21 with "Where a run keeps its memory" from `docs/reference/run-state.md` at `origin/HEAD` `8224d53` (2026-11-16); and on demand 2026-11-22 with "The commands, in the order you'd meet them" from `docs/reference/cli.md` at `8224d53`, then "Setting it up" from `docs/setup-guide.md` and "Watching it: the dashboard" from `docs/tui-guide.md`, both at `8224d53`; and unattended 2026-11-24 with "Adding the Test Architect (TEA)" from `docs/tea-plugin-guide.md` at `8224d53`; and unattended 2026-11-28 with "What's coming: the roadmap" from `docs/ROADMAP.md` at `8224d53`; not reviewed.*
