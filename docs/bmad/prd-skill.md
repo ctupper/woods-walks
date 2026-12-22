@@ -1,5 +1,8 @@
 # `bmad-prd`: How the PRD Skill Works
 
+!!! note "This page is for v6 (6.12.x)"
+    `bmad-prd` is removed in v7. For PRDs under John and `bmad-facilitate` (7.2.1), see [v7-facilitate.md](v7-facilitate.md).
+
 !!! tip "TL;DR"
     `bmad-prd` is the tool for "agreement and sign-off among people" — one skill with three intents: **Create** a PRD from scratch, **Update** an existing one against a change, or **Validate** one without changing anything. It elicits rather than authors (it hands the pen back rather than proposing MVP cuts itself), keeps an append-only memlog like `bmad-spec`, and gates finalizing behind a parallel-subagent reviewer pass, except at hobby stakes, where the pass may be skipped (Experiment 15: it was).
 
@@ -95,8 +98,8 @@ A hobby-stakes PRD for a neighborhood tool-lending shelf, fast path, every answe
 
     > **v7 page: [v7-facilitate.md](v7-facilitate.md)** (2026-12-03). This page stays as the v6 description (Carl, 2026-12-01).
     >
-    > **[?] re-check at 7.1.0 (re-pinned 2026-12-01).** This page describes 6.12.x. **Standalone `bmad-prd` is removed in v7**, absorbed into John (`bmad-agent-pm`) coaching `prd`, `prd-epic` and `prd-program` templates through `bmad-facilitate`. The shared `memlog.py` is gone too: `bmad-facilitate` keeps resume state in the working document, so the memlog claims here (including Experiment 12's) are v6-only (CHANGELOG v7.0.0, Breaking + Features). Claims below are not rewritten; [V-lab] results stand as observations of 6.12.0.
+    > **What changed in v7** (from the 7.0.0 CHANGELOG; [v7-facilitate.md](v7-facilitate.md) gives current behavior, checked at 7.2.1). This page describes 6.12.x. **Standalone `bmad-prd` is removed in v7**, absorbed into John (`bmad-agent-pm`) coaching `prd`, `prd-epic` and `prd-program` templates through `bmad-facilitate`. The shared `memlog.py` is gone too: `bmad-facilitate` keeps resume state in the working document, so the memlog claims here (including Experiment 12's) are v6-only (CHANGELOG v7.0.0, Breaking + Features). Claims below are not rewritten; [V-lab] results stand as observations of 6.12.0.
 
     *Describes BMAD-METHOD v6.12.0. Source: `skills/bmad-prd/` (P20, see `../sources.md`): `SKILL.md`, `assets/prd-template.md`, first ~30 lines of `references/validate.md` and `references/headless.md`. Tags: [V, P20] traced to those files, [I] inferred, [?] unclear, [V-lab] observed in a lab run. Run in the lab twice (Experiment 12, Update mode; Experiment 15, Create → finalize → Validate; see [lab-log.md](lab-log.md)). `references/validate.md` and `assets/prd-validation-checklist.md` read in full 2026-10-07. Written unattended 2026-09-19; reviewed by Carl 2026-09-24; lab sections added 2026-10-02 and 2026-10-08 (the latter not yet reviewed).*
 
-    *Release check: read from the clone's `skills/` path. The installed-vs-clone diff (2026-09-19) found this skill differs from the `v6.12.0` release only in `SKILL.md` activation lines (the release loads `user_name`/language and greets by name) and `lint_spine.py` formatting; substantive claims stand at the release. See [build-step-by-step.md](build-step-by-step.md), last section.*
+    *Release check: read from the clone's `skills/` path. The installed-vs-clone diff (2026-09-19) found this skill differs from the `v6.12.0` release only in `SKILL.md` activation lines (the release loads `user_name`/language and greets by name); substantive claims stand at the release. See [build-step-by-step.md](build-step-by-step.md), last section.*

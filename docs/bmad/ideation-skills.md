@@ -1,5 +1,8 @@
 # The Ideation Skills: `bmad-brainstorming` and `bmad-forge-idea`
 
+!!! note "This page is for v6 (6.12.x)"
+    Both skills are still in v7.2.1, under `skills/core-tools/`, but this wiki has no v7 page for them yet. See [v7-overview.md](v7-overview.md) and [v7-flow.md](v7-flow.md).
+
 !!! tip "TL;DR"
     Two core Clarify-stage skills that need no PRD, spec, or agent, and end in a record of thinking rather than code. `bmad-brainstorming` diverges — aim past 100 ideas, resist concluding. `bmad-forge-idea` converges, adversarially, one question at a time, and can say a half-formed idea is dead. Neither picks for the human: brainstorming won't choose ideas in its dialogue stances, forge won't steer toward "let's build it." Headless mode is real but narrow — a present human message means interactive, no flag or prepend overrides that, confirmed in the lab.
 
@@ -65,6 +68,6 @@ Both use the append-only memlog and `memlog.py` (`init`, `append --type`, `set -
 
 ??? info "About this page"
 
-    > **[?] re-check at 7.1.0 (re-pinned 2026-12-01).** This page describes 6.12.x. `bmad-forge-idea` and `bmad-brainstorming` survive in v7 but moved to `skills/core-tools/` and both changed (5 and 15 files). Brainstorming's log is now a skill-local `ideas.md`, not `.memlog.md`, and forge-idea keeps state in its working document. CIS is replaced by the Creative module (Clio, `bmad-creative-agent-director`) (CHANGELOG v7.0.0). Claims below are not rewritten; [V-lab] results stand as observations of 6.12.0.
+    > **What changed in v7** (from the 7.0.0 CHANGELOG; no v7 page covers these skills yet, so this summary hasn't been re-checked at 7.2.1, though both skills are still in `skills/core-tools/` there). This page describes 6.12.x. `bmad-forge-idea` and `bmad-brainstorming` survive in v7 but moved to `skills/core-tools/` and both changed (5 and 15 files). Brainstorming's log is now a skill-local `ideas.md`, not `.memlog.md`, and forge-idea keeps state in its working document. CIS is replaced by the Creative module (Clio, `bmad-creative-agent-director`) (CHANGELOG v7.0.0). Claims below are not rewritten; [V-lab] results stand as observations of 6.12.0.
 
     *Describes BMAD-METHOD v6.12.0, read from the release tag (source P25, see `../sources.md`): `src/core-skills/bmad-forge-idea/SKILL.md`, `src/core-skills/bmad-brainstorming/SKILL.md`, `references/headless.md`, the first lines of `references/mode-autonomous.md`, and the first rows and category counts of `assets/brain-methods.csv`. Tags: [V, P25] traced to those files, [I] inferred, [?] unclear. Run unattended in Experiment 6 (both halted on human input, as the files predict) and Experiment 7 (headless flag and prepend tests for brainstorming). Written unattended 2026-09-19; reviewed by Carl 2026-09-24.*

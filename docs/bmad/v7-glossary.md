@@ -110,7 +110,7 @@ Terms for BMAD v7 (7.2.1). The v6.12 terms stay in [glossary.md](glossary.md). W
 
 **`tickets.py`.** The script every skill uses to read and write the tree. It prints one JSON object per call. Main commands: `next`, `status`, `trace`, `find`, `mark`, `note`, `add`, `move`. Exit 2 means the store forbids the operation. [P60]
 
-**`tickets.py trace`.** Checks that declared requirements, invariants, OKRs and `context:` paths are covered and that plans keep their ids. In the lab it caught missing coverage but passed two unordered stories on the same code, and it exits 0 either way. See [v7-sofia.md](v7-sofia.md), Experiment 27.
+**`tickets.py trace`.** Checks that declared requirements, OKRs and `context:` paths are covered, that every invariant a ticket cites exists, and that plans keep their ids. It doesn't check that each declared invariant is cited by some story. In the lab it caught missing coverage but passed two unordered stories on the same code, and it exits 0 either way. See [v7-sofia.md](v7-sofia.md), Experiment 27.
 
 **`tickets.toml`.** A container's breakdown in build order: `[[entry]]` in an epic, `[[epic]]` in an initiative, `[[initiative]]` in a program, never mixed. [P60]
 
@@ -122,10 +122,10 @@ Terms for BMAD v7 (7.2.1). The v6.12 terms stay in [glossary.md](glossary.md). W
 
 ## Gone in v7
 
-v6 terms with no v7 counterpart, or renamed: `SPEC.md` and `bmad-spec` (now the ticket and Sofia), Spec Law and Kernel, `stories.yaml` and Story Breakdown (now `tickets.toml` and epic inception), `epics.md` and `sprint-status.yaml` (the ticket tree), the readiness gate and sprint change proposal (Sofia's validate and mid-flight change), `bmad-prd` / `bmad-architecture` / `bmad-ux` (`bmad-facilitate`), Coaching/Fast path (facilitation modes), `addendum.md`, `bmad-help` (`bmad`), BMB (Toolsmith), menu codes, `spec_checkpoint` (`plan_checkpoint`), `dispatch` (`full`), the Acceptance Auditor lens. See [v7-preview.md](v7-preview.md), [v7-flow.md](v7-flow.md), [v7-build.md](v7-build.md), [v7-agents.md](v7-agents.md). [I on the pairings where a page doesn't state them one to one]
+v6 terms with no v7 counterpart, or renamed: `SPEC.md` and `bmad-spec` (now the ticket and Sofia; Spec Law lives on in Sofia's ticket rules), the five-field Kernel, `stories.yaml` and Story Breakdown (now `tickets.toml` and epic inception), `epics.md` and `sprint-status.yaml` (the ticket tree), the readiness gate and sprint change proposal (Sofia's validate and mid-flight change), `bmad-prd` / `bmad-architecture` / `bmad-ux` (`bmad-facilitate`), Coaching/Fast path (facilitation modes), `addendum.md`, `bmad-help` (`bmad`), BMB (Toolsmith), two-letter menu codes such as `BD` (full-word codes such as `BUILD` remain), `spec_checkpoint` (`plan_checkpoint`), `dispatch` (`full`), the Acceptance Auditor lens. See [v7-preview.md](v7-preview.md), [v7-flow.md](v7-flow.md), [v7-build.md](v7-build.md), [v7-agents.md](v7-agents.md). [I on the pairings where a page doesn't state them one to one]
 
 ---
 
 ??? info "About this page"
 
-    *Describes BMAD-METHOD **v7.2.1**. Entries restate what the linked v7 pages already tag; [P60] marks terms taken directly from `docs/reference/ticket-tree.md` at tag `v7.2.1`, read in full for this page. Two plan-template greps (both `plan-template.md` files) settled the frozen-block entry. Written 2026-12-22 at Carl's go-ahead; not yet reviewed. Needs a menu line in woods-walks `mkdocs.yml`.*
+    *Describes BMAD-METHOD **v7.2.1**. Entries restate what the linked v7 pages already tag; [P60] marks terms taken directly from `docs/reference/ticket-tree.md` at tag `v7.2.1`, read in full for this page. Two plan-template greps (both `plan-template.md` files) settled the frozen-block entry. Written 2026-12-22 at Carl's go-ahead; corrected the same day from an Antigravity review (`trace`, Spec Law, menu codes).*

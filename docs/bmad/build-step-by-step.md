@@ -1,5 +1,8 @@
 # `bmad-build` Step by Step
 
+!!! note "This page is for v6 (6.12.x)"
+    For v7 (7.2.1), see [v7-build.md](v7-build.md).
+
 This page is the mechanism behind the "Build and verify" stage in [flow.md](flow.md). That page says what `bmad-build` does. This one says how the skill is put together.
 
 !!! tip "TL;DR"
@@ -179,7 +182,7 @@ What this means, inferred and not lab-tested (no lab build has gone through this
 
     > **v7 page: [v7-build.md](v7-build.md)** (2026-12-03). This page stays as the v6 description (Carl, 2026-12-01).
     >
-    > **[?] re-check at 7.1.0 (re-pinned 2026-12-01).** This page describes 6.12.x. `bmad-build` survives in v7 at `skills/method/bmad-build` but changed in 17 files (CHANGELOG v7.0.0):
+    > **What changed in v7** (from the 7.0.0 CHANGELOG; [v7-build.md](v7-build.md) gives current behavior, checked at 7.2.1). This page describes 6.12.x. `bmad-build` survives in v7 at `skills/method/bmad-build` but changed in 17 files (CHANGELOG v7.0.0):
     >
     > - The route is picked after planning (`workflow.route`: oneshot/full/auto).
     > - `workflow.review` (none/quick/thorough/auto, default quick) replaces `review_layers`, and the Acceptance Auditor is removed.

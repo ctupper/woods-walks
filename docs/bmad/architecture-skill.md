@@ -1,5 +1,8 @@
 # `bmad-architecture`: The Architecture Spine
 
+!!! note "This page is for v6 (6.12.x)"
+    `bmad-architecture` is removed in v7. For architecture under Winston and `bmad-facilitate` (7.2.1), see [v7-facilitate.md](v7-facilitate.md).
+
 !!! tip "TL;DR"
     `bmad-architecture` produces a "consistency contract," `ARCHITECTURE-SPINE.md`, fixing only the invariants that would let two independently built units diverge incompatibly — not the stack, source tree, or full data shape, which stay owned by the code once it exists. The inclusion test is narrow on purpose: fix it here only if two units built separately could choose incompatibly, the call is non-obvious, and it's a real trade-off; everything else goes to Deferred. Same memlog-then-derive pattern as `bmad-spec` and `bmad-prd`, plus a deterministic linter ahead of the reviewer gate.
 
@@ -65,7 +68,7 @@ Run on a small generic legacy toy: an order-entry app whose business rules live 
 
     > **v7 page: [v7-facilitate.md](v7-facilitate.md)** (2026-12-03). This page stays as the v6 description (Carl, 2026-12-01).
     >
-    > **[?] re-check at 7.1.0 (re-pinned 2026-12-01).** This page describes 6.12.x. **Standalone `bmad-architecture` is removed in v7**, absorbed into Winston (`bmad-agent-architect`) on `bmad-facilitate` with 12 templates, including `arch-spine`, `arch-epic` and `migration-plan` (CHANGELOG v7.0.0, Breaking + Features). Whether the spine, coaching default, reviewer gate and linter survive inside the templates is unchecked. Claims below are not rewritten; [V-lab] results stand as observations of 6.12.0.
+    > **What changed in v7** (from the 7.0.0 CHANGELOG; [v7-facilitate.md](v7-facilitate.md) gives current behavior, checked at 7.2.1). This page describes 6.12.x. **Standalone `bmad-architecture` is removed in v7**, absorbed into Winston (`bmad-agent-architect`) on `bmad-facilitate` with 12 templates, including `arch-spine`, `arch-epic` and `migration-plan` (CHANGELOG v7.0.0, Breaking + Features). How the spine, coaching, review and lint work inside those templates is on [v7-facilitate.md](v7-facilitate.md). Claims below are not rewritten; [V-lab] results stand as observations of 6.12.0.
 
     *Describes BMAD-METHOD v6.12.0. Source: `skills/bmad-architecture/` (P21, see `../sources.md`): `SKILL.md`, first ~70 lines of `assets/spine-template.md`, first ~25 lines of `references/reviewer-gate.md` and of `scripts/lint_spine.py`. Tags: [V, P21] traced to those files, [I] inferred, [?] unclear, [V-lab] observed in a lab run. Run in the lab once (Experiment 11, brownfield, see [lab-log.md](lab-log.md)). Written unattended 2026-09-19; reviewed by Carl 2026-09-24; lab section added 2026-10-02.*
 

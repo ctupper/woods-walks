@@ -1,5 +1,8 @@
 # BMAD — Agents and Skills
 
+!!! note "This page is for v6 (6.12.x)"
+    For v7 (7.2.1), see [v7-agents.md](v7-agents.md).
+
 !!! tip "TL;DR"
     BMAD adds named commands called **skills** to AI coding tools such as Claude Code and Cursor. Some help you *think*, others help you *build*, and either group works alone. [V, P1] A skill does one of three things: loads an **agent persona**, runs a **multi-step workflow**, or runs a **single task**. [V, P2] Five named agent personas route to the real work, which lives in the skills — an agent is mostly a personality plus a menu.
 
@@ -47,7 +50,7 @@ What each agent reads and produces, through the skills its menu dispatches. The 
 | **Sally** (UX Designer) | User needs, the PRD, product sources, user-supplied visuals (Figma, sketches, brand decks) | `DESIGN.md` (visual identity tokens and rules) and `EXPERIENCE.md` (behavior, states, flows); optional mockups and wireframes |
 | **Amelia** (Developer) | An approved story, spec, or plain intent (a sentence or issue is enough); the repo | Code and tests; the per-change build spec with review triage log; `deferred-work.md`; test suites (`QA`); a code review with patches; a sprint plan; an epic retrospective |
 
-**Caveats:** these are the artifacts each skill documents; the agent adds only a persona and a menu. The lab exercised the skills without loading an agent persona, so no agent session was run. [V, P22; V-lab for the absence]
+**Caveats:** these are the artifacts each skill documents; the agent adds only a persona and a menu. The early labs exercised the skills without loading an agent persona. Later labs did load agents: Carson (Experiment 14) and Amelia (Experiments 17 and 18). [V, P22; V-lab]
 
 ## Core skills (any project, any phase, no agent session needed)
 
@@ -151,6 +154,6 @@ All [V, P22]. Amelia (Developer) is in the anatomy section above [V, P12].
 
     > **v7 page: [v7-agents.md](v7-agents.md)** (2026-12-12). This page stays as the v6 description (Carl, 2026-12-01).
     >
-    > **[?] re-check at 7.1.0 (re-pinned 2026-12-01).** This page describes 6.12.x. In v7, `bmad-help` is renamed `bmad`. Sofia (`bmad-agent-po`) is new. The SM, QA, quick-flow solo dev and tech-writer agents are retired. Mary, John, Sally and Winston coach through `bmad-facilitate` and no longer show two-letter menu codes, and Amelia is rebuilt. `bmad-party-mode` drops `auto` mode and defaults to `session` (CHANGELOG v7.0.0). Claims below are not rewritten; [V-lab] results stand as observations of 6.12.0.
+    > **What changed in v7** (from the 7.0.0 CHANGELOG; [v7-agents.md](v7-agents.md) gives current behavior, checked at 7.2.1). This page describes 6.12.x. In v7, `bmad-help` is renamed `bmad`. Sofia (`bmad-agent-po`) is new. The SM, QA, quick-flow solo dev and tech-writer agents are retired. Mary, John, Sally and Winston coach through `bmad-facilitate` and no longer show two-letter menu codes, and Amelia is rebuilt. `bmad-party-mode` drops `auto` mode and defaults to `session` (CHANGELOG v7.0.0). Claims below are not rewritten; [V-lab] results stand as observations of 6.12.0.
 
     *Describes BMAD-METHOD v6.12.0 (see `../sources.md`). Tags: [V] traced to a primary doc, [I] inferred, [?] unclear. Source IDs (P2 etc.) refer to the ledger. Reviewed by Carl 2026-09-24. `bmad-project-context` rationale (P32) added unattended 2026-10-07; persona-routing note (Experiment 17) and persona build note (Experiment 18) added 2026-10-09; `bmad-party-mode` entry (P36, read at 6.12.1) added 2026-10-18; Experiment 22 result added 2026-11-07; not yet reviewed.*

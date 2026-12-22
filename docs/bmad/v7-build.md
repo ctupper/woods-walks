@@ -46,7 +46,7 @@ There's a second, explicit channel: when a build "leaves something a later ticke
 What this changes, inferred and not lab-tested:
 
 - **The compiled-context risk is replaced by a linking risk**, narrowed by Sofia's rules to two cases: a decision that lives only in an intent input (a brief, notes, a transcript) and never reached the ticket, and code overlap Sofia couldn't see at planning time (the B1 shape: an aliasing bug that only shows up across stories). 7.2 makes the link itself firmer, since a story's `context:` paths now travel into the plan by rule. It can still only carry a path somebody put on the story. [I]
-- **Continuity can skip stories.** A story with no `after` on its predecessor gets no earlier plan at all, even within the epic. Combined with `built` unblocking dependents, the cross-story window depends on how carefully `after` is declared. [I]
+- **Continuity can skip stories.** A story with no `after` on its predecessor gets no earlier plan at all, even within the epic. Combined with `built` (and `in-review`) unblocking dependents, the cross-story window depends on how carefully `after` is declared. [I]
 - **Experiments 23 and 24 are 6.12.x-only.** They tested the compiler v7 removed. [I]
 
 ## Plan
@@ -171,7 +171,7 @@ All [I], not lab-tested on any 7.x release:
 
 - `bmad-build-auto` steps 02 and 03 in full, and step 04 before line 100. [?]
 - `edge-case-hunter.md` and `deletion-check.md` beyond the claims-check hook. [?]
-- What step 2 does when a ticket sets no `risk`. @@RISK@@
+- ~~What step 2 does when a ticket sets no `risk`~~: step 2 always scores `risk` itself (`low`, `medium` or `high`). A ticket's own `risk` is only the starting point, raised if the investigation shows more and lowered only when the user says so. [V, 7.2.1 `bmad-build/step-02-plan.md`]
 - Whether the interactive build implies the "Surface-anchored" rule in other words. The term isn't in any of its top-level step, workflow or template files. [V, P55 grep; ? on the implied part]
 - Whether a oneshot reviewer opens the story file on its own when it meets a bare `REQ` id. [?]
 - Any of this run on 7.x. A lab could pin nothing and build a small migration-shaped story to see whether it goes oneshot. [?]

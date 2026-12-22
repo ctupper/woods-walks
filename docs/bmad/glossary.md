@@ -1,5 +1,8 @@
 # BMAD Glossary
 
+!!! note "This page is for v6 (6.12.x)"
+    For v7 terms (7.2.1), see [v7-glossary.md](v7-glossary.md).
+
 **AD (architecture decision).** One numbered block in an architecture spine (`AD-1`, `AD-2`...) with Binds, Prevents, and Rule. IDs are stable and never reused. See [architecture-skill.md](architecture-skill.md).
 
 **Addendum (`addendum.md`).** Side file holding depth that doesn't fit the PRD (rejected alternatives, technical-how, sizing data). See [prd-skill.md](prd-skill.md).
@@ -90,7 +93,7 @@
 
 **Triage verdict.** The one verdict the main session gives each review finding after checking it at the cited location: `high`, `medium`, `low`, `false`, or `maybe-false`. Reviewers' own severities are discarded. A `false` verdict is judged against the code as it is now and is never revisited when later stories change the premise. See [build-step-by-step.md](build-step-by-step.md), [systemic-findings.md](systemic-findings.md).
 
-**`uv`.** Python tool the installer requires; `bmad-build` halts without it. See [lab-log.md](lab-log.md).
+**`uv`.** Python tool BMAD's scripts use. The installer only warns when it's missing; `bmad-build` and `bmad-build-auto` halt without it. See [lab-log.md](lab-log.md).
 
 
 

@@ -1,7 +1,7 @@
 # BMAD v7 Preview: What Changes
 
 !!! tip "TL;DR"
-    v7 is a restructure, not an update. Install moves from `npx bmad-method install` to `npx skills add` plus a `bmad` setup skill. The `planning_artifacts` / `implementation_artifacts` folders give way to one folder per **initiative**. `epics.md` and `sprint-status.yaml` become a **ticket tree** managed by a new `bmad-ticket` skill, which also replaces `bmad-sprint-planning` and `bmad-create-epics-and-stories`. A `bmad migrate method` command moves a v6 project across. `bmad-build` now defaults to a single quick review lens. BMB becomes Toolsmith. NGA runs 6.12.0, so nothing here changes the wiki's existing claims until NGA updates. [V, P34; I on NGA]
+    v7 is a restructure, not an update. Install moves from `npx bmad-method install` to `npx skills add` plus a `bmad` setup skill. The `planning_artifacts` / `implementation_artifacts` folders give way to one folder per **initiative**. `epics.md` and `sprint-status.yaml` become a **ticket tree** managed by a new `bmad-ticket` skill, which also replaces `bmad-sprint-planning` and `bmad-create-epics-and-stories`. A `bmad migrate method` command moves a v6 project across. `bmad-build` now defaults to a single quick review lens. BMB becomes Toolsmith. Written while 6.12.0 was current; for shipped v7 behavior see the other `v7-*` pages. [V, P34]
 
 ## How the preview held up at 7.1.0
 
@@ -102,7 +102,7 @@ Change size in the skills the wiki relies on (files / lines, `git diff --shortst
 
 ## What this means for the wiki's pages
 
-| Page | Effect under v7 (if NGA updates) |
+| Page | Effect under v7 |
 |---|---|
 | [updating-bmad.md](updating-bmad.md) | Mostly superseded: different installer and update path. The `_bmad/custom/` rule is restated in v7 docs, untested. [I] |
 | [flow.md](flow.md) | Planning half changes: ticket tree instead of `epics.md` / `sprint-status.yaml`; readiness gate removed with `bmad-sprint-planning`; stories planned at build time; new `built` status. [I] |

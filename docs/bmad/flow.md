@@ -1,5 +1,8 @@
 # BMAD — The Flow: How an Idea Moves
 
+!!! note "This page is for v6 (6.12.x)"
+    For v7 (7.2.1), see [v7-flow.md](v7-flow.md).
+
 !!! tip "TL;DR"
     The delivery diagram frames every path as one loop: **Clarify → Plan → Build and verify → Learn and adjust**, entered at three points (vague notion, big clear idea, small change). [V, P10 labels at the v6.12.0 tag] That bigger work "enters the loop earlier and goes round it more often" and "does not become a different way of delivering" is prose from the unreleased clone's `docs/index.md` (P1) and is not in the released docs. [clone-only; not [V] for 6.12.0] The released sizing table (`bmad-build` for one session, `bmad-spec` plus stories for an epic, planning documents for a project, below) supports the same idea. [V, P3]
 
@@ -118,7 +121,7 @@ Five steps, each a single front-loaded message (no questions mid-step): [V, P31;
 - **Unreleased change:** the clone at `f033e70` rewrites this doc to three steps (orientation, a review-narrative file with an append-only review log, then a block-by-block walkthrough with "moves" such as Second opinion and Formal review). Not in 6.12.0. [V, clone diff; release status from the tag]
 - **Lab note:** `bmad-build` offered a walkthrough at the end of every run (Experiment 2, every story of Experiment 5h); it was never taken, and the skill has not been run. [V-lab] → Later: run in Experiment 17 (below). Whether its detail pass would have pointed a human at the tags epic's live-object aliasing defect (B1: the getters return store objects, a `[public API]` concern) is untested; it is framed as risk awareness, not detection, so it would at best point there, not find it. [I]
 - **Observed in the lab (Experiment 17, through Amelia, on the B2 fix commit):** [V-lab, [lab-log.md](lab-log.md)]
-  - **Routing:** the walkthrough is on no agent's menu, but Amelia invoked it anyway when asked to "walk me through" a change. The persona added only her icon.
+  - **Routing:** the walkthrough is on no agent's menu (its `WT` code is a help-catalog code, not a menu item), but Amelia invoked it anyway when asked to "walk me through" a change. The persona added only her icon.
   - **Orientation** confirmed HEAD before going on. It found the right spec by `baseline_commit` without mentioning a second, older qualifying spec. It generated its own trail and ran straight into the walkthrough in the same message.
   - **The walkthrough** gave four concerns, including one the diff can't show: edits under the untracked `_bmad-output/`. The detail pass gave three risk spots: two `[public API]` identity changes and one `[security]` depth limit on the copy.
   - **The detail pass reported "Spec Change Log is empty", so the documented hardening source was empty after a real `bmad-build`.** The review findings lived in the spec's Review Triage Log instead, and the walkthrough cited them informally (P1, P3, BH4). So the Spec Change Log is not a reliable source after a build. [V-lab]
@@ -192,7 +195,7 @@ flowchart TD
 
 **Sizing shortcuts drawn from the docs:** a trivial edit skips BMAD; one session goes straight to `bmad-build`; an epic uses `bmad-spec`, Story Breakdown, then `bmad-build` per story; a project adds brief/PRD/UX/architecture and sprint planning first. [V, P3]
 
-**Paths run in a lab:** small idea to spec to build (Experiment 2); an existing codebase straight to build (Experiment 4, oneshot route); spec to stories to correct-course to spec update to Story Breakdown re-run (Experiments 5 to 5f); all four stories of that epic built, reviewed, and committed (Experiment 5h); retrospective on the finished epic (Experiment 5i: verdict `accepted-with-open-items`, 16 action items proposed, none applied automatically). Not run: brief, PRFAQ, PRD, UX, architecture, sprint planning, epic files. [V-lab]
+**Paths run in a lab:** small idea to spec to build (Experiment 2); an existing codebase straight to build (Experiment 4, oneshot route); spec to stories to correct-course to spec update to Story Breakdown re-run (Experiments 5 to 5f); all four stories of that epic built, reviewed, and committed (Experiment 5h); retrospective on the finished epic (Experiment 5i: verdict `accepted-with-open-items`, 16 action items proposed, none applied automatically). Later labs ran architecture (Experiment 11) and the PRD (Experiments 12 and 15). Not run: brief, PRFAQ, UX, sprint planning, epic files. [V-lab]
 
 ## Artifact trail: what each hand-off leaves behind
 
@@ -228,6 +231,6 @@ One lab observation so far: `bmad-help` on a tiny idea recommended skipping the 
 
     > **v7 page: [v7-flow.md](v7-flow.md)** (2026-12-03). This page stays as the v6 description (Carl, 2026-12-01).
     >
-    > **[?] re-check at 7.1.0 (re-pinned 2026-12-01).** This page describes 6.12.x. v7 reorganizes the flow around four altitudes (story, epic, initiative, program) and a ticket tree run by Sofia and built by Amelia. Several cited docs are removed at 7.1.0: `choose-a-planning-path`, `explore-and-validate-an-idea`, `define-requirements-and-a-specification`, `break-work-into-stories-and-track-it`, `research-a-decision`, `finish-an-epic` (now `docs/learn/`) and `use-web-bundles` (web bundles removed). Every other cited doc changed. `bmad-correct-course`, `bmad-sprint-planning` and `bmad-create-epics-and-stories` are removed (CHANGELOG v7.0.0). Claims below are not rewritten; [V-lab] results stand as observations of 6.12.0.
+    > **What changed in v7** (from the 7.0.0 and 7.1.0 CHANGELOGs; [v7-flow.md](v7-flow.md) gives current behavior, checked at 7.2.1). This page describes 6.12.x. v7 reorganizes the flow around four altitudes (story, epic, initiative, program) and a ticket tree run by Sofia and built by Amelia. Several cited docs are removed at 7.1.0: `choose-a-planning-path`, `explore-and-validate-an-idea`, `define-requirements-and-a-specification`, `break-work-into-stories-and-track-it`, `research-a-decision`, `finish-an-epic` (now `docs/learn/`) and `use-web-bundles` (web bundles removed). Every other cited doc changed. `bmad-correct-course`, `bmad-sprint-planning` and `bmad-create-epics-and-stories` are removed (CHANGELOG v7.0.0). Claims below are not rewritten; [V-lab] results stand as observations of 6.12.0.
 
     *Describes BMAD-METHOD v6.12.0. Tags: [V] traced to primary doc (source IDs in `../sources.md`), [I] inferred, [?] unclear, [V-lab] observed in a lab run (Experiments 1 to 5i; see [lab-log.md](lab-log.md)). First written 2026-09-19; lab notes added through 2026-09-24; reviewed by Carl 2026-09-24. "After the build: generating more tests" added unattended 2026-09-26 (P29), "walking a human through the change" 2026-10-03 (P31), the Getting Deeper worked example 2026-10-07 (P33), the walkthrough lab note 2026-10-09 (Experiment 17), and the web-bundles note 2026-10-18 (P37, read at 6.12.1), all not yet reviewed.*

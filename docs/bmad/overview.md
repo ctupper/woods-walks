@@ -1,5 +1,8 @@
 # BMAD in One Page
 
+!!! note "This page is for v6 (6.12.x)"
+    For v7 (7.2.1), see [v7-overview.md](v7-overview.md).
+
 !!! tip "TL;DR"
     BMAD adds named commands ("skills") to an AI coding tool. A few turn a written-down intent into a one-page spec, then implement and independently review the change against it. Small work can skip straight to building; bigger work starts with planning skills instead. It halts and asks rather than guessing when your intent is unclear, and it doesn't sync with your tracker or decide what you want. The rest of this page is the detail, with a citation for every claim.
 
@@ -29,7 +32,7 @@ For a change that fits in one session, you can skip planning documents entirely:
     - **One skill is enough for small work.** `bmad-build` takes a plain request, asks what it needs, and reviews and tests its own work before calling it done. [V, P38; V-lab, Experiment 4]
     - **You can start from a conversation.** `bmad-spec` condenses any input into a one-page spec, so a meeting transcript or a rough prototype can feed it directly, and `bmad-build` builds from the result. [V, [spec-skill.md](spec-skill.md)] (The author suggests exactly this route; it hasn't been run with a real transcript in the lab.)
     - **The planning skills are optional.** `bmad-prd` and `bmad-architecture` are for when several people must agree. [V, [prd-skill.md](prd-skill.md), [architecture-skill.md](architecture-skill.md)]
-    - **One caveat on v7.** The author says v7's `bmad` agent will suggest other people's skills and steer trivial work away from the method. In the v7 draft read here, it recommends "only installed skills", taken from each module's own help, so an outside skill shows up only once it's installed as a module with help. Steering small work away wasn't found. [V, P34 `skills/bmad/references/help.md`; ? on the steering]
+    - **One caveat on v7.** The author says v7's `bmad` agent will suggest other people's skills and steer trivial work away from the method. In the v7 draft read here, it recommends "only installed skills", taken from each module's own help, so an outside skill shows up only once it's installed as a module with help. Steering small work away wasn't found in that draft, but the 7.2.1 release has it: its route table sends an obvious low-risk edit to no BMAD skill at all ([v7-flow.md](v7-flow.md)). [V, P34 `skills/bmad/references/help.md`; V, P48 `how-bmad-works.md`]
 
     Whether the planning pays for itself in tokens, as the author argues, hasn't been measured here. [?]
 

@@ -8,6 +8,11 @@
     - [Experiment 6](#experiment-6-ideation-skills-unattended) — both ideation skills halted for human input unattended, as the files predict.
     - [Experiment 5](#experiment-5-a-spec-backed-epic-then-bmad-correct-course) — a spec-backed epic, then a requirement change handled through a Sprint Change Proposal, interactively with Carl.
     - [Experiment 7](#experiment-7-real-headless-brainstorming) — both predictions about what makes a run headless were wrong; a present human message always means interactive.
+    - [Experiment 5b](#experiment-5b-do-hand-edits-to-specmd-survive-a-bmad-spec-re-run) — hand-edits to `SPEC.md` survived a small `bmad-spec` update; the skill edited in place.
+    - [Experiment 5c](#experiment-5c-a-real-decision-as-the-update-signal) — a real decision as the update signal was another surgical edit; every hand-edit survived again.
+    - [Experiment 5d](#experiment-5d-true-re-derive-from-the-memlog) — regenerating `SPEC.md` from the memlog dropped every hand-edit, as the skill's own rule says.
+    - [Experiment 5e](#experiment-5e-the-requirement-change-routed-through-bmad-spec-the-docs-route) — routing the change through `bmad-spec` worked and found the change proposal on its own.
+    - [Experiment 5f](#experiment-5f-story-breakdown-re-run-after-the-change) — Story Breakdown re-run kept four stories, changed only story 3, and asked before writing.
     - [Follow-ups with Carl's answers](#follow-ups-with-carls-answers) — smaller open questions from earlier experiments, answered.
     - [Experiment 5h](#experiment-5h-all-four-stories-built-interactively) — the full four-story epic built end to end, 61/61 tests, every checkpoint fired as documented.
     - [Experiment 4b](#experiment-4b-does-agentsmd-change-a-build-once-it-exists) — same code, same bug found either way; project context changed only whether it escalated to a human.
@@ -293,7 +298,7 @@ Follow-up to Experiment 6. Two copies of `lab6-base`: `lab7-flag` (prompt carrie
 - **Ideation quality is a different question:** the 8 directions and the dormancy-versus-rot reframe look sensible, but no one has judged them. Not assessed. [?]
 
 
-### Experiment 5b — do hand-edits to `SPEC.md` survive a `bmad-spec` re-run?
+## Experiment 5b — do hand-edits to `SPEC.md` survive a `bmad-spec` re-run?
 
 *2026-09-20, done*
 
@@ -312,7 +317,7 @@ Follow-up to Experiment 6. Two copies of `lab6-base`: `lab7-flag` (prompt carrie
 **Not tested:** a derive that regenerates sections (for example, answering one of the open questions, which is Carl's decision), and applying the Developer-agent handoff through `bmad-agent-dev` instead of by script. → Later: the first was run as 5c and 5d. The second is still untested (no agent persona has been loaded in any experiment; candidate in `STATE.md` Next).
 
 
-### Experiment 5c — a real decision as the update signal
+## Experiment 5c — a real decision as the update signal
 
 *2026-09-20, Carl's answer, done*
 
@@ -333,7 +338,7 @@ Follow-up to Experiment 6. Two copies of `lab6-base`: `lab7-flag` (prompt carrie
 **Still untested:** a run from a nearly empty `SPEC.md` (a true re-derive), which is what the docs promise the memlog enables; and whether a new-session `bmad-spec` run with no `SPEC.md` at all rebuilds the two-tag content (it would not, the memlog lacks it). [?] → Later: both answered by 5d.
 
 
-### Experiment 5d — true re-derive from the memlog
+## Experiment 5d — true re-derive from the memlog
 
 *2026-09-20, done*
 
@@ -358,7 +363,7 @@ So the docs' rule ("re-derived from the memlog ... a hand-edit is overwritten") 
 **Practical consequence for the change-proposal route:** editing `SPEC.md` by hand (as the proposal prescribes) works day to day but is fragile: the change survives only as long as `SPEC.md` is never regenerated. Routing the change through `bmad-spec` (so it lands in the memlog) is the durable path, and it is what the requirement-change path in the docs describes (update the PRD, re-run `bmad-spec`, re-run Story Breakdown; [flow.md](flow.md)). [I]
 
 
-### Experiment 5e — the requirement change routed through `bmad-spec` (the docs' route)
+## Experiment 5e — the requirement change routed through `bmad-spec` (the docs' route)
 
 *2026-09-20, done*
 
@@ -388,7 +393,7 @@ So routing the change through `bmad-spec` costs about five minutes and leaves a 
 **Not tested:** regenerating `SPEC.md` from this memlog (which should keep the two-tag content); re-running Story Breakdown after the change; the Developer agent (`bmad-agent-dev`) actually performing the handoff instead of a script or a `bmad-spec` run. [?] → Later: Story Breakdown re-run done (5f). Regenerating from this memlog and the agent-persona handoff are still untested.
 
 
-### Experiment 5f — Story Breakdown re-run after the change
+## Experiment 5f — Story Breakdown re-run after the change
 
 *2026-09-20, Carl answered, done*
 
@@ -606,11 +611,11 @@ All [V-lab]. Every story took the `dispatch` route (none was small enough for `o
 
 *2026-09-26, done*
 
-**Purpose:** NGA runs core/BMM plus three add-on modules (TEA 1.26.0, BMB 2.2.2, CIS 0.3.2 — `STATE.md`, Carl's manifest read). Install the same three into a fresh copy of `lab5-route` (`labs\lab8-tea`, `lab5-route` itself untouched) and read TEA's own files, since none of it lives in the core `BMAD-METHOD` repo already pinned. Then ask whether TEA would have caught retrospective finding B1 and how it sits next to `bmad-build`/`bmad-code-review`. [V-lab]
+**Purpose:** Test a pinned add-on setup: core/BMM plus three add-on modules at fixed versions (TEA 1.26.0, BMB 2.2.2, CIS 0.3.2). Install those three into a fresh copy of `lab5-route` (`labs\lab8-tea`, `lab5-route` itself untouched) and read TEA's own files, since none of it lives in the core `BMAD-METHOD` repo already pinned. Then ask whether TEA would have caught retrospective finding B1 and how it sits next to `bmad-build`/`bmad-code-review`. [V-lab]
 
 **Add-on modules are not in the core repo; `docs/customize/add-modules.md` (P27, read at the pinned tag) names them as separately versioned, separately released packages** — BMB (`bmad-builder`), CIS (`bmad-creative-intelligence-suite`), TEA (`bmad-method-test-architecture-enterprise`), each with its own npm package and GitHub repo. [V, P27]
 
-**A real version-pin surprise, resolved.** Checking npm's published version lists for the three packages before installing found TEA topping out at 1.27.2 (1.26.0 does exist further back in the list — fine), but BMB (`bmad-builder`) topping out at only **1.1.0** and CIS (`bmad-creative-intelligence-suite`) at only **0.1.9** — nowhere near NGA's reported 2.2.2 and 0.3.2. Before concluding NGA's manifest was wrong, tried the installer's own `--pin CODE=TAG` flag (`docs/customize/add-modules.md`, P27) against exactly those versions: `npx bmad-method install --action update --modules bmm,tea,bmb,cis --pin tea=v1.26.0 --pin bmb=v2.2.2 --pin cis=v0.3.2`. **All three installed clean, no error, no fallback.** The generated `manifest.yaml` shows why: each external module carries `source: external`, `channel: pinned`, and a git `sha` — `--pin` resolves against **GitHub tags on the module's own repo**, not against the npm registry entry `add-modules.md` links to. npm's published copy of `bmad-builder` and `bmad-creative-intelligence-suite` is far behind their GitHub tags; TEA's happens to track closer. **Lesson for the wiki and for anyone else checking an add-on module's currency: check the module's GitHub tags (or `manifest.yaml` after an install), not its npm page — the two can disagree by a major version.** [V-lab]
+**A real version-pin surprise, resolved.** Checking npm's published version lists for the three packages before installing found TEA topping out at 1.27.2 (1.26.0 does exist further back in the list — fine), but BMB (`bmad-builder`) topping out at only **1.1.0** and CIS (`bmad-creative-intelligence-suite`) at only **0.1.9** — nowhere near the pinned 2.2.2 and 0.3.2. Before concluding those versions didn't exist, tried the installer's own `--pin CODE=TAG` flag (`docs/customize/add-modules.md`, P27) against exactly those versions: `npx bmad-method install --action update --modules bmm,tea,bmb,cis --pin tea=v1.26.0 --pin bmb=v2.2.2 --pin cis=v0.3.2`. **All three installed clean, no error, no fallback.** The generated `manifest.yaml` shows why: each external module carries `source: external`, `channel: pinned`, and a git `sha` — `--pin` resolves against **GitHub tags on the module's own repo**, not against the npm registry entry `add-modules.md` links to. npm's published copy of `bmad-builder` and `bmad-creative-intelligence-suite` is far behind their GitHub tags; TEA's happens to track closer. **Lesson for the wiki and for anyone else checking an add-on module's currency: check the module's GitHub tags (or `manifest.yaml` after an install), not its npm page — the two can disagree by a major version.** [V-lab]
 
 **A second installer wrinkle, caught before it produced a false negative:** running the install without `--action update` against an already-initialized `_bmad/` (the copied `lab5-route` state) silently defaulted to **quick-update** under `--yes` non-interactive mode, per `add-modules.md`'s own documented behavior ("Refreshes installed modules from their recorded sources" — it does not add new ones). That first attempt reported success and touched only `core`/`bmm`; TEA/BMB/CIS were never installed. Re-run with an explicit `--action update` (full update, re-runs module selection) succeeded. A non-interactive add-on install onto an existing project needs `--action update` stated explicitly — the default action is a plausible trap. [V-lab]
 

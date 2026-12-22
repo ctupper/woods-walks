@@ -100,8 +100,8 @@ All [I]:
 
 - `customize.toml` in full (79 lines; only key names read), `assets/` and `progress.py`. [?]
 - Each agent's own skill (John, Winston, Sally, Mary): how they pick a template and what they pass. Only the engine side was read. [?]
-- The six rubrics and `guidance-method.md`. [?]
-- `spec_lint.py` beyond its header: what it flags, how output is shaped. [?]
+- The six rubrics. [?] (`guidance-method.md` has been read; its EARS section is quoted above.)
+- ~~`spec_lint.py` beyond its header~~: what it flags and how it exits is on [v7-sofia.md](v7-sofia.md), which ran it in Experiment 27.
 - The 7.2 diffs of `template-brief.md`, `prd-epic`, `arch-epic`, `ux-epic`, `srs`, `decision-record` and the rubrics, beyond their `lint:` lines. [?]
 - Any of this run in a lab, at 7.1.0 or 7.2.1. [?]
 

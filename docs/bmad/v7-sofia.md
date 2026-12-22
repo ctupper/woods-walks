@@ -108,7 +108,7 @@ The rules from P47 `ticket.md`, checked again at 7.2.1 (P54):
 
 ## Status: who moves what
 
-Builds write `draft` through `built`, and `bmad-build-auto` can write `blocked`. Sofia sets `done`, `dropped` or an assignee "only when the user says so". In the repo store that's `tickets.py mark`, which writes only the plan file. An orchestrator may also set `done`. [V, P47 `board.md` Status] A story at `built` already satisfies a later story's `after`. [V, P44 `ticket-tree.md`] See [v7-preview.md](v7-preview.md) for what that may mean for cross-story defects. [I]
+Builds write `draft` through `built`, and `bmad-build-auto` can write `blocked`. Sofia sets `done`, `dropped` or an assignee "only when the user says so". In the repo store that's `tickets.py mark`, which writes only the plan file. An orchestrator may also set `done`. [V, P47 `board.md` Status] A story at `built`, or still `in-review`, already satisfies a later story's `after`; only waiting on a whole epic needs `done`. [V, P44, P60 `ticket-tree.md`] See [v7-preview.md](v7-preview.md) for what that may mean for cross-story defects. [I]
 
 Trackers (GitHub Issues, Jira, Linear, Notion, Trello, Shortcut) are remotes that Sofia pushes to and reads back from. "Nothing syncs automatically", and the markdown files stay the working copy. On the repo store, approving a change is the same as committing it, and Sofia never pushes. [V, P44; P47 `board.md`, `workflow.md` Conventions]
 

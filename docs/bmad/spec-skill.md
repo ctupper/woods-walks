@@ -1,5 +1,8 @@
 # `bmad-spec`: How the Hub Skill Works
 
+!!! note "This page is for v6 (6.12.x)"
+    `bmad-spec` is removed in v7. For Sofia and the ticket tree (7.2.1), see [v7-sofia.md](v7-sofia.md).
+
 [flow.md](flow.md) calls `bmad-spec` the hub of Plan. This page covers what it actually does.
 
 !!! tip "TL;DR"
@@ -95,13 +98,13 @@ This matches how `bmad-build` step 1 looks up a story: `{spec_folder}/stories.ya
 ## Not yet checked
 
 - ~~`assets/headless-schemas.md` (JSON contract for headless runs).~~ Read 2026-10-18 (section above). ~~A real headless call has never been run.~~ Run 2026-10-19, Experiment 21 (section above).
-- Whether `spec_checkpoint` and `done_checkpoint` are honored by `bmad-build-auto` or only by `bmad-loop`. [?]
+- ~~Whether `spec_checkpoint` and `done_checkpoint` are honored by `bmad-build-auto` or only by `bmad-loop`~~: only by the caller, as noted above; the dev skill never reads them. [V, P19]
 
 ---
 
 ??? info "About this page"
 
-    > **[?] re-check at 7.1.0 (re-pinned 2026-12-01).** This page describes 6.12.x. **`bmad-spec` is removed in v7**, replaced by Sofia (`bmad-agent-po`) and the ticket tree (programs, initiatives, epics, stories as markdown tickets with `tickets.toml`) (CHANGELOG v7.0.0, Breaking + Features). **v7 page: [v7-sofia.md](v7-sofia.md).** This page stays as the v6 description (Carl, 2026-12-01); [V-lab] results stand as observations of 6.12.0.
+    > **What changed in v7** (from the 7.0.0 CHANGELOG; [v7-sofia.md](v7-sofia.md) gives current behavior, checked at 7.2.1). This page describes 6.12.x. **`bmad-spec` is removed in v7**, replaced by Sofia (`bmad-agent-po`) and the ticket tree (programs, initiatives, epics, stories as markdown tickets with `tickets.toml`) (CHANGELOG v7.0.0, Breaking + Features). **v7 page: [v7-sofia.md](v7-sofia.md).** This page stays as the v6 description (Carl, 2026-12-01); [V-lab] results stand as observations of 6.12.0.
 
     *Describes BMAD-METHOD v6.12.0. Source: `skills/bmad-spec/` (P19, see `../sources.md`): `SKILL.md`, `assets/spec-template.md`, `assets/stories-schema.md`. Tags: [V, P19] traced to those files, [I] inferred, [?] unclear. [V-lab] marks claims observed in a lab run (Experiments 5 to 5i; see [lab-log.md](lab-log.md)). First written unattended 2026-09-19; lab findings added through 2026-09-24; reviewed by Carl 2026-09-24. "The headless contract" section (P40, read at 6.12.1) added unattended 2026-10-18, not yet reviewed.*
 

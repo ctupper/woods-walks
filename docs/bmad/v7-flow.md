@@ -113,7 +113,7 @@ BMAD names five checkpoints where a human decision gates the next phase: the PRF
 All [I], not lab-tested on any 7.x:
 
 - **The "only cross-story check" is still the retrospective.** v6's [flow.md](flow.md) called Learn and adjust "the loop's only point" that looks across an epic. v7 says the same ("this is the check no single story review performs"). It adds planning-time ordering ([v7-sofia.md](v7-sofia.md)) but no mid-epic cross-story review by default. The 7.2 trace step checks requirement coverage, and Experiment 27 found it passes two unordered stories on the same code, so it doesn't fill this gap.
-- **Speed over gating at the story boundary.** `built` unblocks dependents, naming a story skips the order check, and the default review is quick. All three favor flow. A cross-story defect like B1 has more room to ride forward until the retrospective unless a team runs `bmad-code-review` or a thorough review per story.
+- **Speed over gating at the story boundary.** `built` (and `in-review`) unblocks dependents, naming a story skips the order check, and the default review is quick. All three favor flow. A cross-story defect like B1 has more room to ride forward until the retrospective unless a team runs `bmad-code-review` or a thorough review per story.
 - **The done step is a manual habit.** A team that never tells Sofia "mark done" still gets retrospectives (`built` counts), so v6's split-status trap is gone. But the board's view of acceptance is only as good as that habit.
 
 ## Not yet checked

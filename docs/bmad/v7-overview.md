@@ -45,7 +45,7 @@ Same four parts as v6: **Clarify, Plan, Build and verify, Learn and adjust**. Th
 ## What the parts do
 
 - **The `bmad` agent** is the "Chief of Staff": it reads the help of every installed module and your active work, tells you the next step, runs or customizes skills, and keeps the install current. It "never deletes files, changes your setup, or runs a migration" without your approval. [V, P59 `the-bmad-agent.md`]
-- **Six specialist agents:** Mary (analyst), John (product), **Sofia (product owner, new)**, Sally (UX), Winston (architect), Amelia (developer). You talk to them in plain English; the menu codes are gone. [V, [v7-agents.md](v7-agents.md)]
+- **Six specialist agents:** Mary (analyst), John (product), **Sofia (product owner, new)**, Sally (UX), Winston (architect), Amelia (developer). You talk to them in plain English; the two-letter menu codes are gone, though full-word menu items such as `BUILD` remain. [V, [v7-agents.md](v7-agents.md)]
 - **Sofia** sizes work "from the blast radius of the work itself rather than from team size or calendar estimates", slices it into tickets, keeps status, and takes mid-flight changes: "you bring the change to Sofia instead of patching future stories by hand." [V, P59 `why-bmad-works-this-way.md`; [v7-sofia.md](v7-sofia.md)]
 - **`bmad-facilitate`** coaches the documents for Mary, John, Sally and Winston. Templates define each document; a team extends a template rather than editing a skill. "Every document stays optional." [V, P59; [v7-facilitate.md](v7-facilitate.md)]
 - **`bmad-build`** plans, implements, reviews and commits one story in a fresh chat. **`bmad-build-auto`** is the same worker with nobody watching: it blocks instead of asking. [V, [v7-build.md](v7-build.md)]
@@ -64,7 +64,7 @@ Same four parts as v6: **Clarify, Plan, Build and verify, Learn and adjust**. Th
 
 All from reading, plus two script-only labs: [I unless tagged]
 
-- **The cross-story gap is still the main risk.** Builds review one story at a time, `built` unblocks the next story before anyone accepts the last, and the check that caught the lab's cross-story defect (B1) is the epic retrospective. bmad-loop pauses at every epic boundary; Amelia's unattended loop doesn't. [V, [loops.md](loops.md); V-lab, Experiments 5i, 10]
+- **The cross-story gap is still the main risk.** Builds review one story at a time, `built` (or even `in-review`) unblocks the next story before anyone accepts the last, and the check that caught the lab's cross-story defect (B1) is the epic retrospective. bmad-loop pauses at every epic boundary; Amelia's unattended loop doesn't. [V, [loops.md](loops.md); V-lab, Experiments 5i, 10]
 - **`tickets.py trace` checks coverage, not overlap.** It catches missing requirements and plans that drop ids. It passes two stories on the same code with no order between them, which is B1's shape. It exits 0 either way. [V-lab, Experiment 27]
 - **Old v6 overrides can break v7.** A leftover review setting halts `bmad-build`; overrides for removed skills don't carry over. [V-lab, Experiment 26; [v7-updating.md](v7-updating.md)]
 - **The "too heavy" complaint is answered more directly.** The docs now say a solo builder "can skip straight to Sofia or `bmad-build`", and the `bmad` agent coaches combining BMAD with non-BMAD skills you already use. [V, P59] Whether the method pays for itself in tokens is still unmeasured. [?]
@@ -90,4 +90,4 @@ All from reading, plus two script-only labs: [I unless tagged]
 
 ??? info "About this page"
 
-    *For someone new to BMAD v7. Describes BMAD-METHOD **v7.2.1** (tag `v7.2.1`, worktree `labs\BMAD-METHOD-v7.2.1`). New source P59 in `../sources.md`: `docs/index.md`, `docs/start/why-bmad-works-this-way.md`, `docs/start/the-bmad-agent.md` (all full). Everything else is summarized from the linked v7 pages and their sources (P44 to P58). Tags: [V] traced to those files or pages, [V-lab] seen in a lab run, [I] inferred, [?] unchecked. Written 2026-12-22 at Carl's go-ahead; not yet reviewed. Needs a menu line in woods-walks `mkdocs.yml`.*
+    *For someone new to BMAD v7. Describes BMAD-METHOD **v7.2.1** (tag `v7.2.1`, worktree `labs\BMAD-METHOD-v7.2.1`). New source P59 in `../sources.md`: `docs/index.md`, `docs/start/why-bmad-works-this-way.md`, `docs/start/the-bmad-agent.md` (all full). Everything else is summarized from the linked v7 pages and their sources (P44 to P58). Tags: [V] traced to those files or pages, [V-lab] seen in a lab run, [I] inferred, [?] unchecked. Written 2026-12-22 at Carl's go-ahead; corrected the same day from an Antigravity review (menu codes, `in-review`).*
