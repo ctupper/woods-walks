@@ -98,6 +98,6 @@
 
 ??? info "About this page"
 
-    > **[?] re-check at 7.1.0 (re-pinned 2026-12-01).** Terms are 6.12.x. Several are gone or renamed in v7: `epics.md`, `sprint-status.yaml`, the shared memlog, review layers and `bmad-help` (now `bmad`). New terms include ticket tree, altitude, `bmod.toml` and `bmad-facilitate` (CHANGELOG v7.0.0).
+    > **v7: see [v7-glossary.md](v7-glossary.md)** (written 2026-12-22 at 7.2.1), including a "Gone in v7" list. Terms here are 6.12.x and stay as written.
 
     *Describes BMAD-METHOD v6.12.0. Each entry points to the wiki page where the term is sourced; tags and source IDs live there. Definitions restate what those pages already tag [V]; nothing new was read for this page. Draft written unattended 2026-09-19; reviewed by Carl 2026-09-24, when terms from the later experiments were added.*

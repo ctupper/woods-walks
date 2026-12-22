@@ -78,12 +78,12 @@ All from reading, plus two script-only labs: [I unless tagged]
 - [Building](v7-build.md): `bmad-build` and `bmad-build-auto`
 - [Loops](loops.md): unattended builds, including the v7 section
 - [Updating](v7-updating.md): install, setup, and moving a v6 project to v7
+- [Glossary](v7-glossary.md): v7 terms, and the v6 terms that are gone
 - [Lab log](lab-log.md): Experiments 26 and 27 are the v7 ones
 
 ## Known gaps
 
 - **No v7 build has been run in the lab.** Experiments 26 and 27 ran BMAD's scripts only. The live planning-set test (planted decision, internal stakes, a B1-shaped pair) is waiting for a session with Carl.
-- A v7 glossary.
 - Toolsmith, Founder, Creative and the v7 Test Architect, which haven't been read.
 
 ---
