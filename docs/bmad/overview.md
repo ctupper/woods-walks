@@ -80,6 +80,7 @@ Six things observed running BMAD for real, each collapsed by default — expand 
 - [Systemic findings](systemic-findings.md): patterns that only show up across several experiments at once
 - [Updating BMAD](updating-bmad.md): what survives an update, where customizations belong, and how to check what's installed
 - [Practitioner views](practitioner-views.md): outside write-ups about BMAD, checked claim by claim against the release and the lab
+- [v7 in one page](v7-overview.md): the same overview for BMAD v7 (7.2.1)
 - [v7 preview](v7-preview.md): what the unreleased v7 draft on BMAD's main branch changes (install, initiatives, the ticket tree, migration, review defaults); read only, not run
 
 ## Known gaps
@@ -110,7 +111,7 @@ Six things observed running BMAD for real, each collapsed by default — expand 
 
 ??? info "About this page"
 
-    > **[?] re-check at 7.1.0 (re-pinned 2026-12-01).** This overview describes 6.12.x. v7 (7.0.0 and 7.1.0, both 2026-11-30) is a ground-up rebuild on the Agent Skills format with a new installer, a `bmad` front door, a ticket tree and `bmad-facilitate`. The v6.12 line is still maintained on the `V6.12` branch (`npx bmad-method@6 install`) (CHANGELOG v7.0.0). Claims below are not rewritten.
+    > **v7: see [v7-overview.md](v7-overview.md)** (written 2026-12-22 at 7.2.1). This overview describes 6.12.x and stays as written. The v6.12 line is still maintained on the `V6.12` branch (`npx bmad-method@6 install`) (CHANGELOG v7.0.0).
 
     *Known gaps list refreshed 2026-10-09 (it had gone stale since 2026-09-24); turned into lists 2026-11-11.*
 

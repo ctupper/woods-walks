@@ -1,0 +1,93 @@
+# v7: BMAD in One Page
+
+The v7 twin of [overview.md](overview.md), which stays as the v6.12 version. This page describes 7.2.1.
+
+!!! tip "TL;DR"
+    BMAD still adds named skills to an AI coding tool, some for thinking and some for building, usable together or alone. v7 rebuilds the parts around that. One guide agent, `bmad`, is the front door: ask it what to run next. Sofia, a new Product Owner agent, turns any input into **tickets**, and each ticket is the spec at its level. Documents such as PRDs and architecture come from one shared coaching engine instead of separate skills. Every build stops at `built`, and only a person marks work done. Small work still goes straight to `bmad-build`. Almost none of v7 has been run in this project's lab. [V, P56, P59; detail on the linked pages]
+
+## What it is
+
+BMAD "adds a set of named commands, called skills, to AI coding tools such as Claude Code, Codex, and Cursor". Thinking skills help you explore, research and challenge an idea. Building skills plan, write, review and commit code. [V, P59 `docs/index.md`] That description is unchanged from v6.
+
+The central bet is the same too: write the intent down briefly and precisely, then check the AI's work with reviewers that don't share the author's assumptions. [I, as in [overview.md](overview.md)] v7 adds a second bet. Specs and tickets kept in separate files drift apart, so in v7 "the initiative, epic, or story ticket is the single source of truth at its level". [V, P59 `why-bmad-works-this-way.md`]
+
+## The loop
+
+Same four parts as v6: **Clarify, Plan, Build and verify, Learn and adjust**. They're now called activities that "describe the kind of help a skill provides rather than a mandatory pipeline". [V, P59 `why-bmad-works-this-way.md`; [v7-flow.md](v7-flow.md)] "Every path runs the same loop." Bigger work enters earlier; "a single self-contained change enters straight at Build and verify". [V, P59 `docs/index.md`]
+
+| Your starting point | Where v7's docs send you |
+|---|---|
+| Not sure | Ask the `bmad` agent |
+| One clear, self-contained change | `bmad-build` |
+| A clear idea with several connected parts | Sofia, who sizes it and writes the initiative or epic |
+| A feature several people must agree on | A PRD from John, the product manager |
+| Raw notes or doubts it's worth building | Clarify (Mary, the analyst) |
+| Working code with no written decisions | The existing-codebase guide |
+
+[V, P59 `docs/index.md` "Find Your Starting Point", abridged]
+
+## What changed from v6
+
+| | v6.12 | v7 |
+|---|---|---|
+| Front door | `bmad-help`; you pick skills | The `bmad` agent answers from what's installed, runs skills, handles updates and modules ([v7-agents.md](v7-agents.md)) |
+| Install | `npx bmad-method install` | Skills into the coding tool, then `/bmad setup` builds `_bmad/` ([v7-updating.md](v7-updating.md)) |
+| The spec | `SPEC.md` from `bmad-spec` | The ticket, written by Sofia, at four levels: program, initiative, epic, story ([v7-sofia.md](v7-sofia.md)) |
+| Planning documents | `bmad-prd`, `bmad-architecture`, `bmad-ux` | One engine, `bmad-facilitate`, plus 35 templates ([v7-facilitate.md](v7-facilitate.md)) |
+| Requirements | Prose, Given/When/Then | One sentence pattern (`WHEN … shall …`) with ids kept from PRD to retrospective (since 7.2) ([v7-sofia.md](v7-sofia.md)) |
+| Story size | Often small, layer by layer | "one complete capability a person can see working end to end", about 500 changed lines per build session |
+| Build review | Risk picks the route; three lenses on bigger work | Size picks the route; one `quick` lens by default ([v7-build.md](v7-build.md)) |
+| Done | The build can mark done | Builds stop at `built`; "Only you, or an automation you explicitly direct" marks done |
+| Unattended runs | bmad-loop over a story list | Amelia or bmad-loop over the ticket tree ([loops.md](loops.md)) |
+
+[V, P59 `why-bmad-works-this-way.md` for the story-size and done quotes; the rest on the linked pages]
+
+## What the parts do
+
+- **The `bmad` agent** is the "Chief of Staff": it reads the help of every installed module and your active work, tells you the next step, runs or customizes skills, and keeps the install current. It "never deletes files, changes your setup, or runs a migration" without your approval. [V, P59 `the-bmad-agent.md`]
+- **Six specialist agents:** Mary (analyst), John (product), **Sofia (product owner, new)**, Sally (UX), Winston (architect), Amelia (developer). You talk to them in plain English; the menu codes are gone. [V, [v7-agents.md](v7-agents.md)]
+- **Sofia** sizes work "from the blast radius of the work itself rather than from team size or calendar estimates", slices it into tickets, keeps status, and takes mid-flight changes: "you bring the change to Sofia instead of patching future stories by hand." [V, P59 `why-bmad-works-this-way.md`; [v7-sofia.md](v7-sofia.md)]
+- **`bmad-facilitate`** coaches the documents for Mary, John, Sally and Winston. Templates define each document; a team extends a template rather than editing a skill. "Every document stays optional." [V, P59; [v7-facilitate.md](v7-facilitate.md)]
+- **`bmad-build`** plans, implements, reviews and commits one story in a fresh chat. **`bmad-build-auto`** is the same worker with nobody watching: it blocks instead of asking. [V, [v7-build.md](v7-build.md)]
+- **`bmad-retrospective`** reviews a finished epic's changes against its goals. [V, P59 `why-bmad-works-this-way.md`]
+- **Optional modules:** Toolsmith (build your own skills, v6's BMB), Founder, Creative, Test Architect, bmad-loop, and Game Dev Studio, which is still v6.12. [V, P59 `docs/index.md`]
+
+## What it does not do
+
+- **Mark your work done.** "Automated builds always stop at `built` and never mark a ticket `done`." [V, P59]
+- **Choose its own work when unattended.** Unattended runs "refuse to invent or choose their own work"; missing decisions stop the run with a reason. [V, P59]
+- **Recommend from goal-blind research.** `bmad-deep-recon` reports how existing code works, citing file, line or commit, "without offering recommendations". Its sub-researchers never see the feature goal. [V, P59 `why-bmad-works-this-way.md`]
+- **Rewrite history.** Done and dropped tickets are never reshaped to newer templates, and dropped ones are marked with a reason, not deleted. [V, P59]
+- **Sync with a tracker in a loop.** Tickets can live in a tracker, but unattended runs need the repo store, because the worker can't record status in a tracker. [V, [loops.md](loops.md) "On v7"]
+
+## What this project has found so far
+
+All from reading, plus two script-only labs: [I unless tagged]
+
+- **The cross-story gap is still the main risk.** Builds review one story at a time, `built` unblocks the next story before anyone accepts the last, and the check that caught the lab's cross-story defect (B1) is the epic retrospective. bmad-loop pauses at every epic boundary; Amelia's unattended loop doesn't. [V, [loops.md](loops.md); V-lab, Experiments 5i, 10]
+- **`tickets.py trace` checks coverage, not overlap.** It catches missing requirements and plans that drop ids. It passes two stories on the same code with no order between them, which is B1's shape. It exits 0 either way. [V-lab, Experiment 27]
+- **Old v6 overrides can break v7.** A leftover review setting halts `bmad-build`; overrides for removed skills don't carry over. [V-lab, Experiment 26; [v7-updating.md](v7-updating.md)]
+- **The "too heavy" complaint is answered more directly.** The docs now say a solo builder "can skip straight to Sofia or `bmad-build`", and the `bmad` agent coaches combining BMAD with non-BMAD skills you already use. [V, P59] Whether the method pays for itself in tokens is still unmeasured. [?]
+
+## Where to go next
+
+- [Flow](v7-flow.md): the four activities, ticket levels, how work moves
+- [Agents](v7-agents.md): the `bmad` agent and the six specialists
+- [Sofia and the ticket tree](v7-sofia.md): tickets, slicing, tracing requirements
+- [Planning documents](v7-facilitate.md): `bmad-facilitate` and its templates
+- [Building](v7-build.md): `bmad-build` and `bmad-build-auto`
+- [Loops](loops.md): unattended builds, including the v7 section
+- [Updating](v7-updating.md): install, setup, and moving a v6 project to v7
+- [Lab log](lab-log.md): Experiments 26 and 27 are the v7 ones
+
+## Known gaps
+
+- **No v7 build has been run in the lab.** Experiments 26 and 27 ran BMAD's scripts only. The live planning-set test (planted decision, internal stakes, a B1-shaped pair) is waiting for a session with Carl.
+- A v7 glossary.
+- Toolsmith, Founder, Creative and the v7 Test Architect, which haven't been read.
+
+---
+
+??? info "About this page"
+
+    *For someone new to BMAD v7. Describes BMAD-METHOD **v7.2.1** (tag `v7.2.1`, worktree `labs\BMAD-METHOD-v7.2.1`). New source P59 in `../sources.md`: `docs/index.md`, `docs/start/why-bmad-works-this-way.md`, `docs/start/the-bmad-agent.md` (all full). Everything else is summarized from the linked v7 pages and their sources (P44 to P58). Tags: [V] traced to those files or pages, [V-lab] seen in a lab run, [I] inferred, [?] unchecked. Written 2026-12-22 at Carl's go-ahead; not yet reviewed. Needs a menu line in woods-walks `mkdocs.yml`.*
