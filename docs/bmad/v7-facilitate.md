@@ -1,6 +1,6 @@
 # v7: Planning Documents with `bmad-facilitate`
 
-The v7 replacement for [prd-skill.md](prd-skill.md), [architecture-skill.md](architecture-skill.md) and [ux-skill.md](ux-skill.md). The v6 pages stay as they are; this page describes 7.1.0.
+The v7 replacement for [prd-skill.md](prd-skill.md), [architecture-skill.md](architecture-skill.md) and [ux-skill.md](ux-skill.md). The v6 pages stay as they are; this page describes 7.1.0, checked against 7.2.1 (changes marked "7.2").
 
 !!! tip "TL;DR"
     In v7 there's no `bmad-prd`, `bmad-architecture` or `bmad-ux`. John (PM), Winston (architect), Sally (UX) and Mary (analyst) each coach their documents through one shared engine, `bmad-facilitate`. Founder's Nadia and Creative's Clio use it too. The engine knows how to coach; **templates** know what each document is: its sections, questions, pushback, and when it's done. The Method module ships 35 templates, plus rubrics. A team changes a document by extending its template, not by editing a skill. The draft document is the run's only state (no memlog), and a finished run can end in a reader-shaped HTML view. [V, P49]
@@ -9,7 +9,7 @@ The v7 replacement for [prd-skill.md](prd-skill.md), [architecture-skill.md](arc
 
 **The engine** coaches "for a reader who will act on the output without this conversation. They hold the domain knowledge; you draw it out, pressure-test thin claims, and shape the result." [V, P49 `bmad-facilitate/SKILL.md`] A calling agent passes its persona, template libraries, intent, inputs, output path, and mode. [V, P49]
 
-**A template is coaching instructions in markdown.** Headings give the document's shape. HTML comments the reader never sees tell the coach `purpose`, `stance`, `inputs` (facts only the user knows, "so the coach always asks rather than guessing"), `writing` rules, and `done when`, plus per-section guidance on what to ask and when to push back. [V, P49 `docs/customize/how-document-templates-work.md`] Frontmatter names the owning agent, the facilitation order, a rubric, and optional `mode`, `order: fixed`, `view`, and `forbid_id_prefixes`. [V, P49 `template-prd.md`, `template-arch-spine.md`]
+**A template is coaching instructions in markdown.** Headings give the document's shape. HTML comments the reader never sees tell the coach `purpose`, `stance`, `inputs` (facts only the user knows, "so the coach always asks rather than guessing"), `writing` rules, and `done when`, plus per-section guidance on what to ask and when to push back. [V, P49 `docs/customize/how-document-templates-work.md`] Frontmatter names the owning agent, the facilitation order, a rubric, and optional `mode`, `order: fixed`, `view`, and `forbid_id_prefixes`. [V, P49 `template-prd.md`, `template-arch-spine.md`] At 7.2, seven templates also declare a `lint:` hook (below). [V, P57]
 
 **Where templates come from**, first match per id wins [V, P49]:
 
@@ -33,6 +33,7 @@ The v7 replacement for [prd-skill.md](prd-skill.md), [architecture-skill.md](arc
 - **Modes:** `freeform` (the default), `step-by-step`, and `fast`. The user can switch mid-run or say "finish". A template with `order: fixed` refuses freeform; six do (`experiment`, `opportunity`, `postmortem`, `prfaq`, `tech-evaluation`, `ux-audit`). Urgency cues ("keep it quick") shift to fast. [V, P49 `SKILL.md` Mode; doc-templates frontmatter]
 - **The opening:** one line naming the mode, then an uninterrupted brain dump. The coach places its facts into sections, asks "anything else?", reads back purpose, reader and stakes, and only then asks cross-cutting questions, one group per message. [V, P49 `SKILL.md` Facilitation]
 - **Coaching posture:** "Never invent or default required `inputs` or resolve contradictions silently." Judgment sections (goals, scope, rules, measures) are "workouts rather than full drafts up front". When the user is stuck, the coach offers options, "at least one of them unexpected", and "an offered idea is not an input until the user takes it". [V, P49]
+- **Optional sections (7.2):** the coach now decides `optional` and `include when` sections "from context", includes what serves the document and "silently" settles out the rest, asking only "when an unclear condition would materially change the work". At 7.1.0 it verified each condition aloud. [V, P57 `SKILL.md` diff]
 - **Assumptions are tagged inline** as `[ASSUMPTION: ...]` until the user confirms them. "A blanket yes leaves individual tags open until confirmed." [V, P49 `SKILL.md` Writing and visuals]
 - **No memlog.** "The document is the run's only persistent state." Open sections carry `<!-- open -->` markers, and resume picks up at the first open section. Merged templates and reviews go to a temp folder deleted at Close. [V, P49 `SKILL.md` Conventions, Create and resume]
 
@@ -44,11 +45,19 @@ Finalize runs nine steps, with review scaled to stakes [V, P49 `references/final
 - **Standard** (normal internal or product work): one combined review-and-polish pass covering the rubric, a fresh-reader check, and configured standards.
 - **Thorough** (multi-part or high-blast-radius contracts, regulated or contracted stakes, or on request): one reconciliation subagent per source, parallel reviewers, then the editorial standards in order.
 
-The **fresh reader** reads only the document and its companions and reports "what still blocks acting on it without this conversation". [V, P49] The user then sees the three lowest-confidence decisions or standing assumptions before Close, not every tag. [V, P49 step 7]
+The **fresh reader** reads only the document and its companions and reports "what still blocks acting on it without this conversation". [V, P49] The user then sees the three lowest-confidence decisions or standing assumptions before Close, not every tag. At 7.2 that read also lists only the "judgment-call omitted sections worth confirming", where 7.1.0 reported every settled-out section with its reason. [V, P49 step 7; P57 `finalize.md` diff]
 
-**Close** sets `status: final`, unless a blocking open question keeps it `draft`. It can build a self-contained HTML view "organized around how its reader uses it", followed by a **fidelity check**: nothing in the view a reader would take as fact that the document doesn't support, and nothing the document settled that the view drops. "The view is the deliverable … `{doc}` is the record behind it." [V, P49 `finalize.md` Close] Six templates default to `view: always`, among them `brief`, `prfaq` and `ux-audit`. [V, P49 frontmatter] **[?] re-check at 7.2.1:** now "shaped around how its reader uses it", and the visual guidance is looser on purpose.
+**Close** sets `status: final`, unless a blocking open question keeps it `draft`. It can build a self-contained HTML view "shaped around how its reader uses it" (7.1.0: "organized around"), followed by a **fidelity check**: nothing in the view a reader would take as fact that the document doesn't support, and nothing the document settled that the view drops. [V, P49, P57 `finalize.md` Close] 7.2 reframes the view as "a creative, interactive projection built for its reader; `{doc}` is the canonical markdown record behind it". `{design_system}` and brand standards are now the visual foundation, and a template's `layout` is read as a reading-flow goal, not a widget list; `agent-readiness` dropped its `layout` line. [V, P57 `finalize.md`, `template-document-template.md`, `template-agent-readiness.md` diffs] Six templates still default to `view: always`: `agent-readiness`, `brand-identity`, `brief`, `pitch`, `prfaq`, `ux-audit`. [V, P57 frontmatter grep]
 
 **Headless** runs ask nothing, tag guesses, and end in one JSON payload with status `complete`, `partial` or `blocked`. Validate is strictly read-only. [V, P49 `references/headless.md`]
+
+## Requirement wording and the spec linter (7.2)
+
+`guidance-method.md` gained an "EARS and ASD-STE100" section. Requirements and invariants in `prd-program`, `prd`, `prd-epic`, `srs` and UX functional specs are written in one of six EARS patterns (`The <system> shall …`, `WHEN …`, `WHILE …`, `IF … THEN …`, `WHERE …`, or a combination). Architecture specs, decision records and `brd` get the plain-language rules without forced `shall`: one meaning per word, an explicit actor, one requirement per sentence, a 25-word cap, no vague qualifiers such as "robust" or "seamlessly". `prfaq`, `pitch`, `narrative`, `brief` and `brand-identity` "keep a natural human voice". [V, P57 `guidance-method.md`]
+
+Seven templates run `spec_lint.py` at Finalize step 1 through a `lint:` hook: `prd-program`, `prd`, `prd-epic`, `srs`, `arch-epic`, `decision-record`, `ux-epic`. `arch-spine` has none. The script calls itself an "Advisory linter", and the guidance says to "fix genuine EARS or clarity gaps" while keeping "intentional user-approved wording". [V, P57 template frontmatter grep, `spec_lint.py` docstring, `finalize.md` step 1]
+
+The initiative `prd` now forbids `REQ` as well as `FR` ids, adds `CAP-N` capabilities and a **Capabilities Matrix** mapping each capability to its owning epics and the OKRs it moves, and writes invariants in EARS. [V, P57 `template-prd.md` diff]
 
 ## Customizing for a team
 
