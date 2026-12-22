@@ -77,12 +77,12 @@ Three ways to change a document [V, P49 `how-document-templates-work.md`]:
 |---|---|
 | Three skills: `bmad-prd`, `bmad-architecture`, `bmad-ux` | One engine plus 35 templates; agents own templates |
 | Memlog per PRD, document re-derived from it ([prd-skill.md](prd-skill.md)) | No memlog; the draft holds state (Sofia's tickets keep theirs, [v7-sofia.md](v7-sofia.md)) |
-| Architecture spine, reviewer gate, `lint_spine.py` ([architecture-skill.md](architecture-skill.md)) | `arch-spine` template with `AD-n` rules, rubric review by stakes; no `lint:` hook declared in any Method template |
+| Architecture spine, reviewer gate, `lint_spine.py` ([architecture-skill.md](architecture-skill.md)) | `arch-spine` template with `AD-n` rules, rubric review by stakes; no `lint:` hook at 7.1.0; at 7.2 an advisory EARS linter on seven requirement-bearing templates, still none on `arch-spine` |
 | PRD Validate wrote an HTML report (Experiment 15) | Validate is read-only review plus an offer to Update; the HTML *view* is a reader deliverable at Close |
 | One PRD | `prd-program`, `prd`, `prd-epic` by level |
 | Customize via `customize.toml` overrides | Template extensions plus `bmad-customize`; undeclared override keys halt rendering (CHANGELOG v7.0.0) |
 
-[V on v7 cells, P44 and P49; I on the lint comparison, based on a grep of the Method templates' frontmatter]
+[V on v7 cells, P44, P49 and P57; the lint cell from greps of the Method templates' frontmatter at both tags]
 
 **Brownfield ratification survives.** The `arch-spine` stance says "on brownfield, inspect the codebase first and ratify live conventions". That's the behavior Experiment 11 probed in v6. [V, P49 `template-arch-spine.md`] Whether v7 ratifies rules that live only in UI code, the gap Experiment 11 found, is untested. [?]
 
@@ -90,24 +90,28 @@ Three ways to change a document [V, P49 `how-document-templates-work.md`]:
 
 All [I]:
 
-- **The PRD now stays thin by design.** `prd`'s stance: "This document stays thin"; one-epic detail goes under that epic's "Saved for this epic" and no FR lists appear (`forbid_id_prefixes: [FR]`). Detailed requirements wait for `prd-epic` at epic inception. Planning moves later and closer to the build. [V, P49 `template-prd.md`; I on the effect]
+- **The PRD now stays thin by design.** `prd`'s stance: "This document stays thin"; one-epic detail goes under that epic's "Saved for this epic" and no FR lists appear (`forbid_id_prefixes: [FR]`, `[FR, REQ]` at 7.2). Detailed requirements wait for `prd-epic` at epic inception. Planning moves later and closer to the build. [V, P49 `template-prd.md`; I on the effect]
 - **The PRD and the architecture are linked by numbers.** `arch-spine` checks every `AD-n` against the PRD's numeric `OKR-N` Passable/Good bands and its pass-or-fail `INV-N` invariants. That's a sharper link than v6's prose handoff, and it's what Sofia's `companions:` carry to the build. [V, P49 `template-arch-spine.md` writing; I]
 - **Review depth is the coach's call by stakes**, unless a team pins it in customization. A team wanting every PRD reviewed thoroughly should set that, not rely on the default.
+- **7.2 gives the coach more silent judgment.** Optional sections are dropped without asking, and the user hears only about the judgment calls. That's less chatter, but a reviewer of the finished document no longer gets a list of what was left out and why.
+- **The linter is a nudge, not a gate.** It is advisory by design and skips narrative templates. A team that wants EARS enforced would have to make it blocking itself. Whether it catches the wording that actually trips a coding agent is untested.
 
 ## Not yet checked
 
 - `customize.toml` in full (79 lines; only key names read), `assets/` and `progress.py`. [?]
 - Each agent's own skill (John, Winston, Sally, Mary): how they pick a template and what they pass. Only the engine side was read. [?]
 - The six rubrics and `guidance-method.md`. [?]
-- Any of this run on 7.1.0. [?]
+- `spec_lint.py` beyond its header: what it flags, how output is shaped. [?]
+- The 7.2 diffs of `template-brief.md`, `prd-epic`, `arch-epic`, `ux-epic`, `srs`, `decision-record` and the rubrics, beyond their `lint:` lines. [?]
+- Any of this run in a lab, at 7.1.0 or 7.2.1. [?]
 
 ---
 
 ??? info "About this page"
 
-    > **[?] re-check at 7.2.1 (re-pinned 2026-12-12).** The 35 templates and their owners are unchanged. 7.2.0 changed how optional sections are handled: the coach decides from context and quietly drops the ones that don't apply, where 7.1.0 raised each one aloud. At the end it lists only dropped sections that were a judgment call. The technical templates (PRD, epic, SRS, architecture and UX for an epic) adopt `WHEN ... shall` requirements, and the initiative PRD gains a Capabilities Matrix. The brief template was softened. Affected claims are marked, not rewritten.
+    > **Checked at 7.2.1 on 2026-12-22 (P57), unattended.** Re-check marks cleared. The 35 templates, their owners, the six `view: always` and six `order: fixed` templates, and `arch-spine` are unchanged. Changed and now on the page: silent handling of optional sections, the Close view wording, the EARS guidance and advisory `spec_lint.py` hook on seven templates, and the initiative PRD's Capabilities Matrix. `headless.md`, `update-validate.md` and `how-document-templates-work.md` have no diff.
 
-    *Describes BMAD-METHOD **v7.1.0** (tag `v7.1.0`, worktree `labs\BMAD-METHOD-v7.1.0`). Source P49 in `../sources.md`:*
+    *Describes BMAD-METHOD **v7.1.0** (tag `v7.1.0`, worktree `labs\BMAD-METHOD-v7.1.0`), checked at **v7.2.1** (worktree `labs\BMAD-METHOD-v7.2.1`, source P57). Source P49 in `../sources.md`:*
 
     - *`skills/core-tools/bmad-facilitate/SKILL.md` and `references/finalize.md`, `headless.md`, `update-validate.md` (full); `customize.toml` key names*
     - *`docs/customize/how-document-templates-work.md` (full)*
