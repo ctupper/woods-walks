@@ -3,7 +3,7 @@
 The v7 counterpart of [build-step-by-step.md](build-step-by-step.md). The v6 page stays as it is; this page describes `bmad-build` and `bmad-build-auto` at 7.2.1.
 
 !!! tip "TL;DR"
-    `bmad-build` still runs clarify, plan, implement, review, present, and still judges review findings one by one. Three things changed. **The route is picked by size, not by risk:** under 100 estimated lines goes `oneshot` (no plan approval), and v6's "anything irreversible" test is gone. **Review defaults to `quick`**, one subagent that checks the acceptance criteria, the repo's rules and bugs, on both routes. **A build stops at `built`**, which already unblocks dependent stories; a person marks done. The ticket and its companions are the context, with no compiled epic context, and since 7.2 the plan carries the story's requirement ids. `bmad-build-auto` is the same worker without the human: it blocks instead of asking. [V, P50, P45, P55]
+    `bmad-build` still runs clarify, plan, implement, review, present, and still judges review findings one by one. Three things changed. **The route is picked by size, not by risk:** under 100 estimated lines goes `oneshot` (no plan approval), and v6's "anything irreversible" test is gone. **Review defaults to `quick`**, one subagent that checks the acceptance criteria, the repo's rules and bugs, on both routes. **A build stops at `built`**, and both `in-review` and `built` already unblock dependent stories; a person marks done. The ticket and its companions are the context, with no compiled epic context, and since 7.2 the plan carries the story's requirement ids. `bmad-build-auto` is the same worker without the human: it blocks instead of asking. [V, P50, P45, P55, P60]
 
 ## How it starts
 
@@ -125,7 +125,7 @@ The default `route = "auto"` decides after planning, from the evidence already g
 
 ## Present: stop at `built`
 
-Step 5 ticks the finished tasks, sets the plan to `built`, makes a local commit if the tree is dirty, and prints a one- or two-sentence summary. It never pushes. It offers a PR, `bmad-walkthrough`, or another change. [V, P50 `step-05-present.md`] Done is a person's call, through Sofia's `tickets.py mark`; no sprint-status file exists to drift, and `bmad-code-review` never changes a plan's status. [V, P45] A story at `built` already unblocks the stories that depend on it ([v7-flow.md](v7-flow.md)). [V, P48]
+Step 5 ticks the finished tasks, sets the plan to `built`, makes a local commit if the tree is dirty, and prints a one- or two-sentence summary. It never pushes. It offers a PR, `bmad-walkthrough`, or another change. [V, P50 `step-05-present.md`] Done is a person's call, through Sofia's `tickets.py mark`; no sprint-status file exists to drift, and `bmad-code-review` never changes a plan's status. [V, P45] A story at `built` (or still `in-review`) already unblocks the stories that depend on it ([v7-flow.md](v7-flow.md)). [V, P48, P60]
 
 ## `bmad-build-auto`: the same worker, unattended
 
@@ -163,7 +163,7 @@ An "internal single-ticket worker for teams building their own custom factory or
 All [I], not lab-tested on any 7.x release:
 
 - **v7 moved the safety decision from the skill to the team.** v6 refused oneshot for anything irreversible. v7 offers `risk`, `route`, `review` and lenses as levers, and defaults every one of them toward speed. A team that installs and runs gets oneshot plus quick review on small risky changes. For a regulated or legacy setting, pinning `route = "full"` and `review = "thorough"` (or wiring `risk` into the review choice) looks like the first customization to make.
-- **The default per-story review is thinner than v6's, and the cross-story one didn't change.** 7.2's test-coverage check on requirement ids only runs at thorough depth. Combined with [v7-flow.md](v7-flow.md)'s finding (`built` unblocks dependents), the retrospective is still the only place a two-story defect like B1 is looked for.
+- **The default per-story review is thinner than v6's, and the cross-story one didn't change.** 7.2's test-coverage check on requirement ids only runs at thorough depth. Combined with [v7-flow.md](v7-flow.md)'s finding (`in-review` and `built` unblock dependents), the retrospective is still the only place a two-story defect like B1 is looked for.
 - **Two v6 gaps from Experiment 5i look unchanged:** a `false` verdict still has no expiry, and a `bad_plan` amendment is logged with KEEP instructions but nothing records a frozen bullet whose *mechanism* changed without changing output. Not re-tested.
 - **The unattended worker remembers more than the interactive one** (Implementation Notes carried forward), and is held to a stricter acceptance-criteria rule (surface-anchored). That fits builds nobody is watching.
 
