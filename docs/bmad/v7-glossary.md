@@ -128,4 +128,6 @@ v6 terms with no v7 counterpart, or renamed: `SPEC.md` and `bmad-spec` (now the 
 
 ??? info "About this page"
 
+    > **[?] re-check at 7.3.0 (re-pinned 2026-12-24; [V, P61 CHANGELOG v7.3.0]).** Entries for `bmad-build`, `bmad-build-auto`, Amelia's unattended loop, Quick / thorough review, Oneshot / full, Plan and Frozen block describe 7.2.1. At 7.3 Amelia builds, review is `low`/`medium`/`high`, and new builds write `*-result.md`. Add `bmad-distill` (replaces `bmad-ingest`).
+
     *Describes BMAD-METHOD **v7.2.1**. Entries restate what the linked v7 pages already tag; [P60] marks terms taken directly from `docs/reference/ticket-tree.md` at tag `v7.2.1`, read in full for this page. Two plan-template greps (both `plan-template.md` files) settled the frozen-block entry. Written 2026-12-22 at Carl's go-ahead; corrected the same day from an Antigravity review (`trace`, Spec Law, menu codes).*

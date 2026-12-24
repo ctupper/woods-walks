@@ -109,6 +109,8 @@ All [I]:
 
 ??? info "About this page"
 
+    > **[?] re-check at 7.3.0 (re-pinned 2026-12-24; [V, P61 CHANGELOG v7.3.0]).** `bmad-facilitate` changed in 3 files and the doc templates in 19. Gone from the tree: "Advisory linter" (the `spec_lint.py` docstring) and "fix genuine EARS or clarity gaps".
+
     > **Checked at 7.2.1 on 2026-12-22 (P57), unattended.** Re-check marks cleared. The 35 templates, their owners, the six `view: always` and six `order: fixed` templates, and `arch-spine` are unchanged. Changed and now on the page: silent handling of optional sections, the Close view wording, the EARS guidance and advisory `spec_lint.py` hook on seven templates, and the initiative PRD's Capabilities Matrix. `headless.md`, `update-validate.md` and `how-document-templates-work.md` have no diff.
 
     *Describes BMAD-METHOD **v7.1.0** (tag `v7.1.0`, worktree `labs\BMAD-METHOD-v7.1.0`), checked at **v7.2.1** (worktree `labs\BMAD-METHOD-v7.2.1`, source P57). Source P49 in `../sources.md`:*

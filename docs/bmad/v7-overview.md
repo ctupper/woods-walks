@@ -90,4 +90,6 @@ All from reading, plus two script-only labs: [I unless tagged]
 
 ??? info "About this page"
 
+    > **[?] re-check at 7.3.0 (re-pinned 2026-12-24; [V, P61 CHANGELOG v7.3.0]).** The "What changed from v6" rows for build review, done and unattended runs, and the `bmad-build` lines under "What the parts do", describe 7.2.1. At 7.3 Amelia builds, and review is `low`/`medium`/`high`. No quote on this page is gone.
+
     *For someone new to BMAD v7. Describes BMAD-METHOD **v7.2.1** (tag `v7.2.1`, worktree `labs\BMAD-METHOD-v7.2.1`). New source P59 in `../sources.md`: `docs/index.md`, `docs/start/why-bmad-works-this-way.md`, `docs/start/the-bmad-agent.md` (all full). Everything else is summarized from the linked v7 pages and their sources (P44 to P58). Tags: [V] traced to those files or pages, [V-lab] seen in a lab run, [I] inferred, [?] unchecked. Written 2026-12-22 at Carl's go-ahead; corrected the same day from an Antigravity review (menu codes, `in-review`).*

@@ -125,6 +125,8 @@ All [I], not lab-tested on any 7.x:
 
 ??? info "About this page"
 
+    > **[?] re-check at 7.3.0 (re-pinned 2026-12-24; [V, P61 CHANGELOG v7.3.0]).** "For development, start with `bmad-agent-dev`": the build activity now runs through Amelia. Retrospectives can cover a session, story, branch or project, and epic retrospectives still record a verdict. Gone from the tree: "one build per story, over as many coding sessions as its plan needs", "keeps it as one ticket and works through its plan's tasks over several sessions", the "When you name a story directly" line, and "Nothing turns deferred items into tickets automatically".
+
     *Describes BMAD-METHOD **v7.2.1** (tag `v7.2.1`, worktree `labs\BMAD-METHOD-v7.2.1`). First written at 7.1.0 on 2026-12-03 and brought to 7.2.1 on 2026-12-20. Sources, listed in `../sources.md`:*
 
     - *P48 (7.1.0) and P56 (7.2.1): `docs/start/how-bmad-works.md`, `docs/plan/plan-the-work.md`, `docs/build/build-and-verify.md`, `docs/learn/learn-and-adjust.md`, `docs/plan/plan-inside-an-organization.md`*

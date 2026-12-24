@@ -162,4 +162,6 @@ All [I]. Experiment 26 supports the first two; the last is untested:
 
 ??? info "About this page"
 
+    > **[?] re-check at 7.3.0 (re-pinned 2026-12-24; [V, P61 CHANGELOG v7.3.0]).** Upgrading to 7.3 means migrating Build settings into `bmad-agent-dev.toml` (Amelia doesn't inherit them) and `quick_lenses`/`thorough_lenses` tables (they block startup). It also means removing old Amelia hooks and `unattended_worker`, and recreating overrides for `bmad-qa-generate-e2e-tests` and `bmad-ingest`, which retire. A new `docs/start/upgrade-from-v6` guide exists. No quote on this page is gone.
+
     *Describes BMAD-METHOD **v7.1.0** (tag `v7.1.0`, worktree `labs\BMAD-METHOD-v7.1.0`). Source P52 in `../sources.md`, which says what was read in full and what was only searched. Updated for **7.2.1** after the re-pin (P53): the failed-setup paragraph was rewritten because 7.2.1 replaced that mechanism, and Experiment 26's script tests were rerun on 7.2.1 with the same results. Tags: [V] traced to those files, [V-lab] seen in a lab run on the version named, [I] inferred, [?] unchecked. Experiment 26 ran the setup, rendering and cleanup scripts of both versions; no agent session or build has run on either. Sixth v7 page (Carl's 2026-12-01 decision: v6 pages kept, v7 pages beside them). Drafted 2026-12-12 at Carl's go-ahead; not yet reviewed.*

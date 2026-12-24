@@ -180,6 +180,8 @@ All [I], not lab-tested on any 7.x release:
 
 ??? info "About this page"
 
+    > **[?] re-check at 7.3.0 (re-pinned 2026-12-24; [V, P61 CHANGELOG v7.3.0]).** 7.3 rebuilds Build and Build Auto into Amelia (`bmad-agent-dev`, `bmad-agent-dev auto`). `bmad-build` and `bmad-build-auto` are deprecated but still run their old workflows by name. Review moves from `quick`/`thorough` to `low`/`medium`/`high` (default `medium`, plus `none`), and old lens tables block startup. New ticketed builds write `*-result.md` beside the input. Seven quotes on this page are gone from the 7.3.0 tree: "obvious, low-risk mechanical maintenance", "version-control operations that only record existing work", "60-second micro-preamble", "throwaway prototypes only", the third-pass line, and both `unattended-builds.md` lines. The whole page describes the deprecated path until it's rewritten.
+
     *Describes BMAD-METHOD **v7.2.1** (tag `v7.2.1`, worktree `labs\BMAD-METHOD-v7.2.1`). First written at 7.1.0 on 2026-12-03 and brought to 7.2.1 on 2026-12-16. Sources, listed in `../sources.md`:*
 
     - *P50 (7.1.0): `skills/method/bmad-build/` (`SKILL.md`, `workflow.md`, the step files, `plan-template.md`, `customize.toml`, `review-prompts/verification-gap.md`, `references/claims-check.md`); `skills/method/bmad-build-auto/` (`workflow.md`, `step-01-clarify-and-route.md`, `step-04-review.md` lines 100–174, `help/unattended-builds.md`, `customize.toml` keys, step-02 grepped); `help/review-choices.md` and `implementation-skills.md`.*

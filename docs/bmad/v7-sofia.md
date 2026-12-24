@@ -150,6 +150,8 @@ All [I] unless marked:
 
 ??? info "About this page"
 
+    > **[?] re-check at 7.3.0 (re-pinned 2026-12-24; [V, P61 CHANGELOG v7.3.0]).** 14 of Sofia's files changed. The CHANGELOG notes story descriptions that read on their own, and `tickets.py` running commands one at a time across shared worktrees. No quote on this page is gone.
+
     *Describes BMAD-METHOD **v7.2.1** (tag `v7.2.1`, worktree `labs\BMAD-METHOD-v7.2.1`). First written at 7.1.0 and brought to 7.2.1 on 2026-12-13. `board.md`, `replan.md` and `validate.md` didn't change between the two. Sources:*
 
     - *P44: CHANGELOG, `docs/reference/ticket-tree.md`.*
