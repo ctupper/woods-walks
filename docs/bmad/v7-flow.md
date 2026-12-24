@@ -79,7 +79,14 @@ How Sofia writes and slices is on [v7-sofia.md](v7-sofia.md).
 ## Learn and adjust
 
 - **Closing an epic:** mark stories done ("Stories left at `built` already count as finished for a retrospective"), run `bmad-retrospective` in a fresh chat, decide the action items, then ask Sofia to close the epic. She runs a closure check and waits for confirmation. Closing every child never closes the parent automatically. [V, P48 `docs/learn/learn-and-adjust.md`]
-- **The retrospective** reads commits, diffs, build plans and epic criteria, not chat memory. It writes `epic-<slug>-retrospective.md` with a verdict (`accepted`, `accepted-with-open-items`, `rejected`) and doesn't change ticket statuses. [V, P48] It also runs `tickets.py trace` and checks shipped code and tests against every traced requirement, invariant and measurement, to spot dropped ones. [V, P56 `docs/learn/finish-an-epic.md`]
+!!! warning "At 7.3.0 the retrospective stops reviewing code"
+    The 7.3 retrospective "Improves the coding agent environment" from any scope: a session, story, branch, PR, epic or project. Its five lenses look for automated checks to add, `REVIEW.md`/`AGENTS.md` rules to add or prune, navigation pointers, and tool friction. It says "Do not refactor production code mid-retro, write ADRs, or run a code review". [V, P69 `bmad-retrospective/SKILL.md`, `workflow.md`]
+
+    At 7.2.1 it did two things that 7.3 deletes. It ran "aggregate views", built for "the defects that matter are the ones no single session — and no single diff hunk — could see". And it invoked `bmad-review` on the epic's whole diff, "weighting the boundaries between tickets". `aggregate-views.md`, `evidence-gathering.md`, `acceptance-verdict.md` and `git_evidence.py` are gone (−561 lines). [V, P69 `git diff v7.2.1 v7.3.0`]
+
+    Still there: for a ticket-tree epic it writes `epic-<slug>-retrospective.md` with a verdict (`accepted`, `accepted-with-open-items`, `rejected`), judged against the declared requirements and `Done when`. Unfinished tickets force `rejected`, and it changes no ticket status. [V, P69 `workflow.md`]
+
+- **The retrospective (7.2.1)** reads commits, diffs, build plans and epic criteria, not chat memory. It writes `epic-<slug>-retrospective.md` with a verdict (`accepted`, `accepted-with-open-items`, `rejected`) and doesn't change ticket statuses. [V, P48] It also runs `tickets.py trace` and checks shipped code and tests against every traced requirement, invariant and measurement, to spot dropped ones. [V, P56 `docs/learn/finish-an-epic.md`]
 - **What counts as finished:** `built`, `done` or `dropped`. Any other ticket is listed in `pending_tickets` and makes the machine verdict `rejected`. So an epic left entirely at `built` can still be accepted, and the report notes which stories nobody marked done. [V, P56 `finish-an-epic.md`; `bmad-retrospective/references/acceptance-verdict.md`]
 - **A mid-flight change** has two entry points [V, P56 `learn-and-adjust.md` A Change Mid-Flight]:
     - *It started in an upstream document:* update that document with its owner first (John, Sally or Winston), then tell Sofia "this changed, what now".

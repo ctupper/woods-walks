@@ -100,7 +100,7 @@ Terms for BMAD v7 (7.2.1, with the 7.3.0 build changes). The v6.12 terms stay in
 
 **REQ ids (`E0X-REQ-xx`, `REQ-NN`).** Atomic EARS requirements on an epic or story, cited from the PRD through the retrospective. (Legacy `R<n>`, `FR`.) [P60; [v7-sofia.md](v7-sofia.md)]
 
-**Retrospective.** End-of-epic review against the epic's goals, from commits, diffs and plans. Verdict `accepted`, `accepted-with-open-items` or `rejected`. `built` counts as finished for it. See [v7-flow.md](v7-flow.md).
+**Retrospective.** End-of-epic review against the epic's goals, from commits, diffs and plans. Verdict `accepted`, `accepted-with-open-items` or `rejected`. `built` counts as finished for it. See [v7-flow.md](v7-flow.md). *At 7.3 it improves the agents' environment from any scope (session to project) and no longer reviews code; epics still get a verdict.* [V, P69]
 
 **Ruling.** A small, reversible judgment call Amelia made alone, recorded as `Ruling: <decision> - <why> - <cost if wrong>`. See [v7-amelia.md](v7-amelia.md).
 

@@ -49,6 +49,25 @@ Rules that apply at every level:
 - **A different reviewer model.** `review_model` (or a level's own `model`) sends `medium` and `high` reviewers to another model or CLI. If the host can't, she falls back to the session model "and note[s] the fallback".
 - **Unattended, a missing review blocks.** If required review coverage is incomplete, she stops before commit, keeps the edits and `baseline_revision`, and records the gap.
 
+## Standalone review: `bmad-code-review` (7.3)
+
+Amelia reviews her own builds. `bmad-code-review`, rewritten in 7.3, is the separate review for anything else: a PR, a branch, a diff, a result file, or existing code with no diff at all. [V, P67 `SKILL.md`] It uses the same level names: `low`, `medium` (default) and `high`. [V, P67 `customize.toml`]
+
+- **Three target modes, one playbook each.** *Pull request*, *code change* (a ticket or result file, a branch, a commit range, staged or uncommitted changes, or a patch), and *existing code audit* (a slice, a service, or a whole repo). [V, P67 `workflow.md`]
+- **A deterministic stager.** A script, `stage_review.py`, stages the exact code under review. For a PR it fetches the base and head commits without switching your branch (it avoids `gh pr checkout`). A committed target can get a detached worktree, so your local edits aren't touched. [V, P67 `mode-pr.md`, `mode-change.md`]
+- **The intent comes from a ticket ladder.** Use an explicit link first (result-file `ticket:`, a ticket you name, `Closes`/`Fixes` in the PR), then an issue key in the branch name confirmed through `tickets.py`, then a guessed match. An unattended run labels a guess *inferred* and "never fail[s] contract checks on an unconfirmed guess". [V, P67 `workflow.md`]
+- **PR threads are untrusted data.** It saves them verbatim as an input to check, not instructions. On a cross-repository fork it warns before running builds or tests, because that "executes untrusted code". [V, P67 `mode-pr.md`, `present-act.md`]
+- **Nothing is posted without a yes.** On a PR it previews the summary and inline comments, and waits for "explicit approval before posting a comment, requesting changes or submitting a review". [V, P67 `present-act.md`]
+- **Fixes or handoff.** `fixes = "apply"` by default, or `handoff` (aliases `no-code`, `read-only`, `report`, `report-only`), which writes the review records and changes no code. Deferred findings go to `deferred-work.md`. [V, P67 `workflow.md`, `customize.toml`, `present-act.md`]
+- **Re-review and audits.** "Re-review", "incremental" or "since <sha>" reviews only the new changes and rechecks open findings. A whole-repo audit runs as a resumable campaign in waves, ranked by 90-day churn times size. [V, P67 `mode-pr.md`, `mode-audit.md`]
+- **Old level names still work here.** It maps `quick` to `medium` and `thorough` to `high`; Amelia doesn't (Experiment 26c). [V, P67 `workflow.md`; V-lab, Experiment 26c]
+- **Its default got lighter.** "The 7.2.1 standalone skill defaulted to `thorough`. With no override, the new default is `medium`." A team that never pinned a level now gets the lighter review after upgrading, with no warning. [V, P68 `review-a-change.md`; I on the consequence]
+- **Findings come in three kinds.** `decision-needed` means you choose; a `[Spec conflict]` means following the requirement would itself cause a problem. `patch` is a clear fix. `defer` covers out-of-scope issues and unconfirmed risks. Reviewers read test assertions "to see whether a test would catch a regression", and they judge against the earlier version of any rules file the change edits, so a change "cannot relax its own" rules. [V, P68 `review-a-change.md`]
+- **Custom reviewers can be other tools.** `medium_lenses` and `high_lenses` can add a reviewer by `id`, "including an external CLI". [V, P68 `review-a-change.md`]
+- **It knows what it's not.** It says it isn't Amelia's built-in review, a walkthrough, doc review, a retrospective, or an agentic-readiness check. An audit that's really about why agents drift gets pointed to Winston's `agent-readiness`. [V, P67 `SKILL.md`, `mode-audit.md`]
+
+For this project [I]: the audit mode and "since <sha>" re-review make it the natural tool for a mid-epic, cross-story check. Experiment 10 ran the 6.12 version over a whole epic, and it missed B1. Whether the 7.3 rewrite does better is untested.
+
 ## Compared with 7.2.1
 
 | | `bmad-build` / `bmad-build-auto` (7.2.1, [v7-build.md](v7-build.md)) | Amelia (7.3.0) |
@@ -78,13 +97,12 @@ All [I]:
 
 ## Not yet checked
 
-- `review-high-protocol.md`, `debug.md`, `refactor.md`, `simplify.md`, `test-e2e.md`, `follow-ups.md` and `machine-summary.md` in full. [?]
-- The 7.3 `docs/build/build-a-change.md`, `review-a-change.md` and `docs/agents/amelia-dev.md`. Only the skill files were read. [?]
-- The rewritten `bmad-code-review`, which shares the level names but is a separate skill. [?]
+- `review-high-protocol.md`, `debug.md`, `refactor.md`, `simplify.md`, `test-e2e.md`, `follow-ups.md` and `machine-summary.md` in full. The 7.3 docs summarize DEBUG, REFACTOR and SIMPLIFY (P68). [?]
+- `bmad-code-review`'s `triage-route.md`, `present-act.md` (only grepped) and `stage_review.py` (1,145 lines). [?]
 - Any build in a lab. Only the settings were lab-checked (Experiment 26c, scripts only). [?]
 
 ---
 
 ??? info "About this page"
 
-    *Describes BMAD-METHOD **v7.3.0** (tag `v7.3.0`, worktree `labs\BMAD-METHOD-v7.3.0`). Source P63 in `../sources.md`: `skills/method/bmad-agent-dev/` `SKILL.md`, `workflow.md` and `references/` `build.md`, `verify-review.md`, `review-gate.md`, `review-two-pass.md`, `review-medium.md`, `review-high.md` (full); `customize.toml` (menu, workflow keys, review levels); `spec.md` (Section 1) and `finalize.md` (headings and result file). Plus P61 (CHANGELOG) and P62 (loop doc). Tags: [V] traced to those files, [I] inferred, [?] unchecked. No lab has run 7.3.0. Written 2026-12-24 at Carl's go-ahead; not yet reviewed. Needs a menu line in woods-walks `mkdocs.yml`.*
+    *Describes BMAD-METHOD **v7.3.0** (tag `v7.3.0`, worktree `labs\BMAD-METHOD-v7.3.0`). Source P63 in `../sources.md`: `skills/method/bmad-agent-dev/` `SKILL.md`, `workflow.md` and `references/` `build.md`, `verify-review.md`, `review-gate.md`, `review-two-pass.md`, `review-medium.md`, `review-high.md` (full); `customize.toml` (menu, workflow keys, review levels); `spec.md` (Section 1) and `finalize.md` (headings and result file). Plus P61 (CHANGELOG) and P62 (loop doc). Added 2026-12-24: the standalone-review section (P67, `bmad-code-review` skill files) and doc facts from `build-a-change.md`, `review-a-change.md` and `amelia-dev.md` (P68). Tags: [V] traced to those files, [I] inferred, [?] unchecked. No lab has run 7.3.0. Written 2026-12-24 at Carl's go-ahead; not yet reviewed. Needs a menu line in woods-walks `mkdocs.yml`.*
