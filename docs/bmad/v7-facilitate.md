@@ -53,6 +53,9 @@ The **fresh reader** reads only the document and its companions and reports "wha
 
 ## Requirement wording and the spec linter (7.2)
 
+!!! warning "The linter is gone at 7.3.0"
+    `spec_lint.py` is not in the 7.3.0 tree, and no template declares a `lint:` hook any more (0 of 35). It went in the Amelia commits ([#3447](https://github.com/bmad-code-org/BMAD-METHOD/pull/3447), [#3457](https://github.com/bmad-code-org/BMAD-METHOD/pull/3457)), and the 7.3 CHANGELOG doesn't mention it. The EARS and ASD-STE100 writing rules in `guidance-method.md` stay. The 7.2 description below is kept as the record. [V, P65 `git ls-tree`, `git log` on the file, template grep; I on "not mentioned", from reading the v7.3.0 CHANGELOG section]
+
 `guidance-method.md` gained an "EARS and ASD-STE100" section. Requirements and invariants in `prd-program`, `prd`, `prd-epic`, `srs` and UX functional specs are written in one of six EARS patterns (`The <system> shall …`, `WHEN …`, `WHILE …`, `IF … THEN …`, `WHERE …`, or a combination). Architecture specs, decision records and `brd` get the plain-language rules without forced `shall`: one meaning per word, an explicit actor, one requirement per sentence, a 25-word cap, no vague qualifiers such as "robust" or "seamlessly". `prfaq`, `pitch`, `narrative`, `brief` and `brand-identity` "keep a natural human voice". [V, P57 `guidance-method.md`]
 
 Seven templates run `spec_lint.py` at Finalize step 1 through a `lint:` hook: `prd-program`, `prd`, `prd-epic`, `srs`, `arch-epic`, `decision-record`, `ux-epic`. `arch-spine` has none. The script calls itself an "Advisory linter", and the guidance says to "fix genuine EARS or clarity gaps" while keeping "intentional user-approved wording". [V, P57 template frontmatter grep, `spec_lint.py` docstring, `finalize.md` step 1]
@@ -77,7 +80,7 @@ Three ways to change a document [V, P49 `how-document-templates-work.md`]:
 |---|---|
 | Three skills: `bmad-prd`, `bmad-architecture`, `bmad-ux` | One engine plus 35 templates; agents own templates |
 | Memlog per PRD, document re-derived from it ([prd-skill.md](prd-skill.md)) | No memlog; the draft holds state (Sofia's tickets keep theirs, [v7-sofia.md](v7-sofia.md)) |
-| Architecture spine, reviewer gate, `lint_spine.py` ([architecture-skill.md](architecture-skill.md)) | `arch-spine` template with `AD-n` rules, rubric review by stakes; no `lint:` hook at 7.1.0; at 7.2 an advisory EARS linter on seven requirement-bearing templates, still none on `arch-spine` |
+| Architecture spine, reviewer gate, `lint_spine.py` ([architecture-skill.md](architecture-skill.md)) | `arch-spine` template with `AD-n` rules, rubric review by stakes; no `lint:` hook at 7.1.0; at 7.2 an advisory EARS linter on seven requirement-bearing templates, still none on `arch-spine`; removed again at 7.3 |
 | PRD Validate wrote an HTML report (Experiment 15) | Validate is read-only review plus an offer to Update; the HTML *view* is a reader deliverable at Close |
 | One PRD | `prd-program`, `prd`, `prd-epic` by level |
 | Customize via `customize.toml` overrides | Template extensions plus `bmad-customize`; undeclared override keys halt rendering (CHANGELOG v7.0.0) |
@@ -94,7 +97,7 @@ All [I]:
 - **The PRD and the architecture are linked by numbers.** `arch-spine` checks every `AD-n` against the PRD's numeric `OKR-N` Passable/Good bands and its pass-or-fail `INV-N` invariants. That's a sharper link than v6's prose handoff, and it's what Sofia's `companions:` carry to the build. [V, P49 `template-arch-spine.md` writing; I]
 - **Review depth is the coach's call by stakes**, unless a team pins it in customization. A team wanting every PRD reviewed thoroughly should set that, not rely on the default.
 - **7.2 gives the coach more silent judgment.** Optional sections are dropped without asking, and the user hears only about the judgment calls. That's less chatter, but a reviewer of the finished document no longer gets a list of what was left out and why.
-- **The linter is a nudge, not a gate.** It is advisory by design and skips narrative templates. A team that wants EARS enforced would have to make it blocking itself. Whether it catches the wording that actually trips a coding agent is untested.
+- **The linter is a nudge, not a gate** (7.2; removed at 7.3, so only the writing rules remain). It is advisory by design and skips narrative templates. A team that wants EARS enforced would have to make it blocking itself. Whether it catches the wording that actually trips a coding agent is untested.
 
 ## Not yet checked
 
@@ -109,7 +112,7 @@ All [I]:
 
 ??? info "About this page"
 
-    > **[?] re-check at 7.3.0 (re-pinned 2026-12-24; [V, P61 CHANGELOG v7.3.0]).** `bmad-facilitate` changed in 3 files and the doc templates in 19. Gone from the tree: "Advisory linter" (the `spec_lint.py` docstring) and "fix genuine EARS or clarity gaps".
+    > **Checked at 7.3.0 on 2026-12-24 (P65).** `spec_lint.py` and every template `lint:` hook were removed (box in the linter section); the two gone quotes were its docstring and its guidance line. `bmad-facilitate` gained a chat icon (`📝`) and a frontmatter safety check that refuses a field-by-field rewrite when one YAML entry holds several keys. Unchanged: 35 templates, 6 `view: always`, 6 `order: fixed`, the initiative PRD's `[FR, REQ]` and Capabilities Matrix, the EARS guidance.
 
     > **Checked at 7.2.1 on 2026-12-22 (P57), unattended.** Re-check marks cleared. The 35 templates, their owners, the six `view: always` and six `order: fixed` templates, and `arch-spine` are unchanged. Changed and now on the page: silent handling of optional sections, the Close view wording, the EARS guidance and advisory `spec_lint.py` hook on seven templates, and the initiative PRD's Capabilities Matrix. `headless.md`, `update-validate.md` and `how-document-templates-work.md` have no diff.
 

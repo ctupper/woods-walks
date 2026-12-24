@@ -150,7 +150,7 @@ All [I] unless marked:
 
 ??? info "About this page"
 
-    > **[?] re-check at 7.3.0 (re-pinned 2026-12-24; [V, P61 CHANGELOG v7.3.0]).** 14 of Sofia's files changed. The CHANGELOG notes story descriptions that read on their own, and `tickets.py` running commands one at a time across shared worktrees. No quote on this page is gone.
+    > **Checked at 7.3.0 on 2026-12-24 (P65), diff only.** Sofia's own files changed lightly (+57/−42). She now also reads `GLOSSARY.md` and ADRs when slicing, to spot existing helpers and duplicate work, and flags an ADR that contradicts a requirement as a `Source conflict:`. She hands stories to `bmad-agent-dev` instead of `bmad-build`, and no longer runs `spec_lint.py`, which 7.3 removed. `tickets.py` (+336) adds a store lock so concurrent sessions take turns, atomic writes, and `-result.md` naming. **One `trace` change:** for a 7.3 result file it no longer checks that the build carried the story's `context:` paths; legacy plans still get that check. The id-coverage check is unchanged, so Experiment 27's id findings should still hold; not re-run. [V, P65 `tickets.py` diff `_trace_scope_entries`; I on Experiment 27]
 
     *Describes BMAD-METHOD **v7.2.1** (tag `v7.2.1`, worktree `labs\BMAD-METHOD-v7.2.1`). First written at 7.1.0 and brought to 7.2.1 on 2026-12-13. `board.md`, `replan.md` and `validate.md` didn't change between the two. Sources:*
 

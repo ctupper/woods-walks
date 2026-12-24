@@ -1,6 +1,6 @@
 # v7 Glossary
 
-Terms for BMAD v7 (7.2.1). The v6.12 terms stay in [glossary.md](glossary.md). Where a word means something different in v7, the entry says so. Most entries point to the v7 page where the term is sourced; the ticket-tree terms come from BMAD's ticket-tree reference (P60).
+Terms for BMAD v7 (7.2.1, with the 7.3.0 build changes). The v6.12 terms stay in [glossary.md](glossary.md). Where a word means something different in v7, the entry says so. Most entries point to the v7 page where the term is sourced; the ticket-tree terms come from BMAD's ticket-tree reference (P60).
 
 ## Terms
 
@@ -8,15 +8,17 @@ Terms for BMAD v7 (7.2.1). The v6.12 terms stay in [glossary.md](glossary.md). W
 
 **Altitude.** *Changed meaning.* In v7, the planning level of a container: 0 program, 1 initiative, 2 epic. Work starts at the lowest altitude that holds it. (In v6 it meant how high an architecture spine sat.) [P60]
 
-**Amelia's unattended loop.** Amelia (`bmad-agent-dev`, menu item UNATTENDED) driving ready tickets one at a time through `bmad-build-auto`. She stops when nothing is ready, at a checkpoint, or at the user's limit, but not at an epic boundary. See [loops.md](loops.md) "On v7".
+**Amelia (`bmad-agent-dev`).** The developer agent. Since 7.3 she builds herself: spec, build, verify, review, result file. `auto` runs unattended, and `ORCHESTRATE` coordinates fresh workers across an epic. She replaces `bmad-build` and `bmad-build-auto`. See [v7-amelia.md](v7-amelia.md), [loops.md](loops.md).
+
+**Amelia's unattended loop (7.2.1).** Amelia (`bmad-agent-dev`, menu item UNATTENDED) driving ready tickets one at a time through `bmad-build-auto`. She stops when nothing is ready, at a checkpoint, or at the user's limit, but not at an epic boundary. See [loops.md](loops.md) "On v7".
 
 **`[ASSUMPTION: ...]`.** An inline tag for a guess `bmad-facilitate` made, kept until the user confirms it. "A blanket yes leaves individual tags open." See [v7-facilitate.md](v7-facilitate.md).
 
 **`bmad` (the BMad Agent).** The front door, replacing v6's `bmad-help`. It answers from what's installed, routes to or runs skills, and handles setup, updates, modules and the active initiative. See [v7-agents.md](v7-agents.md), [v7-overview.md](v7-overview.md).
 
-**`bmad-build`.** The interactive build skill: one story per fresh chat, with clarify, plan, implement, review and present. It stops at `built`. See [v7-build.md](v7-build.md).
+**`bmad-build`.** *Deprecated at 7.3 (use Amelia).* The interactive build skill: one story per fresh chat, with clarify, plan, implement, review and present. It stops at `built`. See [v7-build.md](v7-build.md).
 
-**`bmad-build-auto`.** The same worker with nobody watching. It blocks instead of asking, never picks its own ticket, and never marks done. See [v7-build.md](v7-build.md), [loops.md](loops.md).
+**`bmad-build-auto`.** *Deprecated at 7.3 (use `bmad-agent-dev auto`); kept as an alias so bmad-loop setups still work.* The same worker with nobody watching. It blocks instead of asking, never picks its own ticket, and never marks done. See [v7-build.md](v7-build.md), [loops.md](loops.md).
 
 **`bmad-facilitate`.** The shared engine that coaches documents (PRDs, architecture, UX, briefs) for Mary, John, Sally, Winston, Nadia and Clio. It replaces v6's `bmad-prd`, `bmad-architecture` and `bmad-ux`. See [v7-facilitate.md](v7-facilitate.md).
 
@@ -46,6 +48,8 @@ Terms for BMAD v7 (7.2.1). The v6.12 terms stay in [glossary.md](glossary.md). W
 
 **`dropped`.** Cancelled work, set by Sofia with a dated `Dropped:` note. It's never deleted, so ids are never reused. [P60; [v7-overview.md](v7-overview.md)]
 
+**`bmad-distill`.** 7.3's replacement for `bmad-ingest`: combines sources, conclusions first, linked back to the original passages. [V, P61 CHANGELOG]
+
 **EARS.** The requirement sentence patterns used since 7.2: `The <system> shall …`, `WHEN …`, `WHILE …`, `IF … THEN …`, `WHERE …`, or combined. See [v7-facilitate.md](v7-facilitate.md), [v7-sofia.md](v7-sofia.md).
 
 **Epic.** One cohesive capability, holding its stories, spikes and bugs (altitude 2). It can stand alone without an initiative. [P60]
@@ -74,15 +78,21 @@ Terms for BMAD v7 (7.2.1). The v6.12 terms stay in [glossary.md](glossary.md). W
 
 **OKR-N.** A measurable key result with Passable and Good bands, defined in the PRD and cited by requirements and architecture decisions. See [v7-facilitate.md](v7-facilitate.md), [P60].
 
-**Oneshot / full.** The two build routes, picked by size: under about 100 estimated lines goes `oneshot` (no plan approval). `full` replaces v6's `dispatch`. See [v7-build.md](v7-build.md).
+**Oneshot / full.** *7.2.1 only; Amelia has no route.* The two build routes, picked by size: under about 100 estimated lines goes `oneshot` (no plan approval). `full` replaces v6's `dispatch`. See [v7-build.md](v7-build.md).
 
-**Plan (`<type>-<slug>-plan.md`).** The per-ticket build plan beside `tickets.toml`. It holds the live `status`, `baseline_revision`, route, risk and deferred findings, and it never goes to a tracker. It replaces v6's build spec. [P60]
+**ORCHESTRATE.** Amelia's mode for an epic or several stories: a thin parent session dispatches fresh workers on the ready frontier, runs independent stories in parallel worktrees, and reviews the integrated branch. See [loops.md](loops.md).
+
+**Plan (`<type>-<slug>-plan.md`).** *Replaced by the result file at 7.3 (old plans still read).* The per-ticket build plan beside `tickets.toml`. It holds the live `status`, `baseline_revision`, route, risk and deferred findings, and it never goes to a tracker. It replaces v6's build spec. [P60]
 
 **Program.** Altitude 0: a container grouping several initiatives under shared outcomes. Build commands refuse to run on one directly. [P60]
 
-**Quick / thorough review.** Build review depths. `quick` (default) is one lens checking criteria, the repo's rules and bugs. `thorough` adds Blind Hunter, Edge Case Hunter, Verification Gap and Intent Alignment. See [v7-build.md](v7-build.md).
+**Quick / thorough review.** *7.2.1; at 7.3 these mean `medium` and `high`.* Build review depths. `quick` (default) is one lens checking criteria, the repo's rules and bugs. `thorough` adds Blind Hunter, Edge Case Hunter, Verification Gap and Intent Alignment. See [v7-build.md](v7-build.md).
 
 **Ready lists.** What `tickets.py next` or Sofia's "what's next?" returns: Blocked, In progress, Ready to refine, Ready to start. A ticket is ready to start once its prerequisites are `in-review`, `built` or `done`. [P60]
+
+**Result file (`<slug>-result.md`).** Amelia's record of a build since 7.3, beside the ticket or spec: status, `baseline_revision`, proof per acceptance criterion, `## Review` and any `Ruling:` lines. See [v7-amelia.md](v7-amelia.md).
+
+**Review levels (`none` / `low` / `medium` / `high`).** 7.3 review depths for Amelia and `bmad-code-review`. `medium` is the default: fresh reviewers, a spec-blind first pass. `high` is four role reviews plus a gap sweep. See [v7-amelia.md](v7-amelia.md).
 
 **Refined Story.** A story leaf file Sofia writes at epic inception: EARS requirements, invariants and boundaries, a verification table, `context:` paths. It's marked `refined: true` once you approve it. [P60; [v7-sofia.md](v7-sofia.md)]
 
@@ -92,11 +102,13 @@ Terms for BMAD v7 (7.2.1). The v6.12 terms stay in [glossary.md](glossary.md). W
 
 **Retrospective.** End-of-epic review against the epic's goals, from commits, diffs and plans. Verdict `accepted`, `accepted-with-open-items` or `rejected`. `built` counts as finished for it. See [v7-flow.md](v7-flow.md).
 
+**Ruling.** A small, reversible judgment call Amelia made alone, recorded as `Ruling: <decision> - <why> - <cost if wrong>`. See [v7-amelia.md](v7-amelia.md).
+
 **Risk.** `low`, `medium` or `high` business impact if the change is wrong, set per entry. `bmad-build-auto` never lowers it. bmad-loop uses it to pick review depth. [P60; [loops.md](loops.md)]
 
 **Sofia (`bmad-agent-po`).** The Product Owner agent, new in v7. She sizes work, writes and slices tickets, keeps status, takes mid-flight changes, and marks work done or dropped when you say so. See [v7-sofia.md](v7-sofia.md).
 
-**`spec_lint.py`.** The 7.2 advisory linter for EARS and plain-language rules, run by seven document templates at Finalize. It nudges rather than blocks. See [v7-facilitate.md](v7-facilitate.md).
+**`spec_lint.py`.** *Removed at 7.3.* The 7.2 advisory linter for EARS and plain-language rules, run by seven document templates at Finalize. It nudges rather than blocks. See [v7-facilitate.md](v7-facilitate.md).
 
 **Stakes.** How `bmad-facilitate` sizes its review: hobby, internal, pitch, publication, launch, regulated or contracted. See [v7-facilitate.md](v7-facilitate.md).
 
@@ -128,6 +140,6 @@ v6 terms with no v7 counterpart, or renamed: `SPEC.md` and `bmad-spec` (now the 
 
 ??? info "About this page"
 
-    > **[?] re-check at 7.3.0 (re-pinned 2026-12-24; [V, P61 CHANGELOG v7.3.0]).** Entries for `bmad-build`, `bmad-build-auto`, Amelia's unattended loop, Quick / thorough review, Oneshot / full, Plan and Frozen block describe 7.2.1. At 7.3 Amelia builds, review is `low`/`medium`/`high`, and new builds write `*-result.md`. Add `bmad-distill` (replaces `bmad-ingest`).
+    > **Updated for 7.3.0 on 2026-12-24** (P61 to P64): new entries for Amelia, ORCHESTRATE, the result file, review levels, Ruling and `bmad-distill`, plus deprecation tags on `bmad-build`, `bmad-build-auto`, oneshot/full, Plan and quick/thorough. Frozen block / intent contract and Deferred still describe 7.2.1.
 
     *Describes BMAD-METHOD **v7.2.1**. Entries restate what the linked v7 pages already tag; [P60] marks terms taken directly from `docs/reference/ticket-tree.md` at tag `v7.2.1`, read in full for this page. Two plan-template greps (both `plan-template.md` files) settled the frozen-block entry. Written 2026-12-22 at Carl's go-ahead; corrected the same day from an Antigravity review (`trace`, Spec Law, menu codes).*

@@ -39,7 +39,7 @@ The old codes (`BD`, `CR`, `PRD` and so on) are gone, and team overrides that re
 | Mary | `BRAINSTORM`, `RESEARCH`, `CONTEXT` |
 | John, Sally, Winston | None (`menu = []`); their range comes from the document templates that name them |
 | Sofia | `SPEC`, `TICKETS`, `REFINE`, `BOARD`, `VALIDATE`, `REPLAN`, `STORE` |
-| Amelia | `BUILD`, `UNATTENDED`, `REVIEW`, `WALKTHROUGH`, `TESTS`, `RETRO` |
+| Amelia | 7.2.1: `BUILD`, `UNATTENDED`, `REVIEW`, `WALKTHROUGH`, `TESTS`, `RETRO`. 7.3.0: `BUILD`, `ORCHESTRATE`, `REFACTOR`, `SIMPLIFY`, `DEBUG`, `TEST`, `REVIEW`, `WALKTHROUGH`, `RETRO`, `CUSTOMIZE` [V, P63] |
 
 [V, P51 each `customize.toml`]
 
@@ -57,11 +57,14 @@ Lanes are soft for Mary, John and Winston: "a document another agent usually wri
 
 **The organizer: Sofia.** She owns what each ticket requires, how work is split and ordered, and what counts as done. Open product or UX questions go to John or Sally in a fresh chat. [V, P51 `customize.toml`] Detail: [v7-sofia.md](v7-sofia.md).
 
-**The builder: Amelia.** She picks the development skill, hands it your words, reads what it left, and says what comes next. Her rules of thumb [V, P51 `workflow.md`, `references/`]:
+!!! note "At 7.3.0 Amelia builds herself"
+    The paragraphs below describe Amelia at 7.1.0 to 7.2.1, when she routed to `bmad-build` and `bmad-build-auto`. In 7.3 she does the work in her own skill: spec, build, verify, review, result file, plus debugging, refactoring, end-to-end tests and epic orchestration. See [v7-amelia.md](v7-amelia.md). Her persona is now one line ("Pragmatic senior engineer: smallest clean change that holds up under scrutiny"), and her `principles` list ships empty. [V, P63 `workflow.md`, `customize.toml`]
+
+**The builder: Amelia (7.2.1).** She picks the development skill, hands it your words, reads what it left, and says what comes next. Her rules of thumb [V, P51 `workflow.md`, `references/`]:
 
 - An obvious low-risk edit she makes herself. Anything else with one goal is one `bmad-build` run.
 - Several independent goals go to Sofia first.
-- A build or review "does worse work in a session that already holds another run", so she often hands you a line to run in a fresh chat.
+- A build or review "does worse work in a session that already holds another run", so she often hands you a line to run in a fresh chat. (Gone at 7.3.0, where she builds in her own session.) [V, P51; P61]
 - `quick` review is one reviewer. `thorough` is four independent ones, costs several times more, and can take half an hour or longer.
 - Stop reviewing when findings are mostly unlikely corner cases. Real findings on a third pass point at a weak ticket, a weak design or unclear rules, not at the change.
 
@@ -121,6 +124,6 @@ All [I], not lab-tested on 7.1.0:
 
 ??? info "About this page"
 
-    > **[?] re-check at 7.3.0 (re-pinned 2026-12-24; [V, P61 CHANGELOG v7.3.0]).** Amelia now owns interactive and unattended builds, debugging, refactoring, testing and review (`bmad-agent-dev` gained 21 reference files). Agents get chat icons, and Advanced Elicitation (`AE`) returns. Gone from the tree: "does worse work in a session that already holds another run".
+    > **Updated for 7.3.0 on 2026-12-24 (P63).** Amelia's menu row, a 7.3 box at "The builder", and a note on the one quote gone from the tree. The rest describes 7.1.0 to 7.2.1 and is kept as written. Not re-checked at 7.3.0: chat icons and Advanced Elicitation (`AE`, CHANGELOG), and the other agents' files. On Experiment 18's question, 7.3 has no test-first principle either, but her build writes a failing test before fixing a bug or a subtle defect. [V, P63 `build.md`, `verify-review.md`]
 
     *Describes BMAD-METHOD **v7.1.0** (tag `v7.1.0`, worktree `labs\BMAD-METHOD-v7.1.0`). Source P51 in `../sources.md`, which says what was read in full and what was only searched or compared. v6 comparisons come from P12, P22 and P36. **Checked against 7.2.1** (re-pinned 2026-12-12): the top-level settings in the agents' `customize.toml` files are the same except for three new template settings in Sofia's, template ownership is the same, the direct quotes checked still match, and no test-first instruction was added. Agents now offer a missing skill through whichever install route you used. Tags: [V] traced to those files, [V-lab] seen in a lab run on 6.12.x, [I] inferred, [?] unchecked. No agent session or build has been run on 7.1.0. Fifth v7 page (Carl's 2026-12-01 decision: v6 pages kept, v7 pages beside them). Drafted unattended 2026-12-12; the test-first section was corrected later that day, when a second read found the docs' opt-in route (P52). Not yet reviewed.*

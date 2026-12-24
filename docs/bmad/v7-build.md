@@ -1,5 +1,8 @@
 # v7: Building a Story
 
+!!! warning "Deprecated path at 7.3"
+    7.3 deprecates `bmad-build` and `bmad-build-auto` in favor of Amelia. See [v7-amelia.md](v7-amelia.md). This page stays as the record of the 7.2.1 build skills, which still run by name at 7.3.0. [V, P61]
+
 The v7 counterpart of [build-step-by-step.md](build-step-by-step.md). The v6 page stays as it is; this page describes `bmad-build` and `bmad-build-auto` at 7.2.1.
 
 !!! tip "TL;DR"

@@ -68,11 +68,11 @@ How Sofia writes and slices is on [v7-sofia.md](v7-sofia.md).
 
 ## Build and verify
 
-- **Every size builds the same way:** "one build per story, over as many coding sessions as its plan needs", each started in a fresh chat with a clean working tree. A build session is about "500 changed lines, excluding tests, in a handful of files". Larger work "repeats the loop instead of switching to a different delivery process". [V, P48 `how-bmad-works.md` Size and Stakes; `build-and-verify.md`]
-- **A story that grows stays one ticket.** `bmad-build` "keeps it as one ticket and works through its plan's tasks over several sessions". At 7.1.0 it offered to split the story. A request that mixes two independent goals still gets a split offer. [V, P56 `how-bmad-works.md` How Big Each Piece Is]
+- **Every size builds the same way:** "one build per story, over as many coding sessions as its plan needs" (7.3: "one build per story (or `ORCHESTRATE` coordinating fresh depth-1 workers across an epic's stories), over as many coding sessions as the work needs"), each started in a fresh chat with a clean working tree. A build session is about "500 changed lines, excluding tests, in a handful of files". Larger work "repeats the loop instead of switching to a different delivery process". [V, P48 `how-bmad-works.md` Size and Stakes; `build-and-verify.md`]
+- **A story that grows stays one ticket.** `bmad-build` "keeps it as one ticket and works through its plan's tasks over several sessions". At 7.3, `bmad-agent-dev` "keeps it as one ticket and completes it across sessions using the same story spec and result file". [V, P64 `how-bmad-works.md`] At 7.1.0 it offered to split the story. A request that mixes two independent goals still gets a split offer. [V, P56 `how-bmad-works.md` How Big Each Piece Is]
 - **Plan statuses:** `draft` → `ready-for-dev` → `in-progress` → `in-review` → `built`. The build commits locally and never pushes without permission. [V, P48 `build-and-verify.md`]
 - **Review depth:** a quick self-review by default. For production changes the docs say to ask for thorough review, run `bmad-code-review` in a fresh chat, or use PR automation. [V, P48]
-- **Order isn't enforced when you name a story.** "When you name a story directly, `bmad-build` builds it even if an earlier story has not finished yet." And "a story at `built` already unblocks dependent stories so work keeps moving while you review." [V, P48 `build-and-verify.md`]
+- **Order isn't enforced when you name a story.** "When you name a story directly, `bmad-build` builds it even if an earlier story has not finished yet." (7.3: "Amelia builds it".) And "a story at `built` already unblocks dependent stories so work keeps moving while you review." [V, P48 `build-and-verify.md`]
 - **Unattended:** build the early, foundational stories interactively, then let Amelia run the rest with `bmad-build-auto`, one story per run. `hitl` stories are skipped; checkpoints pause the loop; an unresolvable ambiguity marks the story `blocked` and leaves the repo clean. [V, P48] Detail: [loops.md](loops.md).
 - **Branching:** one branch per epic is "most common", with one PR after the retrospective. Branch-per-story and parallel epics in separate worktrees also work. [V, P48]
 
@@ -86,7 +86,7 @@ How Sofia writes and slices is on [v7-sofia.md](v7-sofia.md).
     - *It started anywhere else:* go to Sofia. She names the builds to pause and the documents that no longer hold. If any do not hold, she stops, lists the fresh chats needed in order (John, then Sally, then Winston) with a brief for each, and finishes the replan once their updates land. She never edits their files.
 
     Either way you choose among her options: adjust remaining stories, add a follow-up, roll back built code, or cut scope. "Finished stories are never silently rewritten; they stay as the historical record while a new story carries the change." [V, P48] In an organization the PRD always comes first. [V, P56 `plan-inside-an-organization.md`] Detail: [v7-sofia.md](v7-sofia.md), REPLAN.
-- **Deferred findings:** interactive builds and reviews append to `deferred-work.md`, and unattended runs record them in each plan. "Nothing turns deferred items into tickets automatically." Review them with Sofia before the next epic. [V, P48]
+- **Deferred findings:** interactive builds and reviews append to `deferred-work.md`, and unattended runs record them in each plan. "Nothing turns deferred items into tickets automatically." Review them with Sofia before the next epic. [V, P48] At 7.3 the record is the story's `<slug>-result.md`, and the line reads "Nothing turns a follow-up into a ticket automatically": ask Sofia to file one in `backlog/` or the next epic. Amelia writes to `deferred-work.md` only when you ask. [V, P64 `learn-and-adjust.md`; P62]
 - **Lessons become rules:** a pitfall seen twice goes into `AGENTS.md` via `bmad-project-context`, or into a custom review lens or planning check via `bmad-customize`. [V, P48]
 
 ## Inside an organization: five sign-offs
@@ -125,7 +125,7 @@ All [I], not lab-tested on any 7.x:
 
 ??? info "About this page"
 
-    > **[?] re-check at 7.3.0 (re-pinned 2026-12-24; [V, P61 CHANGELOG v7.3.0]).** "For development, start with `bmad-agent-dev`": the build activity now runs through Amelia. Retrospectives can cover a session, story, branch or project, and epic retrospectives still record a verdict. Gone from the tree: "one build per story, over as many coding sessions as its plan needs", "keeps it as one ticket and works through its plan's tasks over several sessions", the "When you name a story directly" line, and "Nothing turns deferred items into tickets automatically".
+    > **Updated for 7.3.0 on 2026-12-24 (P64).** The four quotes that changed at 7.3 now carry their 7.3 wording beside the 7.2.1 text: build size, a growing story, naming a story, deferred follow-ups. The build activity runs through Amelia ([v7-amelia.md](v7-amelia.md)). Not re-checked: the 7.3 retrospective, which per the CHANGELOG can cover a session, story, branch or project, while epic retrospectives still record a verdict.
 
     *Describes BMAD-METHOD **v7.2.1** (tag `v7.2.1`, worktree `labs\BMAD-METHOD-v7.2.1`). First written at 7.1.0 on 2026-12-03 and brought to 7.2.1 on 2026-12-20. Sources, listed in `../sources.md`:*
 

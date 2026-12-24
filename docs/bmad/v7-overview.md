@@ -1,6 +1,6 @@
 # v7: BMAD in One Page
 
-The v7 twin of [overview.md](overview.md), which stays as the v6.12 version. This page describes 7.2.1.
+The v7 twin of [overview.md](overview.md), which stays as the v6.12 version. This page describes 7.2.1, updated for 7.3.0 where building changed.
 
 !!! tip "TL;DR"
     BMAD still adds named skills to an AI coding tool, some for thinking and some for building, usable together or alone. v7 rebuilds the parts around that. One guide agent, `bmad`, is the front door: ask it what to run next. Sofia, a new Product Owner agent, turns any input into **tickets**, and each ticket is the spec at its level. Documents such as PRDs and architecture come from one shared coaching engine instead of separate skills. Every build stops at `built`, and only a person marks work done. Small work still goes straight to `bmad-build`. Almost none of v7 has been run in this project's lab. [V, P56, P59; detail on the linked pages]
@@ -18,7 +18,7 @@ Same four parts as v6: **Clarify, Plan, Build and verify, Learn and adjust**. Th
 | Your starting point | Where v7's docs send you |
 |---|---|
 | Not sure | Ask the `bmad` agent |
-| One clear, self-contained change | `bmad-build` |
+| One clear, self-contained change | Amelia (`bmad-agent-dev`; `bmad-build` before 7.3) |
 | A clear idea with several connected parts | Sofia, who sizes it and writes the initiative or epic |
 | A feature several people must agree on | A PRD from John, the product manager |
 | Raw notes or doubts it's worth building | Clarify (Mary, the analyst) |
@@ -36,9 +36,9 @@ Same four parts as v6: **Clarify, Plan, Build and verify, Learn and adjust**. Th
 | Planning documents | `bmad-prd`, `bmad-architecture`, `bmad-ux` | One engine, `bmad-facilitate`, plus 35 templates ([v7-facilitate.md](v7-facilitate.md)) |
 | Requirements | Prose, Given/When/Then | One sentence pattern (`WHEN … shall …`) with ids kept from PRD to retrospective (since 7.2) ([v7-sofia.md](v7-sofia.md)) |
 | Story size | Often small, layer by layer | "one complete capability a person can see working end to end", about 500 changed lines per build session |
-| Build review | Risk picks the route; three lenses on bigger work | Size picks the route; one `quick` lens by default ([v7-build.md](v7-build.md)) |
+| Build review | Risk picks the route; three lenses on bigger work | 7.2: size picks the route, one `quick` lens by default ([v7-build.md](v7-build.md)). 7.3: Amelia, no route, `medium` review by default with fresh spec-blind reviewers ([v7-amelia.md](v7-amelia.md)) |
 | Done | The build can mark done | Builds stop at `built`; "Only you, or an automation you explicitly direct" marks done |
-| Unattended runs | bmad-loop over a story list | Amelia or bmad-loop over the ticket tree ([loops.md](loops.md)) |
+| Unattended runs | bmad-loop over a story list | Amelia (`auto`, or `auto orchestrate <epic>` since 7.3) or bmad-loop over the ticket tree ([loops.md](loops.md)) |
 
 [V, P59 `why-bmad-works-this-way.md` for the story-size and done quotes; the rest on the linked pages]
 
@@ -48,7 +48,7 @@ Same four parts as v6: **Clarify, Plan, Build and verify, Learn and adjust**. Th
 - **Six specialist agents:** Mary (analyst), John (product), **Sofia (product owner, new)**, Sally (UX), Winston (architect), Amelia (developer). You talk to them in plain English; the two-letter menu codes are gone, though full-word menu items such as `BUILD` remain. [V, [v7-agents.md](v7-agents.md)]
 - **Sofia** sizes work "from the blast radius of the work itself rather than from team size or calendar estimates", slices it into tickets, keeps status, and takes mid-flight changes: "you bring the change to Sofia instead of patching future stories by hand." [V, P59 `why-bmad-works-this-way.md`; [v7-sofia.md](v7-sofia.md)]
 - **`bmad-facilitate`** coaches the documents for Mary, John, Sally and Winston. Templates define each document; a team extends a template rather than editing a skill. "Every document stays optional." [V, P59; [v7-facilitate.md](v7-facilitate.md)]
-- **`bmad-build`** plans, implements, reviews and commits one story in a fresh chat. **`bmad-build-auto`** is the same worker with nobody watching: it blocks instead of asking. [V, [v7-build.md](v7-build.md)]
+- **Amelia (`bmad-agent-dev`)** builds since 7.3: she specs, builds, verifies at the running app where she can, reviews, and writes a result file. `auto` is the same with nobody watching; it blocks instead of asking. She also debugs, refactors, writes end-to-end tests and can orchestrate an epic. At 7.2.1 this was `bmad-build` and `bmad-build-auto`, now deprecated. [V, [v7-amelia.md](v7-amelia.md), [v7-build.md](v7-build.md)]
 - **`bmad-retrospective`** reviews a finished epic's changes against its goals. [V, P59 `why-bmad-works-this-way.md`]
 - **Optional modules:** Toolsmith (build your own skills, v6's BMB), Founder, Creative, Test Architect, bmad-loop, and Game Dev Studio, which is still v6.12. [V, P59 `docs/index.md`]
 
@@ -75,7 +75,8 @@ All from reading, plus two script-only labs: [I unless tagged]
 - [Agents](v7-agents.md): the `bmad` agent and the six specialists
 - [Sofia and the ticket tree](v7-sofia.md): tickets, slicing, tracing requirements
 - [Planning documents](v7-facilitate.md): `bmad-facilitate` and its templates
-- [Building](v7-build.md): `bmad-build` and `bmad-build-auto`
+- [Building with Amelia](v7-amelia.md): how a build runs at 7.3
+- [Building at 7.2.1](v7-build.md): the deprecated `bmad-build` and `bmad-build-auto`
 - [Loops](loops.md): unattended builds, including the v7 section
 - [Updating](v7-updating.md): install, setup, and moving a v6 project to v7
 - [Glossary](v7-glossary.md): v7 terms, and the v6 terms that are gone
@@ -90,6 +91,6 @@ All from reading, plus two script-only labs: [I unless tagged]
 
 ??? info "About this page"
 
-    > **[?] re-check at 7.3.0 (re-pinned 2026-12-24; [V, P61 CHANGELOG v7.3.0]).** The "What changed from v6" rows for build review, done and unattended runs, and the `bmad-build` lines under "What the parts do", describe 7.2.1. At 7.3 Amelia builds, and review is `low`/`medium`/`high`. No quote on this page is gone.
+    > **Updated for 7.3.0 on 2026-12-24** (P61 to P64): the starting-point row, the build-review and unattended rows, the parts list and the links now cover Amelia. The rest still describes 7.2.1. The "too heavy" quote ("can skip straight to Sofia or `bmad-build`") is the 7.2.1 wording and wasn't re-checked.
 
     *For someone new to BMAD v7. Describes BMAD-METHOD **v7.2.1** (tag `v7.2.1`, worktree `labs\BMAD-METHOD-v7.2.1`). New source P59 in `../sources.md`: `docs/index.md`, `docs/start/why-bmad-works-this-way.md`, `docs/start/the-bmad-agent.md` (all full). Everything else is summarized from the linked v7 pages and their sources (P44 to P58). Tags: [V] traced to those files or pages, [V-lab] seen in a lab run, [I] inferred, [?] unchecked. Written 2026-12-22 at Carl's go-ahead; corrected the same day from an Antigravity review (menu codes, `in-review`).*
