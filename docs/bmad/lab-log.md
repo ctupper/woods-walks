@@ -1488,6 +1488,47 @@ Each variant was compiled three times in a fresh `claude -p` session, $2.25 for 
 
 **What this does not show.** The installer, the chat-driven `/bmad setup` (which asks before cleaning up), the migration, a real version change, or whether an agent obeys a setting that resolves correctly.
 
+→ Later: rerun at 7.3.0 as [Experiment 26c](#experiment-26c-v7-overrides-at-730) (2026-12-24).
+
+
+## Experiment 26c — v7 overrides at 7.3.0
+
+*2026-12-24, on demand (Carl). Scripts only: no model session ran.*
+
+**Question:** 7.3 moves building into Amelia and renames review levels. The CHANGELOG says old `quick_lenses`/`thorough_lenses` tables "block startup", and that Amelia doesn't inherit Build settings. The 7.3 upgrade guide (P66) says to move `workflow.persistent_facts` to `agent.persistent_facts`. Do the scripts behave that way?
+
+**Setup:** `labs\lab26c-v730`, a fresh git repo with the `core-tools` and `method` skills copied from the 7.3.0 worktree into `.claude/skills/`. `_bmad/` was created by `setup.py` with Experiment 26's default answers. Each test planted one file in `_bmad/custom/`, ran `render_skill.py` or `resolve_customization.py`, and removed the file. Last, `setup.py --status` ran with four files planted.
+
+| Planted | Observed [V-lab] | Expected? |
+|---|---|---|
+| Nothing (control) | `bmad-agent-dev` (interactive and `auto`), `bmad-code-review` and deprecated `bmad-build` all render. Both review defaults resolve to `medium` | yes |
+| `review_layers` in `bmad-agent-dev.toml` | `HALT: ... sets keys bmad-agent-dev does not declare: workflow.review_layers` | yes |
+| `unattended_worker` in `bmad-agent-dev.toml` | Same halt, naming `workflow.unattended_worker` | yes (CHANGELOG) |
+| `[[workflow.thorough_lenses]]` in `bmad-agent-dev.toml` | Same halt | yes |
+| `[[workflow.quick_lenses]]` in `bmad-code-review.toml` | Same halt, for `bmad-code-review` | yes |
+| **`workflow.persistent_facts` in `bmad-agent-dev.toml`** | **Halts.** v6 and 7.2 kept that key under `[workflow]`; 7.3 keeps it under `[agent]` only | yes per P66, but easy to miss |
+| `review = "high"` in `bmad-agent-dev.toml` | Renders | yes |
+| **`review = "thorough"` in `bmad-agent-dev.toml`** | **Halts:** `workflow.review must be one of none, low, medium, high, not thorough` | see finding 2 |
+| `review = "thorough"` in `bmad-code-review.toml` | Renders. It resolves to `thorough`, and the workflow maps `thorough` to `high` (`review_aliases`) | yes (CHANGELOG) |
+| Old `bmad-build.toml` with `review = "thorough"` | `bmad-agent-dev` renders and resolves `review` to `medium`: the file is ignored, silently. `bmad-build` still renders with it | yes ("does not inherit") |
+| Old `bmad-build.toml` with `review_layers` | `bmad-build` halts; `bmad-agent-dev` renders, unaffected | yes |
+| Team `bmad-agent-dev.toml` `review = "high"`, personal `rules.user.toml` `review = "none"` for `bmad-*` | Resolves to `none`, and renders | yes (as Experiment 26) |
+| Unknown key in `bmad-agent-pm.toml` | Resolves normally, no warning. `--check` reports `unknown-key` | yes (as Experiment 26) |
+| `setup.py --status` with `bmad-ingest.toml`, `bmad-qa-generate-e2e-tests.toml`, `bmad-build.toml` (`review_layers`), `bmad-agent-dev.toml` (`unattended_worker`) | `custom_unused` lists the two retired skills' files. `custom_incompatible` lists the other two with their undeclared keys. Nothing changed on disk | yes (P66 `custom_incompatible`) |
+
+A first try at the personal rule used `skills = [...]` and halted with `rules[0] has unsupported fields: skills`. The 7.3 rule format is `id` plus `match`. That was my error in the test, but the message was clear. [V-lab; V, 7.3.0 `configuration.md`]
+
+**Findings:**
+
+1. **Every key the CHANGELOG says is gone stops Amelia at startup, with a clear message**: the old review keys, both lens tables and `unattended_worker`. [V-lab]
+2. **`review = "thorough"` works in `bmad-code-review` and halts in Amelia.** The standalone review keeps `quick` and `thorough` as aliases; Amelia doesn't. A team that sets `thorough` in a shared rule for every `bmad-*` skill would break Amelia while code review kept working. [V-lab on both; I on the shared-rule case, not run]
+3. **A team's standing rules in `[workflow] persistent_facts` halt Amelia after the upgrade.** It's the usual place a v6 team put "always read our API standards". The upgrade guide does say to move them to `[agent]`. [V-lab; V, P66]
+4. **Old `bmad-build.toml` settings vanish silently for Amelia.** Nothing warns that a team's pinned `thorough` review no longer applies; Amelia runs at `medium`. Only `setup.py --status` would show the file, and only if it has incompatible keys. [V-lab; I on the consequence]
+5. **`setup.py --status` is the preflight a team should run before upgrading.** It lists unused and incompatible override files without changing anything. [V-lab]
+6. **Experiment 26's findings hold:** one person's `rules.user.toml` still overrides the team's review setting, and agent files with unknown keys still pass silently. [V-lab]
+
+**What this does not show.** The installer, chat-driven `/bmad setup` and `/bmad migrate`, `bmad-customize`'s migration of Build settings, a real upgrade of a v6 or 7.2 project, or whether a model obeys a resolved setting.
+
 ## Experiment 27 — what the coverage check catches and misses
 
 *2026-12-13, with Carl. Scripts only: no model session ran.*
