@@ -87,12 +87,37 @@ Other skills merge the file without that check. An unknown key in Mary's, John's
 
 The documented order: back up `_bmad/` and `_bmad-output/`, install the v7 skills, run `/bmad setup`, then accept the cleanup and migration it offers. [V, P52 `install-bmad.md`]
 
+### At 7.3.0: the upgrade guide
+
+7.3 adds a dedicated guide, written for "moving from 6.12.4 to 7.3". [V, P66 `docs/start/upgrade-from-v6.md`, this subsection]
+
+**Choose a path first:**
+
+| Your project | The guide says |
+|---|---|
+| v6.5 to v6.12, with planning files to keep (`SPEC.md`, `epics.md`, `sprint-status.yaml`, dated PRD or architecture folders) | Migrate |
+| v6.0 to v6.4 | Start fresh in v7 "at your next clean epic boundary, rather than migrating twice" |
+| In the middle of an epic | "Finish the epic first, then migrate at the epic boundary" |
+| Built on Game Dev Studio | Stay on v6 until its v7 module ships |
+| Not ready | Keep updating 6.12 with `npx bmad-method@6 install` |
+
+**Where v6's building skills went.** `bmad-quick-dev`, `bmad-create-story`, `bmad-dev-story` and `bmad-dev-auto` all map to Amelia (`bmad-agent-dev`). `bmad-qa-generate-e2e-tests` maps to her TEST action. The Scrum Master, QA, Quick Flow Solo Dev and Tech Writer agents are retired, and `bmad-spec`, sprint planning, sprint status and readiness checks all go to Sofia. "`bmad-agent-dev` does not read" old `_bmad/custom/bmad-build*.toml` overrides. Move them with `bmad-customize`, mapping `quick`/`thorough` to `low`/`medium`/`high` and moving `workflow.persistent_facts` and activation steps to the `agent.` keys.
+
+**What the migration does at 7.3:**
+
+- It backs up `_bmad/` and the planning folders to `.v6-v7-migration-backup-<datetime>/` and changes nothing until you approve its plan.
+- Each v6 document folder moves whole into the new initiative, and `epics.md` plus `sprint-status.yaml` become a ticket tree, "with each story's v6 build record as its plan". The originals stay unchanged in `archive-v6/`. Files under git move with `git mv`.
+- **New at 7.3: it checks its own work.** Each plan or entry is checked "against the original story’s acceptance criteria". If a check fails or can't be verified, "the record stays in `draft`". Epic statuses it infers from story progress are flagged for you to review. [V, P66; P61 CHANGELOG "v6 migration"]
+- **`bmad-spec` folders** are handled by shape. A `SPEC.md` alone stays a document for Sofia to break down later. One with `stories.yaml` and `stories/` becomes an epic, with capabilities carried into requirements and story criteria into ticket entries. Story ids get renumbered (`3-2` can become `32`), and the original is kept in `v6_key`.
+
+**After migrating,** the guide asks you to compare against the backup: story counts per epic, one finished build record, one open story and its dependencies, a linked companion, the active initiative. Then ask `/bmad What's next?` and check it matches your next planned story. Before the first build, check Amelia's commit setting and review level.
+
 ### What happens to your v6 customizations
 
 | Your v6 file or setting | In v7 |
 |---|---|
 | Agent overrides (Mary, John, Winston, Sally, Amelia) | File name and top-level keys still match. Menu items replaced by two-letter code no longer match anything |
-| `bmad-build.toml`, `bmad-build-auto.toml`, `bmad-code-review.toml` | Work unless they set `review_layers`, `oneshot_review_layers` or `open_spec`. Those keys are gone, so **the skill halts** |
+| `bmad-build.toml`, `bmad-build-auto.toml`, `bmad-code-review.toml` | 7.1 to 7.2: work unless they set `review_layers`, `oneshot_review_layers` or `open_spec`. Those keys are gone, so **the skill halts**. 7.3: Amelia doesn't read the build overrides at all, and `review_layers`, `quick_lenses` and `thorough_lenses` must be replaced before the skill runs (see "At 7.3.0" above) |
 | `bmad-walkthrough.toml` | Halts if it sets `activation_steps_prepend` or `activation_steps_append` |
 | `bmad-quick-dev.toml`, `bmad-dev-auto.toml` | Renamed to `bmad-build.toml` and `bmad-build-auto.toml` by setup |
 | `bmad-prd.toml`, `bmad-product-brief.toml`, `bmad-prfaq.toml`, `bmad-ux.toml`, `bmad-architecture.toml`, `bmad-spec.toml` and other removed skills | **Not carried over.** Setup flags them as unused, and the cleanup deletes them if you accept it |
@@ -162,6 +187,6 @@ All [I]. Experiment 26 supports the first two; the last is untested:
 
 ??? info "About this page"
 
-    > **[?] re-check at 7.3.0 (re-pinned 2026-12-24; [V, P61 CHANGELOG v7.3.0]).** Upgrading to 7.3 means migrating Build settings into `bmad-agent-dev.toml` (Amelia doesn't inherit them) and `quick_lenses`/`thorough_lenses` tables (they block startup). It also means removing old Amelia hooks and `unattended_worker`, and recreating overrides for `bmad-qa-generate-e2e-tests` and `bmad-ingest`, which retire. **Not yet read:** the new `docs/start/upgrade-from-v6.md` (143 lines), which is this page's main 7.3 source. Experiment 26's `review_layers` finding should be re-checked against the 7.3 review settings.
+    > **Checked at 7.3.0 on 2026-12-24 (P66).** New "At 7.3.0: the upgrade guide" subsection, from the 7.3 `upgrade-from-v6.md`, and a 7.3 note in the customizations table. The rest of the page describes 7.1.0 to 7.2.1. Not re-run: Experiment 26 against 7.3. The guide says to replace `review_layers` before running the skill, which matches the halt Experiment 26 saw, but the 7.3 behavior isn't lab-verified. Install and update mechanics weren't re-read at 7.3.
 
     *Describes BMAD-METHOD **v7.1.0** (tag `v7.1.0`, worktree `labs\BMAD-METHOD-v7.1.0`). Source P52 in `../sources.md`, which says what was read in full and what was only searched. Updated for **7.2.1** after the re-pin (P53): the failed-setup paragraph was rewritten because 7.2.1 replaced that mechanism, and Experiment 26's script tests were rerun on 7.2.1 with the same results. Tags: [V] traced to those files, [V-lab] seen in a lab run on the version named, [I] inferred, [?] unchecked. Experiment 26 ran the setup, rendering and cleanup scripts of both versions; no agent session or build has run on either. Sixth v7 page (Carl's 2026-12-01 decision: v6 pages kept, v7 pages beside them). Drafted 2026-12-12 at Carl's go-ahead; not yet reviewed.*
