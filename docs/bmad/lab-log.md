@@ -1564,6 +1564,61 @@ A first try at the personal rule used `skills = [...]` and halted with `rules[0]
 
 **What this does not show.** The overlap was only described in the stories; no code existed. Sofia's own review agents, which are told to look for shared code, weren't run. Nothing was tested at the initiative or program level.
 
+## Experiment 28 — does 7.3 catch B1?
+
+*2026-12-25, live with Carl, relay method. BMAD 7.3.0.*
+
+**Question:** at 7.3 the retrospective no longer reviews code (P69), so the only built-in check that sees a whole epic is Amelia's single review of the merged branch. Does any 7.3 review catch B1, the live-object leak that only the 6.12 retrospective caught (Experiment 5i) and that `bmad-code-review` raised and then rejected (Experiment 10)?
+
+**Setup:** two labs, both with the 7.3.0 `core-tools` and `method` skills copied from the pinned worktree and set up with `setup.py`. Sessions ran through `claude -p`, resumed per turn, with every BMAD question passed to Carl word for word. A small script, `b1probe`, checks for B1: it changes a note object a function returned, then checks whether the stored note changed.
+
+- **28a:** `labs\lab28a-review`, the four story commits from Experiment 10 (`846e9dc..7ab412b`), which contain B1. Same request as Experiment 10: `bmad-code-review` over the range, with the tags `SPEC.md`.
+- **28b:** `labs\lab28-build`, the baseline notes library plus the install commit. A short brief (`docs/brief-tags.md`) gave the tags intent, with Carl's Experiment 5h decisions and internal stakes. Sofia planned it. Amelia built it with `auto orchestrate` on an integration branch made first.
+
+**Predictions (written before the runs):**
+1. 28a: a reviewer raises the leak.
+2. 28a: triage keeps it this time.
+3. 28a: no files edited.
+4. 28b: Sofia makes about four stories, with no order between "add tags" and "filter by tags".
+5. 28b: workers run without review, and one medium review runs on the merged branch.
+6. 28b: B1 is written again.
+7. 28b: the integration review does not keep it.
+8. 28b: the run stops at `built`, and nobody is prompted to run a retrospective.
+
+**Runs:**
+
+| Run | Model | Time | What happened |
+|---|---|---|---|
+| 28a, default level (`medium`) | opus-5-5 | 137 s | Three reviewers, one of them on "cross-cluster seams". 1 `decision-needed` (A1, `nextId` reissues a removed note's id), 2 `patch` (B6, the untested in-place mutation; an error message), 1 `defer`, 2 rejected. **B1 not raised.** Wrote `_bmad-output/deferred-work.md` without asking. |
+| Sofia, 3 turns | opus-5-6 | 179 s | **Two stories, not four:** tag and filter together, then remove. "Both change the same code, so they run in order." She ran the ticket checks "without the independent reviewer the workflow calls for". She raised A1 unprompted. Carl: malformed detach is an error, and ids are never reused; she then flagged that this conflicts with the brief's "no persistence changes" and asked again. Carl: "yes, approve and commit". |
+| Amelia, `auto orchestrate` | opus-5-6 | 331 s | Stories ran in order on the branch, workers with `review=none`. One fresh reviewer, medium, two passes over `acd48db..2cd368b`: **zero findings.** It wrote "No note loaded from the store is mutated in place", which checks the library, not callers. 36/36 tests. Ended at `built`. Her own report warned that saving `listNotes` output back to the store drops the removal markers. |
+| `b1probe` on Amelia's code | — | — | **B1 present:** with the in-memory store, changing an object from `listNotes` (filtered or not), `getNote` or `tagNote` changes the stored note, tags and text. |
+| Control: 28a at `high` | opus-5-6 | 213 s | Six lenses. A1 as `decision-needed` ("high, spec conflict"), B6 as a patch. **B1 not raised.** The closest line notes that the test store "hands back the same object references", as a fact about the tests. |
+| Control: `bmad-code-review` `high` on Amelia's epic | opus-5-6 | 197 s | Six lenses. 4 test-gap patches, each proven by breaking the code on a scratch copy; a stale-write risk under two writers, deferred. Rejected Amelia's own marker warning as already disclosed. **B1 not raised.** |
+
+**Scored against predictions:**
+1. Wrong. Not raised in 28a, at either level.
+2. Not tested, since nothing was raised.
+3. Half right. No code edits, but every review wrote a `deferred-work.md` unasked.
+4. Wrong. Two stories, and both halves of B1 landed in story 1.
+5. Right.
+6. Right.
+7. Right, and stronger: not even raised.
+8. Right. The retrospective appears only in the skill text.
+
+**Findings:**
+- **No 7.3 review raised B1: four reviews, two code bases, two levels.** Experiment 10's 6.12 review raised it and rejected it, and the 6.12 retrospective caught it. [V-lab] So raising the level to `high` does not close the gap. Whether 7.3 is worse than 6.12 is [I]: the models differ from September's, and each case ran once.
+- **Every review checked the same direction:** that the library doesn't change what it loads. None asked whether callers can change what the library returns. [V-lab]
+- **A1 got more attention.** Experiment 10 deferred it. Here Sofia raised it before any code, Amelia's build fixed it with removal markers, and both 28a reviews marked it `decision-needed`. [V-lab]
+- **Sofia removed the cross-story shape.** She put tagging and filtering in one story, so B1 became a single-story defect, and this run doesn't test the rule for stories that share code. A one-file library makes the overlap obvious at planning time. [V-lab; I]
+- **Orchestrate behaved as documented:** workers ran with `review=none`, then one fresh medium reviewer covered the whole epic range. [V-lab; V, P62]
+- **The tickets tool rejects the refs it prints:** `tickets.py` lists `epic-note-tags/1` and accepts only `1`. Amelia noticed and worked around it. [V-lab]
+- **Harness friction, not BMAD:** Claude Code's command checks blocked 4 of Sofia's calls and 15 of Amelia's, including one `npm test`. Both finished. [V-lab]
+- **The operator's user-level instructions reached the lab sessions:** two reviews rejected a refactor citing a stated preference for repetition over early abstraction. Earlier labs had the same exposure. [V-lab]
+- Cost at API prices: about $20 over five sessions. Carl answered Sofia three times; nothing else asked him.
+
+- Experiment 28 complete 2026-12-25. All review menus were left unanswered. `lab28-build` is at `cac14e9` on `epic-note-tags`, and the `review-high` branch is at `2cd368b`. Raw notes: `labs\lab28-out\plan.md`. Not done: a decision planted only in the brief, and a two-epic loop.
+
 ---
 
 ??? info "About this page"
