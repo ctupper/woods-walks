@@ -159,4 +159,4 @@ All [I] unless marked:
     - *P47: `workflow.md`, `references/ticket.md`, `board.md`, `replan.md`, and `customize.toml` (menu and identity only), at 7.1.0.*
     - *P54: the files that changed by 7.2.1, read in full, plus the two new scripts.*
 
-    *Tags: [V] traced to those files, [V-lab] seen in a lab (marked when the lab ran the preview, not the release), [I] inferred, [?] unchecked. Experiment 27 ran the 7.2.1 scripts; no agent session has run on 7.x. First v7 page, per Carl's 2026-12-01 decision to keep the v6 pages and add v7 pages beside them. Drafted 2026-12-01 with Carl present; not yet reviewed.*
+    *Tags: [V] traced to those files, [V-lab] seen in a lab (marked when the lab ran the preview, not the release), [I] inferred, [?] unchecked. Experiment 27 ran the 7.2.1 scripts; no agent session has run on 7.x. First v7 page, per Carl's 2026-12-01 decision to keep the v6 pages and add v7 pages beside them. Drafted 2026-12-01 with Carl present; reviewed by Carl 2026-12-26.*

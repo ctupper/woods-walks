@@ -193,4 +193,4 @@ All [I], not lab-tested on any 7.x release:
 
     *Unchanged between the two versions, by diff: `bmad-build`'s `SKILL.md`, steps 03 and 05, `references/` and `edge-case-hunter.md`; `review-choices.md`; `unattended-builds.md`. A claim citing only P45 or P50 was checked against that diff and still holds. Every quote was looked up again at 7.2.1 by script.*
 
-    *Tags: [V] traced to those files, [I] inferred, [?] unchecked. No lab has run `bmad-build` on a 7.x release (Experiment 28's build went through Amelia). Fourth v7 page (Carl's 2026-12-01 decision: v6 pages kept, v7 pages beside them). Not yet reviewed.*
+    *Tags: [V] traced to those files, [I] inferred, [?] unchecked. No lab has run `bmad-build` on a 7.x release (Experiment 28's build went through Amelia). Fourth v7 page (Carl's 2026-12-01 decision: v6 pages kept, v7 pages beside them). Reviewed by Carl 2026-12-26.*

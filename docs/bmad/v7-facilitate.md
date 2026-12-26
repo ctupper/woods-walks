@@ -122,4 +122,4 @@ All [I]:
     - *`docs/customize/how-document-templates-work.md` (full)*
     - *`template-prd.md` and `template-arch-spine.md` (frontmatter and first sections); the `doc-templates/` file list and frontmatter `mode` / `order` / `view` (grepped)*
 
-    *The template list by agent is from the CHANGELOG (P44). Tags: [V] traced to those files, [I] inferred, [?] unchecked. No lab has run 7.1.0. Third v7 page (Carl's 2026-12-01 decision: v6 pages kept, v7 pages beside them). Drafted 2026-12-03 with Carl present; not yet reviewed.*
+    *The template list by agent is from the CHANGELOG (P44). Tags: [V] traced to those files, [I] inferred, [?] unchecked. No lab has run 7.1.0. Third v7 page (Carl's 2026-12-01 decision: v6 pages kept, v7 pages beside them). Drafted 2026-12-03 with Carl present; reviewed by Carl 2026-12-26.*
