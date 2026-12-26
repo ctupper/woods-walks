@@ -3,7 +3,7 @@
 The v7 twin of [overview.md](overview.md), which stays as the v6.12 version. This page describes 7.2.1, updated for 7.3.0 where building changed.
 
 !!! tip "TL;DR"
-    BMAD still adds named skills to an AI coding tool, some for thinking and some for building, usable together or alone. v7 rebuilds the parts around that. One guide agent, `bmad`, is the front door: ask it what to run next. Sofia, a new Product Owner agent, turns any input into **tickets**, and each ticket is the spec at its level. Documents such as PRDs and architecture come from one shared coaching engine instead of separate skills. Every build stops at `built`, and only a person marks work done. Small work still goes straight to `bmad-build`. Almost none of v7 has been run in this project's lab. [V, P56, P59; detail on the linked pages]
+    BMAD still adds named skills to an AI coding tool, some for thinking and some for building, usable together or alone. v7 rebuilds the parts around that. One guide agent, `bmad`, is the front door: ask it what to run next. Sofia, a new Product Owner agent, turns any input into **tickets**, and each ticket is the spec at its level. Documents such as PRDs and architecture come from one shared coaching engine instead of separate skills. Every build stops at `built`, and only a person marks work done. Small work goes straight to Amelia (`bmad-agent-dev`; `bmad-build` before 7.3). This project's lab has run only one small epic on v7. [V, P56, P59; detail on the linked pages]
 
 ## What it is
 
@@ -49,7 +49,7 @@ Same four parts as v6: **Clarify, Plan, Build and verify, Learn and adjust**. Th
 - **Sofia** sizes work "from the blast radius of the work itself rather than from team size or calendar estimates", slices it into tickets, keeps status, and takes mid-flight changes: "you bring the change to Sofia instead of patching future stories by hand." [V, P59 `why-bmad-works-this-way.md`; [v7-sofia.md](v7-sofia.md)]
 - **`bmad-facilitate`** coaches the documents for Mary, John, Sally and Winston. Templates define each document; a team extends a template rather than editing a skill. "Every document stays optional." [V, P59; [v7-facilitate.md](v7-facilitate.md)]
 - **Amelia (`bmad-agent-dev`)** builds since 7.3: she specs, builds, verifies at the running app where she can, reviews, and writes a result file. `auto` is the same with nobody watching; it blocks instead of asking. She also debugs, refactors, writes end-to-end tests and can orchestrate an epic. At 7.2.1 this was `bmad-build` and `bmad-build-auto`, now deprecated. [V, [v7-amelia.md](v7-amelia.md), [v7-build.md](v7-build.md)]
-- **`bmad-retrospective`** reviews a finished epic's changes against its goals. [V, P59 `why-bmad-works-this-way.md`]
+- **`bmad-retrospective`** reviews a finished epic's changes against its goals. [V, P59 `why-bmad-works-this-way.md`] At 7.3 it improves the agents' checks and rules instead, and still gives an epic a verdict. [V, P69]
 - **Optional modules:** Toolsmith (build your own skills, v6's BMB), Founder, Creative, Test Architect, bmad-loop, and Game Dev Studio, which is still v6.12. [V, P59 `docs/index.md`]
 
 ## What it does not do
@@ -62,12 +62,12 @@ Same four parts as v6: **Clarify, Plan, Build and verify, Learn and adjust**. Th
 
 ## What this project has found so far
 
-All from reading, plus two script-only labs: [I unless tagged]
+From reading, three script-only labs (Experiments 26, 26c, 27) and one planned and built epic (Experiment 28): [I unless tagged]
 
-- **The cross-story gap is still the main risk.** Builds review one story at a time, `built` (or even `in-review`) unblocks the next story before anyone accepts the last, and the check that caught the lab's cross-story defect (B1) is the epic retrospective. bmad-loop pauses at every epic boundary; Amelia's unattended loop doesn't. [V, [loops.md](loops.md); V-lab, Experiments 5i, 10] **At 7.3.0 the retrospective no longer reviews code** (it now improves checks and agent rules), so the only cross-story checks left are Amelia's single review of an orchestrated epic's integrated branch, or a standalone `bmad-code-review` over the epic's range. [V, P62, P69; [v7-flow.md](v7-flow.md)]
+- **The cross-story gap is still the main risk.** Builds review one story at a time, `built` (or even `in-review`) unblocks the next story before anyone accepts the last, and the check that caught the lab's cross-story defect (B1) is the epic retrospective. bmad-loop pauses at every epic boundary; Amelia's unattended loop doesn't. [V, [loops.md](loops.md); V-lab, Experiments 5i, 10] **At 7.3.0 the retrospective no longer reviews code** (it now improves checks and agent rules), so the only cross-story checks left are Amelia's single review of an orchestrated epic's integrated branch, or a standalone `bmad-code-review` over the epic's range. [V, P62, P69; [v7-flow.md](v7-flow.md)] In the lab, neither raised B1. [V-lab, [Experiment 28](lab-log.md#experiment-28-does-73-catch-b1)]
 - **`tickets.py trace` checks coverage, not overlap.** It catches missing requirements and plans that drop ids. It passes two stories on the same code with no order between them, which is B1's shape. It exits 0 either way. [V-lab, Experiment 27]
 - **Old v6 overrides can break v7.** A leftover review setting halts `bmad-build`; overrides for removed skills don't carry over. [V-lab, Experiment 26; [v7-updating.md](v7-updating.md)]
-- **The "too heavy" complaint is answered more directly.** The docs now say a solo builder "can skip straight to Sofia or `bmad-build`", and the `bmad` agent coaches combining BMAD with non-BMAD skills you already use. [V, P59] Whether the method pays for itself in tokens is still unmeasured. [?]
+- **The "too heavy" complaint is answered more directly.** 7.2.1's docs said a solo builder "can skip straight to Sofia or `bmad-build`". 7.3's say a single clear change "goes straight to `bmad-agent-dev` with no planning documents at all" [V, P70 `docs/index.md`]. The `bmad` agent coaches combining BMAD with non-BMAD skills you already use. [V, P59] Whether the method pays for itself in tokens is still unmeasured. [?]
 
 ## Where to go next
 
@@ -80,17 +80,17 @@ All from reading, plus two script-only labs: [I unless tagged]
 - [Loops](loops.md): unattended builds, including the v7 section
 - [Updating](v7-updating.md): install, setup, and moving a v6 project to v7
 - [Glossary](v7-glossary.md): v7 terms, and the v6 terms that are gone
-- [Lab log](lab-log.md): Experiments 26 and 27 are the v7 ones
+- [Lab log](lab-log.md): Experiments 26, 26c, 27 and 28 are the v7 ones (19 and 20 ran a preview)
 
 ## Known gaps
 
-- **No v7 build has been run in the lab.** Experiments 26 and 27 ran BMAD's scripts only. The live planning-set test (planted decision, internal stakes, a B1-shaped pair) is waiting for a session with Carl.
+- **Only one v7 epic has been run in the lab:** two stories, planned by Sofia and built by Amelia at 7.3.0 (Experiment 28). Still untested: a decision planted only in a brief, a loop over two epics, and a defect that really spans two stories.
 - Toolsmith, Founder, Creative and the v7 Test Architect, which haven't been read.
 
 ---
 
 ??? info "About this page"
 
-    > **Updated for 7.3.0 on 2026-12-24** (P61 to P64): the starting-point row, the build-review and unattended rows, the parts list and the links now cover Amelia. The rest still describes 7.2.1. The "too heavy" quote ("can skip straight to Sofia or `bmad-build`") is the 7.2.1 wording and wasn't re-checked.
+    > **Updated for 7.3.0 on 2026-12-24** (P61 to P64): the starting-point row, the build-review and unattended rows, the parts list and the links now cover Amelia. The rest still describes 7.2.1. The "too heavy" quote ("can skip straight to Sofia or `bmad-build`") is the 7.2.1 wording and is gone from the 7.3.0 docs. **Corrected 2026-12-26** for Experiment 28 and Amelia's routing.
 
     *For someone new to BMAD v7. Describes BMAD-METHOD **v7.2.1** (tag `v7.2.1`, worktree `labs\BMAD-METHOD-v7.2.1`). New source P59 in `../sources.md`: `docs/index.md`, `docs/start/why-bmad-works-this-way.md`, `docs/start/the-bmad-agent.md` (all full). Everything else is summarized from the linked v7 pages and their sources (P44 to P58). Tags: [V] traced to those files or pages, [V-lab] seen in a lab run, [I] inferred, [?] unchecked. Written 2026-12-22 at Carl's go-ahead; corrected the same day from an Antigravity review (menu codes, `in-review`).*

@@ -9,12 +9,12 @@ The v7 counterpart of [flow.md](flow.md). The v6 page stays as it is; this page 
 
 | Activity | Question | Ends with | Who |
 |---|---|---|---|
-| Clarify | Why build it, and is it worth it? | A clear intent: what should be true, what must not change, what's out | Mary (`bmad-agent-analyst`); `bmad-brainstorming`, `bmad-deep-recon`, `bmad-ingest`, `bmad-forge-idea` |
+| Clarify | Why build it, and is it worth it? | A clear intent: what should be true, what must not change, what's out | Mary (`bmad-agent-analyst`); `bmad-brainstorming`, `bmad-deep-recon`, `bmad-ingest` (`bmad-distill` at 7.3), `bmad-forge-idea` |
 | Plan | What exactly, how, in what order? | Requirements in the ticket, shared UX or technical decisions, stories ready to build | John, Sofia, Sally, Winston |
-| Build and verify | Does it work as intended? | Reviewed, tested, committed code "that a person has marked done" | Amelia (`bmad-agent-dev`); `bmad-build`, `bmad-build-auto`, `bmad-code-review`, `bmad-walkthrough`, `bmad-qa-generate-e2e-tests` |
+| Build and verify | Does it work as intended? | Reviewed, tested, committed code "that a person has marked done" | Amelia (`bmad-agent-dev`); `bmad-code-review`, `bmad-walkthrough`. At 7.2.1 also `bmad-build`, `bmad-build-auto` (deprecated at 7.3) and `bmad-qa-generate-e2e-tests` (retired at 7.3; now Amelia's TEST) |
 | Learn and adjust | What should we change? | Each finished epic reviewed with a verdict and closed; mid-flight changes routed back into the plan | Amelia (`bmad-retrospective`), then Sofia |
 
-[V, P56 `docs/start/how-bmad-works.md` The Four Activities]
+[V, P56, P70 `docs/start/how-bmad-works.md` The Four Activities]
 
 "The activities are not a sequence." A small fix starts at Build and verify, a rough idea at Clarify, a mid-flight change at Learn and adjust, and you can return to any of them at any level. [V, P56] (7.1.0 called them stages and said they weren't "a mandatory checklist". The wording is stronger now; the point is the same.)
 
@@ -38,7 +38,7 @@ flowchart LR
 The docs' route table, condensed [V, P48 `how-bmad-works.md` Pick a Route]:
 
 - **An obvious low-risk edit:** no BMAD skill.
-- **One clear, self-contained change or small app:** `bmad-build` directly.
+- **One clear, self-contained change or small app:** `bmad-build` directly (Amelia, `bmad-agent-dev`, at 7.3).
 - **A clear idea with several connected parts:** Sofia sizes it and writes the initiative or epic.
 - **A feature several people must agree on:** John's PRD first.
 - **Code that works but has no written decisions:** the existing-codebase route.
@@ -86,6 +86,8 @@ How Sofia writes and slices is on [v7-sofia.md](v7-sofia.md).
 
     Still there: for a ticket-tree epic it writes `epic-<slug>-retrospective.md` with a verdict (`accepted`, `accepted-with-open-items`, `rejected`), judged against the declared requirements and `Done when`. Unfinished tickets force `rejected`, and it changes no ticket status. [V, P69 `workflow.md`]
 
+    **The 7.3 docs disagree with each other on this.** `learn-and-adjust.md` still says not to skip the retrospective at an epic boundary, "since this is the check no single story review performs". `finish-an-epic.md` says retrospectives "never re-run code review". The skill matches the second. [V, P70]
+
 - **The retrospective (7.2.1)** reads commits, diffs, build plans and epic criteria, not chat memory. It writes `epic-<slug>-retrospective.md` with a verdict (`accepted`, `accepted-with-open-items`, `rejected`) and doesn't change ticket statuses. [V, P48] It also runs `tickets.py trace` and checks shipped code and tests against every traced requirement, invariant and measurement, to spot dropped ones. [V, P56 `docs/learn/finish-an-epic.md`]
 - **What counts as finished:** `built`, `done` or `dropped`. Any other ticket is listed in `pending_tickets` and makes the machine verdict `rejected`. So an epic left entirely at `built` can still be accepted, and the report notes which stories nobody marked done. [V, P56 `finish-an-epic.md`; `bmad-retrospective/references/acceptance-verdict.md`]
 - **A mid-flight change** has two entry points [V, P56 `learn-and-adjust.md` A Change Mid-Flight]:
@@ -117,10 +119,10 @@ BMAD names five checkpoints where a human decision gates the next phase: the PRF
 
 ## What this means
 
-All [I], not lab-tested on any 7.x:
+All [I]. One small epic has run at 7.3.0 ([Experiment 28](lab-log.md#experiment-28-does-73-catch-b1)); the rest isn't lab-tested on 7.x:
 
-- **The "only cross-story check" is still the retrospective.** v6's [flow.md](flow.md) called Learn and adjust "the loop's only point" that looks across an epic. v7 says the same ("this is the check no single story review performs"). It adds planning-time ordering ([v7-sofia.md](v7-sofia.md)) but no mid-epic cross-story review by default. The 7.2 trace step checks requirement coverage, and Experiment 27 found it passes two unordered stories on the same code, so it doesn't fill this gap.
-- **Speed over gating at the story boundary.** `built` (and `in-review`) unblocks dependents, naming a story skips the order check, and the default review is quick. All three favor flow. A cross-story defect like B1 has more room to ride forward until the retrospective unless a team runs `bmad-code-review` or a thorough review per story.
+- **At 7.2.1 the "only cross-story check" was still the retrospective. At 7.3 it isn't one** (see the box above). v6's [flow.md](flow.md) called Learn and adjust "the loop's only point" that looks across an epic. v7's docs say the same ("this is the check no single story review performs"). v7 adds planning-time ordering ([v7-sofia.md](v7-sofia.md)) but no mid-epic cross-story review by default. The 7.2 trace step checks requirement coverage, and Experiment 27 found it passes two unordered stories on the same code, so it doesn't fill this gap. At 7.3 what's left is Amelia's review of an orchestrated epic, or a `bmad-code-review` over the range, and neither raised B1 in the lab. [V-lab, Experiment 28]
+- **Speed over gating at the story boundary.** `built` (and `in-review`) unblocks dependents, naming a story skips the order check, and the default review is quick (`medium` at 7.3). All three favor flow. A cross-story defect like B1 has more room to ride forward, and at 7.3 no retrospective code review waits at the end.
 - **The done step is a manual habit.** A team that never tells Sofia "mark done" still gets retrospectives (`built` counts), so v6's split-status trap is gone. But the board's view of acceptance is only as good as that habit.
 
 ## Not yet checked
@@ -132,7 +134,7 @@ All [I], not lab-tested on any 7.x:
 
 ??? info "About this page"
 
-    > **Updated for 7.3.0 on 2026-12-24 (P64).** The four quotes that changed at 7.3 now carry their 7.3 wording beside the 7.2.1 text: build size, a growing story, naming a story, deferred follow-ups. The build activity runs through Amelia ([v7-amelia.md](v7-amelia.md)). Not re-checked: the 7.3 retrospective, which per the CHANGELOG can cover a session, story, branch or project, while epic retrospectives still record a verdict.
+    > **Updated for 7.3.0 on 2026-12-24 (P64).** The four quotes that changed at 7.3 now carry their 7.3 wording beside the 7.2.1 text: build size, a growing story, naming a story, deferred follow-ups. The build activity runs through Amelia ([v7-amelia.md](v7-amelia.md)). The 7.3 retrospective was read the same day (P69; the box under "Learn and adjust"). **Corrected 2026-12-26 (P70):** the skills in the activities table, the docs' disagreement about the retrospective, and Experiment 28's result.
 
     *Describes BMAD-METHOD **v7.2.1** (tag `v7.2.1`, worktree `labs\BMAD-METHOD-v7.2.1`). First written at 7.1.0 on 2026-12-03 and brought to 7.2.1 on 2026-12-20. Sources, listed in `../sources.md`:*
 

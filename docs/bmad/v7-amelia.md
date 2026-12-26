@@ -66,7 +66,7 @@ Amelia reviews her own builds. `bmad-code-review`, rewritten in 7.3, is the sepa
 - **Custom reviewers can be other tools.** `medium_lenses` and `high_lenses` can add a reviewer by `id`, "including an external CLI". [V, P68 `review-a-change.md`]
 - **It knows what it's not.** It says it isn't Amelia's built-in review, a walkthrough, doc review, a retrospective, or an agentic-readiness check. An audit that's really about why agents drift gets pointed to Winston's `agent-readiness`. [V, P67 `SKILL.md`, `mode-audit.md`]
 
-For this project [I]: the audit mode and "since <sha>" re-review make it the natural tool for a mid-epic, cross-story check. Experiment 10 ran the 6.12 version over a whole epic, and it missed B1. Whether the 7.3 rewrite does better is untested.
+For this project [I]: the audit mode and "since <sha>" re-review make it the natural tool for a mid-epic, cross-story check. It isn't a safety net for one, though. In Experiment 10, the 6.12 version raised B1 over a whole epic and then rejected it. The 7.3 rewrite didn't raise it at all, at `medium` or `high`. [V-lab, [Experiment 28](lab-log.md#experiment-28-does-73-catch-b1)]
 
 ## Compared with 7.2.1
 
@@ -92,17 +92,17 @@ All [I]:
 - **The default build reviews harder.** v7.2's default was one self-review lens. v7.3's default is fresh reviewers that read the diff before the spec, and a cross-boundary reviewer when the change spans areas. That's closer to v6's three-layer review, at lower cost when the diff is small.
 - **"Read the code before the spec" is now the rule.** Both lower levels start with a spec-blind pass, the same idea as v6's Blind Hunter, now built into every review.
 - **Running-app checks raise the bar for "built".** A story that changes UI or an API is meant to be exercised for real, or carry an explicit `NOT VERIFIED`. Whether that holds in practice is untested here.
-- **The cross-story gap is unchanged for single stories.** One BUILD still reviews one story's diff. Only ORCHESTRATE reviews a whole epic together ([loops.md](loops.md)).
+- **The cross-story gap is unchanged for single stories.** One BUILD still reviews one story's diff. Only ORCHESTRATE reviews a whole epic together ([loops.md](loops.md)), and in the lab that review found nothing while B1 was in the code. [V-lab, Experiment 28]
 - **For projects still on 6.12, nothing changes.** This is v7 only.
 
 ## Not yet checked
 
 - `review-high-protocol.md`, `debug.md`, `refactor.md`, `simplify.md`, `test-e2e.md`, `follow-ups.md` and `machine-summary.md` in full. The 7.3 docs summarize DEBUG, REFACTOR and SIMPLIFY (P68). [?]
 - `bmad-code-review`'s `triage-route.md`, `present-act.md` (only grepped) and `stage_review.py` (1,145 lines). [?]
-- Any build in a lab. Only the settings were lab-checked (Experiment 26c, scripts only). [?]
+- An interactive BUILD in a lab. Settings were checked by script (Experiment 26c), and one two-story epic was built with `auto orchestrate` (Experiment 28). [?]
 
 ---
 
 ??? info "About this page"
 
-    *Describes BMAD-METHOD **v7.3.0** (tag `v7.3.0`, worktree `labs\BMAD-METHOD-v7.3.0`). Source P63 in `../sources.md`: `skills/method/bmad-agent-dev/` `SKILL.md`, `workflow.md` and `references/` `build.md`, `verify-review.md`, `review-gate.md`, `review-two-pass.md`, `review-medium.md`, `review-high.md` (full); `customize.toml` (menu, workflow keys, review levels); `spec.md` (Section 1) and `finalize.md` (headings and result file). Plus P61 (CHANGELOG) and P62 (loop doc). Added 2026-12-24: the standalone-review section (P67, `bmad-code-review` skill files) and doc facts from `build-a-change.md`, `review-a-change.md` and `amelia-dev.md` (P68). Tags: [V] traced to those files, [I] inferred, [?] unchecked. No lab has run 7.3.0. Written 2026-12-24 at Carl's go-ahead; not yet reviewed. Needs a menu line in woods-walks `mkdocs.yml`.*
+    *Describes BMAD-METHOD **v7.3.0** (tag `v7.3.0`, worktree `labs\BMAD-METHOD-v7.3.0`). Source P63 in `../sources.md`: `skills/method/bmad-agent-dev/` `SKILL.md`, `workflow.md` and `references/` `build.md`, `verify-review.md`, `review-gate.md`, `review-two-pass.md`, `review-medium.md`, `review-high.md` (full); `customize.toml` (menu, workflow keys, review levels); `spec.md` (Section 1) and `finalize.md` (headings and result file). Plus P61 (CHANGELOG) and P62 (loop doc). Added 2026-12-24: the standalone-review section (P67, `bmad-code-review` skill files) and doc facts from `build-a-change.md`, `review-a-change.md` and `amelia-dev.md` (P68). Tags: [V] traced to those files, [I] inferred, [?] unchecked. Labs at 7.3.0: Experiment 26c (scripts) and Experiment 28 (one orchestrated epic, four reviews). Written 2026-12-24 at Carl's go-ahead; corrected 2026-12-26 for Experiment 28; not yet reviewed.*

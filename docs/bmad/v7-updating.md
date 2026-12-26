@@ -79,7 +79,7 @@ Two things to know:
 
 ### A bad override stops some skills and not others
 
-Eight Method skills are **rendered**, meaning a script builds their instructions on each run: Amelia, Sofia, `bmad-build`, `bmad-build-auto`, `bmad-code-review`, `bmad-walkthrough`, `bmad-retrospective` and `bmad-qa-generate-e2e-tests`. If an override sets a key one of these skills doesn't declare, that skill halts and names the file and key. [V, P52 `SKILL.md` files, `render_skill.py`; V-lab for `bmad-build` and `bmad-walkthrough`, Experiment 26]
+Eight Method skills are **rendered**, meaning a script builds their instructions on each run: Amelia, Sofia, `bmad-build`, `bmad-build-auto`, `bmad-code-review`, `bmad-walkthrough`, `bmad-retrospective` and `bmad-qa-generate-e2e-tests`. (At 7.3 the last one is retired, and `bmad-distill` in the core tools is rendered too. [V, P70]) If an override sets a key one of these skills doesn't declare, that skill halts and names the file and key. [V, P52 `SKILL.md` files, `render_skill.py`; V-lab for `bmad-build` and `bmad-walkthrough`, Experiment 26]
 
 Other skills merge the file without that check. An unknown key in Mary's, John's, Sally's or Winston's file was passed along with no warning, and only the separate `--check` command reported it. [V-lab, Experiment 26] `bmad-customize` runs that check for you. After a hand edit, ask it to check the file. [V, P52 `customize-bmad.md`; I on the advice]
 

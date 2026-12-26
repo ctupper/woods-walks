@@ -37,7 +37,9 @@
     - [Experiment 24](#experiment-24-does-a-late-decision-survive-in-a-broad-epic) — six compiles of one broad epic: the export format came through concrete every time, even with the architecture doc as its only source, but the toy is too small to make the compile choose.
     - [Experiment 25](#experiment-25-does-the-shared-path-pin-reach-each-skill) — the team recipe's pinned planning path split the skills on 6.12.0 exactly as the source predicted, and reached all five tested on 6.12.1.
     - [Experiment 26](#experiment-26-what-v7-does-with-old-and-broken-overrides) — on 7.1.0, a leftover v6 review override halts `bmad-build`, an unknown key in an agent's file passes silently, and the v6 cleanup deletes overrides for removed skills after backing them up.
+    - [Experiment 26c](#experiment-26c-v7-overrides-at-730) — at 7.3.0, every removed key halts Amelia with a clear message; an old `bmad-build.toml` is ignored silently, and `setup.py --status` lists incompatible files first.
     - [Experiment 27](#experiment-27-what-the-coverage-check-catches-and-misses) — 7.2.1's `tickets.py trace` caught missing requirements, bad ids and dropped plan ids, but passed an uncited invariant and two unordered stories sharing code as clean; it exits 0 either way.
+    - [Experiment 28](#experiment-28-does-73-catch-b1) — no 7.3 review raised B1: four reviews, two code bases, `medium` and `high`. Amelia's own build wrote it again.
 
 ## Experiment 1 — Install and skill load
 

@@ -34,7 +34,7 @@ Terms for BMAD v7 (7.2.1, with the 7.3.0 build changes). The v6.12 terms stay in
 
 **Capabilities Matrix.** A 7.2 section of the initiative PRD mapping each `CAP-N` to the epics that own it and the `OKR-N` it moves. See [v7-facilitate.md](v7-facilitate.md).
 
-**Checkpoints (`plan_checkpoint`, `done_checkpoint`).** Entry fields telling a *driver* to pause for a person before a build or after it. The build skills ignore them. (v6 had `spec_checkpoint`.) [P60; [loops.md](loops.md)]
+**Checkpoints (`plan_checkpoint`, `done_checkpoint`).** Entry fields telling a *driver* to pause for a person before a build or after it. At 7.2.1 the build skills ignore them. At 7.3 Amelia honors both herself: in `auto` mode `plan_checkpoint` stops an unrefined ticket at `ready-for-dev`, and `done_checkpoint` flags the `built` ticket for sign-off. The old `bmad-build-auto` still ignores them. (v6 had `spec_checkpoint`.) [P60, P70; [loops.md](loops.md)]
 
 **Companions / sources.** Frontmatter lists on a ticket. `sources:` are the upstream documents Sofia distilled into it, and only she re-reads them. `companions:` are downstream documents (UX, architecture) read beside the ticket. [P60; [v7-sofia.md](v7-sofia.md)]
 
