@@ -144,6 +144,23 @@ The sections above describe the worker at 6.12 and bmad-loop's repo. This one is
     - **She honors checkpoints herself.** `plan_checkpoint` stops an unrefined ticket at `ready-for-dev`; a ticket already marked `refined: true` goes straight to building. `done_checkpoint` flags the ticket for sign-off at `built`. `bmad-build-auto` still ignores both. [V, P70 `ticket-tree.md`, `factory-contract.md`]
     - **The retrospective is still separate, and it changed job.** The epic's result file is kept on disk ("`bmad-retrospective` reads it" with the story result files), but orchestrate doesn't run it. [V, P62 `build-orchestrated.md`] The 7.3 retrospective also no longer reviews code: its whole-diff `bmad-review` and its "aggregate views" are gone, and it improves checks and agent rules instead ([v7-flow.md](v7-flow.md)). The integration review is now the only built-in check across stories. [V, P69]
 
+**Driving Amelia from your own loop (7.3.0).** The contract page now holds two contracts. The `bmad-build-auto` one is carried over unchanged, so the 7.2.1 facts below still describe that alias. New orchestrators are told to call Amelia instead, one story per call, and her contract differs where a driver would notice [V, P73 `autonomous-loop-contract.md`]:
+
+| | `bmad-build-auto` (deprecated alias) | Amelia, `auto` |
+|---|---|---|
+| How a driver reads the outcome | Plan frontmatter and `## Auto Run Result` | One JSON block ending every run, with five keys: `result`, `status`, `changed_files`, `blocked_reason`, `unverified_risks`. The same status is in the result file |
+| No subagents available | Halts `blocked` | Runs if you pass `review=low` (inline) or `review=none` (you review outside) |
+| Stopped after code was edited | On an `intent gap`, saves a `.patch` and reverts the code | Leaves "attempted edits on disk without rolling them back" |
+| Findings outside the story | A structured `deferred` list in the plan | In the reply and any result file; added to `deferred-work.md` "only on request" |
+| Ticket already `done` | Runs a fresh review and keeps `done` | Reports `blocked`, unless told to reopen it or run a follow-up review |
+| Tickets in a tracker | Can't record its status there | Records status in the local result file instead |
+
+What that means for anyone writing a driver: [I]
+
+- **`built` can still carry open risks.** Material risks the review couldn't settle, and checks that weren't run, go in `unverified_risks` and don't block. [V, P73] A driver that reads only `status` will miss them.
+- **A blocked story can leave a dirty tree.** The driver has to decide what to do with those edits before it starts the next story in the same checkout.
+- **One story per call means no cross-story review.** The review over the whole epic branch belongs to `orchestrate`. A driver that calls Amelia story by story gets each story reviewed alone, so it has to add its own pass over the range, for example `bmad-code-review`.
+
 **The worker stops short of done.** `bmad-build-auto` still runs one ticket per invocation: clarify and route, plan, implement, review, then commit locally. It "never picks the next ticket, iterates over a backlog, coordinates across epics, or runs retrospectives." It ends in `built` or `blocked` (or `ready-for-dev` when told `Halt after planning.`), and it "never marks work done", so acceptance stays a person's call. [V, P58 `autonomous-loop-contract.md`, `autonomous-development-loops.md`] At 6.12 the worker wrote `done` itself (top of this page). [V, P15]
 
 **There are now two drivers in the box.** [V, P58 `modules.toml`, `bmad-agent-dev/references/unattended.md`]
@@ -336,7 +353,7 @@ What it means for this project's findings: [I]
 - Whether the retrospective override in "Setting it up" changes what the retrospective finds on a loop-driven epic. Needs a lab run.
 - ~~Whether BMAD 7.0 ships as 6.13.0.~~ Answered 2026-12-01: it shipped as 7.0.0, with 7.1.0 the same day; no 6.13.0 was published. Not checked: whether bmad-loop's "6.13.0 or newer" floor accepts 7.x, and whether its tickets mode matches the 7.1.0 `tickets/` layout (which rejects the preview layout). [V, P44; ?]
 - Tickets mode end to end: Sofia's planning, the per-ticket pauses, and whether an auto retrospective returns `rejected` on the tags epic's B1 defect. Needs v7 installed.
-- v7 (P58): whether `tickets.py next` hands Amelia tickets from the next epic once one finishes, and whether the branch rule then halts the worker. `bmad-build-auto`'s step files (only the workflow, contract and help were read). Whether bmad-loop's current repo matches the 7.2.1 contract (`built`, not `done`; checkpoints left to the driver). [?]
+- v7 (P58): whether `tickets.py next` hands Amelia tickets from the next epic once one finishes, and whether the branch rule then halts the worker. `bmad-build-auto`'s step files (only the workflow, contract and help were read). Whether bmad-loop's current repo matches the `bmad-build-auto` contract (`built`, not `done`; checkpoints left to the driver; the text is the same at 7.2.1 and 7.3.0), and whether it can drive Amelia directly. [?]
 - Any lab run of bmad-loop or `bmad-build-auto`. The natural test is the tags epic from Experiments 5 to 10, which has the cross-story defect (B1): would a loop commit it?
 - ~~Whether bmad-loop reports tokens or cost per story (the author's "cost per accepted change" measure, S3c).~~ *Answered 2026-11-22: `bmad-loop status` shows tokens per story, and `--json` gives raw and weighted counts [V, P43 cli]. Tokens, not dollars; nothing converts them to cost.* *Partly answered 2026-11-15: it tracks each story's weighted token spend for its budget checks [V, P43]; whether that shows up as a per-story report isn't checked.*
 - The author says stories within one epic can run in parallel (S3d); bmad-loop clamps parallel runs to 1 today, so that's untested. *2026-11-28: the roadmap lists parallel stories as planned, not started (see "What's coming: the roadmap").*
@@ -345,6 +362,8 @@ What it means for this project's findings: [I]
 ---
 
 ??? info "About this page"
+
+    > **Added 2026-12-29 (P73, BMAD 7.3.0), not yet reviewed:** "Driving Amelia from your own loop", from `autonomous-loop-contract.md` read in full and diffed against 7.2.1. No lab: nobody here has driven Amelia from an outside script using this contract.
 
     > **"On v7" updated for 7.3.0 on 2026-12-24 (P62), at Carl's go-ahead.** The 7.3 box and the 7.3 additions to "What it means" come from the 7.3.0 loop doc and Amelia's `factory-contract.md`, `build-orchestrated.md` and `workflow.md`. The 7.2.1 text is kept as the record of that release. Checkpoints (P70) and Experiment 28's result added 2026-12-26. Three of its quotes no longer appear in the 7.3.0 tree: "never marks work done", "the user's limit is reached", and the "`built` already unblocks" line.
 
