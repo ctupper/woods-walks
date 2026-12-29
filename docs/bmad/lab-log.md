@@ -1610,7 +1610,7 @@ A first try at the personal rule used `skills = [...]` and halted with `rules[0]
 
 **Findings:**
 - **No 7.3 review raised B1: four reviews, two code bases, two levels.** Experiment 10's 6.12 review raised it and rejected it, and the 6.12 retrospective caught it. [V-lab] So raising the level to `high` does not close the gap. Whether 7.3 is worse than 6.12 is [I]: the models differ from September's, and each case ran once.
-- **Every review checked the same direction:** that the library doesn't change what it loads. None asked whether callers can change what the library returns. [V-lab]
+- **Every review checked the same direction:** that the library doesn't change what it loads. None asked whether callers can change what the library returns. [V-lab] → Later: the 7.3 review protocols don't ask it either (P72, 2026-12-29; [v7-amelia.md](v7-amelia.md) "Review levels").
 - **A1 got more attention.** Experiment 10 deferred it. Here Sofia raised it before any code, Amelia's build fixed it with removal markers, and both 28a reviews marked it `decision-needed`. [V-lab]
 - **Sofia removed the cross-story shape.** She put tagging and filtering in one story, so B1 became a single-story defect, and this run doesn't test the rule for stories that share code. A one-file library makes the overlap obvious at planning time. [V-lab; I]
 - **Orchestrate behaved as documented:** workers ran with `review=none`, then one fresh medium reviewer covered the whole epic range. [V-lab; V, P62]

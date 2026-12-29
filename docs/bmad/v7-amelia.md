@@ -49,6 +49,10 @@ Rules that apply at every level:
 - **A different reviewer model.** `review_model` (or a level's own `model`) sends `medium` and `high` reviewers to another model or CLI. If the host can't, she falls back to the session model "and note[s] the fallback".
 - **Unattended, a missing review blocks.** If required review coverage is incomplete, she stops before commit, keeps the edits and `baseline_revision`, and records the gap.
 
+**What no reviewer is told to check.** None of the 7.3 review roles, hers or `bmad-code-review`'s, asks whether a caller can change stored data through an object a function returned. That's the B1 leak in [systemic-findings.md](systemic-findings.md). [V, P72] The nearest instructions, at `high`, trace "return shapes" and "shared state" out to callers, but alongside races, retries and stale state. Both skills' two-pass and `high` protocols also tell reviewers to skip "contrived" caller states and match the codebase's own rigor. That keeps noise down, and may also discourage raising a leak that no current caller triggers. [V on the wording, P72; I on the effect]
+
+**Adding a check of your own.** `extra_review_lenses` takes literal rules or `file:` paths, and is empty by default. Amelia and `bmad-code-review` each have their own copy, so a team rule has to be set in both. At `high` it skips the spec-blind reviewers and goes only to the contract and standards reviewer and the gap sweep. `bmad-code-review` also honors `Always check` rules in `REVIEW.md`, and gives a focus you ask for to every reviewer, including the cold ones. [V, P72] For example: "Can a caller change stored data by editing what this function returns?" Whether that catches B1 is untested. [?]
+
 ## Standalone review: `bmad-code-review` (7.3)
 
 Amelia reviews her own builds. `bmad-code-review`, rewritten in 7.3, is the separate review for anything else: a PR, a branch, a diff, a result file, or existing code with no diff at all. [V, P67 `SKILL.md`] It uses the same level names: `low`, `medium` (default) and `high`. [V, P67 `customize.toml`]
@@ -63,6 +67,7 @@ Amelia reviews her own builds. `bmad-code-review`, rewritten in 7.3, is the sepa
 - **Old level names still work here.** It maps `quick` to `medium` and `thorough` to `high`; Amelia doesn't (Experiment 26c). [V, P67 `workflow.md`; V-lab, Experiment 26c]
 - **Its default got lighter.** "The 7.2.1 standalone skill defaulted to `thorough`. With no override, the new default is `medium`." A team that never pinned a level now gets the lighter review after upgrading, with no warning. [V, P68 `review-a-change.md`; I on the consequence]
 - **Findings come in three kinds.** `decision-needed` means you choose; a `[Spec conflict]` means following the requirement would itself cause a problem. `patch` is a clear fix. `defer` covers out-of-scope issues and unconfirmed risks. Reviewers read test assertions "to see whether a test would catch a regression", and they judge against the earlier version of any rules file the change edits, so a change "cannot relax its own" rules. [V, P68 `review-a-change.md`]
+- **Its `high` isn't Amelia's `high`.** It has six default reviewers against her four: enclosing flow, cross-file and history, test gaps, intent alignment, standards and context, and security and concurrency, plus the gap sweep. Three run only when they apply: test gaps, intent alignment, and security and concurrency. The two skills keep separate protocol files with the same name. [V, P72]
 - **How a finding is kept or rejected.** The session running the review treats every reviewer report as an unverified claim, ignores the reviewer's severity, and gives each finding one of three states [V, P71 `triage-route.md`]:
 
     | State | Meaning | Where it goes |
@@ -108,8 +113,9 @@ All [I]:
 
 ## Not yet checked
 
-- `review-high-protocol.md`, `debug.md`, `refactor.md`, `simplify.md`, `test-e2e.md`, `follow-ups.md` and `machine-summary.md` in full. The 7.3 docs summarize DEBUG, REFACTOR and SIMPLIFY (P68). [?]
+- `debug.md`, `refactor.md`, `simplify.md`, `test-e2e.md`, `follow-ups.md` and `machine-summary.md` in full. The 7.3 docs summarize DEBUG, REFACTOR and SIMPLIFY (P68). [?]
 - `bmad-code-review`'s `stage_review.py` (1,145 lines; only grepped). [?]
+- Whether a custom check (`extra_review_lenses`, or `REVIEW.md`) gets B1 raised. Amelia's own `high` review also hasn't run in a lab; Experiment 28's `high` runs were `bmad-code-review`. [?]
 - Whether triage follows its written rules in practice. No lab has yet raised a finding that a spec prescribes and watched where 7.3 routes it. [?]
 - An interactive BUILD in a lab. Settings were checked by script (Experiment 26c), and one two-story epic was built with `auto orchestrate` (Experiment 28). [?]
 
@@ -117,4 +123,4 @@ All [I]:
 
 ??? info "About this page"
 
-    *Describes BMAD-METHOD **v7.3.0** (tag `v7.3.0`, worktree `labs\BMAD-METHOD-v7.3.0`). Source P63 in `../sources.md`: `skills/method/bmad-agent-dev/` `SKILL.md`, `workflow.md` and `references/` `build.md`, `verify-review.md`, `review-gate.md`, `review-two-pass.md`, `review-medium.md`, `review-high.md` (full); `customize.toml` (menu, workflow keys, review levels); `spec.md` (Section 1) and `finalize.md` (headings and result file). Plus P61 (CHANGELOG) and P62 (loop doc). Added 2026-12-24: the standalone-review section (P67, `bmad-code-review` skill files) and doc facts from `build-a-change.md`, `review-a-change.md` and `amelia-dev.md` (P68). Added 2026-12-29, unattended, not yet reviewed: how findings are kept, rejected and recorded (P71, `triage-route.md` and `present-act.md` in full). Tags: [V] traced to those files, [I] inferred, [?] unchecked. Labs at 7.3.0: Experiment 26c (scripts) and Experiment 28 (one orchestrated epic, four reviews). Written 2026-12-24 at Carl's go-ahead; corrected 2026-12-26 for Experiment 28; reviewed by Carl 2026-12-26.*
+    *Describes BMAD-METHOD **v7.3.0** (tag `v7.3.0`, worktree `labs\BMAD-METHOD-v7.3.0`). Source P63 in `../sources.md`: `skills/method/bmad-agent-dev/` `SKILL.md`, `workflow.md` and `references/` `build.md`, `verify-review.md`, `review-gate.md`, `review-two-pass.md`, `review-medium.md`, `review-high.md` (full); `customize.toml` (menu, workflow keys, review levels); `spec.md` (Section 1) and `finalize.md` (headings and result file). Plus P61 (CHANGELOG) and P62 (loop doc). Added 2026-12-24: the standalone-review section (P67, `bmad-code-review` skill files) and doc facts from `build-a-change.md`, `review-a-change.md` and `amelia-dev.md` (P68). Added 2026-12-29, unattended, not yet reviewed: how findings are kept, rejected and recorded (P71, `triage-route.md` and `present-act.md` in full); and what the reviewers are told to look for (P72, both skills' review protocols in full). Tags: [V] traced to those files, [I] inferred, [?] unchecked. Labs at 7.3.0: Experiment 26c (scripts) and Experiment 28 (one orchestrated epic, four reviews). Written 2026-12-24 at Carl's go-ahead; corrected 2026-12-26 for Experiment 28; reviewed by Carl 2026-12-26.*
