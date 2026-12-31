@@ -363,7 +363,7 @@ What it means for this project's findings: [I]
 
 ??? info "About this page"
 
-    > **Added 2026-12-29 (P73, BMAD 7.3.0), not yet reviewed:** "Driving Amelia from your own loop", from `autonomous-loop-contract.md` read in full and diffed against 7.2.1. No lab: nobody here has driven Amelia from an outside script using this contract.
+    > **Added 2026-12-29 (P73, BMAD 7.3.0), reviewed by Carl 2026-12-31:** "Driving Amelia from your own loop", from `autonomous-loop-contract.md` read in full and diffed against 7.2.1. No lab: nobody here has driven Amelia from an outside script using this contract.
 
     > **"On v7" updated for 7.3.0 on 2026-12-24 (P62), at Carl's go-ahead.** The 7.3 box and the 7.3 additions to "What it means" come from the 7.3.0 loop doc and Amelia's `factory-contract.md`, `build-orchestrated.md` and `workflow.md`. The 7.2.1 text is kept as the record of that release. Checkpoints (P70) and Experiment 28's result added 2026-12-26. Three of its quotes no longer appear in the 7.3.0 tree: "never marks work done", "the user's limit is reached", and the "`built` already unblocks" line.
 
