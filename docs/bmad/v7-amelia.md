@@ -113,7 +113,7 @@ All [I]:
 
 ## Not yet checked
 
-- `debug.md`, `refactor.md`, `simplify.md`, `test-e2e.md` and `follow-ups.md` in full. The 7.3 docs summarize DEBUG, REFACTOR and SIMPLIFY (P68). [?]
+- `debug.md`, `refactor.md`, `simplify.md` and `test-e2e.md` in full. The 7.3 docs summarize DEBUG, REFACTOR and SIMPLIFY (P68). [?]
 - `bmad-code-review`'s `stage_review.py` (1,145 lines; only grepped). [?]
 - Whether a custom check (`extra_review_lenses`, or `REVIEW.md`) gets B1 raised. Amelia's own `high` review also hasn't run in a lab; Experiment 28's `high` runs were `bmad-code-review`. [?]
 - Whether triage follows its written rules in practice. No lab has yet raised a finding that a spec prescribes and watched where 7.3 routes it. [?]
